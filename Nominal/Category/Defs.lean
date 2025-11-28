@@ -4,6 +4,7 @@ import Mathlib.CategoryTheory.Limits.Types.Limits
 import Mathlib.CategoryTheory.Limits.Types.Colimits
 import Mathlib.CategoryTheory.SingleObj
 import Nominal.Instances
+import Nominal.Modal.Flat
 
 /-!
 # The category of nominal sets
@@ -46,21 +47,21 @@ instance {α : Bundled (Nominal 𝔸)} : Nominal 𝔸 α :=
   α.str
 
 instance {α β : Type*} [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
-    FunLike (EQ 𝔸 (α → β)) α β where
-  coe := EQ.val
-  coe_injective' := EQ.val_injective
+    FunLike (Flat 𝔸 (α → β)) α β where
+  coe := Flat.val
+  coe_injective' := Flat.val_injective
 
 @[simp]
-theorem EQ.mk_coe {α β : Type*} [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f : α → β) (hf : Equivariant 𝔸 f) :
-    (EQ.mk f hf : α → β) = f :=
+theorem Flat.mk_coe {α β : Type*} [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f : α → β) (hf : Equivariant 𝔸 f) :
+    (Flat.mk f hf : α → β) = f :=
   rfl
 
 instance : Category (Bundled (MulPerm 𝔸)) where
-  Hom α β := EQ 𝔸 (α → β)
+  Hom α β := Flat 𝔸 (α → β)
   id _ := ⟨id, id_equivariant⟩
   comp f g := ⟨g.val ∘ f.val, g.equivariant.comp f.equivariant⟩
 
-instance : ConcreteCategory (Bundled (MulPerm 𝔸)) (λ α β ↦ EQ 𝔸 (α → β)) where
+instance : ConcreteCategory (Bundled (MulPerm 𝔸)) (λ α β ↦ Flat 𝔸 (α → β)) where
   hom := id
   ofHom := id
 
@@ -73,11 +74,11 @@ instance {α : Bundled (MulPerm 𝔸)} : MulPerm 𝔸 ((forget (Bundled (MulPerm
   α.str
 
 instance : Category (Bundled (Nominal 𝔸)) where
-  Hom α β := EQ 𝔸 (α → β)
+  Hom α β := Flat 𝔸 (α → β)
   id _ := ⟨id, id_equivariant⟩
   comp f g := ⟨g.val ∘ f.val, g.equivariant.comp f.equivariant⟩
 
-instance : ConcreteCategory (Bundled (Nominal 𝔸)) (λ α β ↦ EQ 𝔸 (α → β)) where
+instance : ConcreteCategory (Bundled (Nominal 𝔸)) (λ α β ↦ Flat 𝔸 (α → β)) where
   hom := id
   ofHom := id
 

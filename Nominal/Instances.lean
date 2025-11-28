@@ -240,37 +240,6 @@ theorem Part.fresh_of_not_dom {α β : Type*} [Nominal 𝔸 α]
   exact Finset.disjoint_empty_right _
 
 /-!
-# Equivariant subtype
--/
-
-/-- An equivariant element of `α`. -/
-structure EQ (𝔸 : Type*) [DecidableEq 𝔸] (α : Type*) [HasPerm 𝔸 α] where
-  val : α
-  equivariant : Equivariant 𝔸 val
-
-attribute [coe] EQ.val
-
-instance {α : Type*} [HasPerm 𝔸 α] : CoeOut (EQ 𝔸 α) α where
-  coe := EQ.val
-
-@[ext]
-theorem EQ.ext {α : Type*} [HasPerm 𝔸 α] {x y : EQ 𝔸 α}
-    (h : (x : α) = y) : x = y := by
-  cases x; cases h; rfl
-
-theorem EQ.val_injective {α : Type*} [HasPerm 𝔸 α] :
-    Function.Injective (EQ.val : EQ 𝔸 α → α) := by
-  intro x y h
-  cases x
-  cases h
-  rfl
-
-@[simp]
-theorem EQ.val_mk {α : Type*} [HasPerm 𝔸 α] {x : α} {h : Equivariant 𝔸 x} :
-    ((⟨x, h⟩ : EQ 𝔸 α) : α) = x :=
-  rfl
-
-/-!
 # Coreflection
 
 We show that the category of nominal sets is coreflective in the category of `Finperm 𝔸`-sets.
