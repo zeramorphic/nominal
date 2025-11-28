@@ -539,7 +539,7 @@ theorem Finset.supp_subset [Infinite 𝔸] {α : Type*} [Nominal 𝔸 α] (s : F
     Nominal.mem_supp_iff_range_infinite, Set.not_infinite] at ha
   have := (finite_toSet _).biUnion ha
   rw [Nominal.mem_supp_iff_range_infinite, Set.not_infinite]
-  apply (this.powerset.preimage (f := Finset.toSet) (λ _ _ _ _ ↦ coe_inj.mp)).subset
+  apply (this.powerset.preimage (f := SetLike.coe) (λ _ _ _ _ ↦ coe_inj.mp)).subset
   rintro _ ⟨b, rfl⟩
   simp only [mem_coe, Set.mem_preimage, Set.mem_powerset_iff]
   rintro x hx

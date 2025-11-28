@@ -30,8 +30,8 @@ variable {𝔸 : Type u} [DecidableEq 𝔸]
 any coseparating set in `D` can be converted into a coseparating set in `C`. -/
 theorem CategoryTheory.Adjunction.isCoseparating_of_faithful
     {C D : Type*} [Category C] [Category D] {F : C ⥤ D} {G : D ⥤ C}
-    (adj : F ⊣ G) (hf : F.Faithful) {s : Set D} (hs : IsCoseparating s) :
-    IsCoseparating (G.obj '' s) := by
+    (adj : F ⊣ G) (hf : F.Faithful) {s : Set D} (hs : ObjectProperty.IsCoseparating s) :
+    ObjectProperty.IsCoseparating (G.obj '' s) := by
   intro X Y f g h
   apply hf.map_injective
   apply hs
@@ -47,14 +47,20 @@ theorem CategoryTheory.Adjunction.isCoseparator_of_faithful
     {C D : Type*} [Category C] [Category D] {F : C ⥤ D} {G : D ⥤ C}
     (adj : F ⊣ G) (hf : F.Faithful) {X : D} (hs : IsCoseparator X) :
     IsCoseparator (G.obj X) := by
-  have := adj.isCoseparating_of_faithful hf hs
-  rwa [Set.image_singleton] at this
+  unfold IsCoseparator
+  intro Y Z f g h
+  apply adj.isCoseparating_of_faithful hf hs f g
+  intro A hA t
+  apply h
+  obtain ⟨_, ⟨⟩, rfl⟩ := hA
+  simp
 
 theorem CategoryTheory.Types.prop_isCoseparator.{v} :
     IsCoseparator (ULift.{v} Prop) := by
   intro α β f g h
   ext x
-  have := congr_arg (· x) (h _ rfl (λ y ↦ .up (f x = y)))
+  have := congr_arg (· x)
+    (h _ (by rw [ObjectProperty.singleton_iff]) (λ y ↦ ULift.up (f x = y)))
   simp only [types_comp_apply, ULift.up.injEq, eq_iff_iff, true_iff] at this
   exact this
 
