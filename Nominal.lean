@@ -1,1 +1,1 @@
-import Nominal.Basic
+import Nominal.Basic.Nominal
