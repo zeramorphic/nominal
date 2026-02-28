@@ -23,7 +23,7 @@ theorem Supports.mono {α : Sort*} [HasPerm 𝔸 α] {s t : Finset 𝔸} {x : α
     (h : Supports s x) (h' : s ⊆ t) : Supports t x :=
   λ π hπ ↦ h π (λ a ha ↦ hπ a (h' ha))
 
-theorem Finperm.supports_iff' (𝔸 : Type*) [DecidableEq 𝔸] {α : Sort*} [MulPerm 𝔸 α]
+protected theorem Finperm.supports_iff' (𝔸 : Type*) [DecidableEq 𝔸] {α : Sort*} [MulPerm 𝔸 α]
     (s : Finset 𝔸) (x : α) :
     Supports s x ↔ ∀ a b, a ∉ s → b ∉ s → swap a b ⬝ x = x := by
   constructor
@@ -57,10 +57,10 @@ theorem Finperm.supports_iff' (𝔸 : Type*) [DecidableEq 𝔸] {α : Sort*} [Mu
       rwa [mul_apply, swap_apply_of_ne_of_ne] at this <;>
       · rintro rfl; contradiction
 
-theorem Finperm.supports_iff (𝔸 : Type*) [DecidableEq 𝔸] {α : Sort*} [MulPerm 𝔸 α]
+protected theorem Finperm.supports_iff (𝔸 : Type*) [DecidableEq 𝔸] {α : Sort*} [MulPerm 𝔸 α]
     (s : Finset 𝔸) (x : α) :
     Supports s x ↔ ∀ a b, a ∉ s → b ∉ s → a ≠ b → swap a b ⬝ x = x := by
-  rw [supports_iff']
+  rw [Finperm.supports_iff']
   constructor
   · tauto
   · intro h a b ha hb
@@ -73,8 +73,8 @@ theorem Supports.inter [Infinite 𝔸] {α : Sort*} [MulPerm 𝔸 α]
     {s t : Finset 𝔸} {x : α}
     (hs : Supports s x) (ht : Supports t x) :
     Supports (s ∩ t) x := by
-  rw [supports_iff'] at hs ht
-  rw [supports_iff]
+  rw [Finperm.supports_iff'] at hs ht
+  rw [Finperm.supports_iff]
   intro a b ha hb hab
   obtain ⟨c, hc⟩ := Infinite.exists_notMem_finset (s ∪ t ∪ {a, b})
   simp at hc

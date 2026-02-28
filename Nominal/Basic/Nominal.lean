@@ -162,7 +162,7 @@ theorem Finsupp.mem_supp_iff_names_infinite [Infinite 𝔸] {α : Sort*} [MulPer
     have := h ⟨t, ?_⟩
     · rw [Support.mem_mk] at this
       aesop
-    · rw [supports_iff]
+    · rw [Finperm.supports_iff]
       intro b c hb hc hbc
       rw [ht, Set.mem_setOf_eq, not_not] at hb hc
       by_cases hac : c = a
@@ -176,7 +176,7 @@ theorem Finsupp.mem_supp_iff_names_infinite [Infinite 𝔸] {α : Sort*} [MulPer
     intro b hb
     by_contra hb'
     have := sx.supports
-    rw [supports_iff] at this
+    rw [Finperm.supports_iff] at this
     exact hb (this a b h (by aesop) (by aesop))
 
 theorem Finsupp.swap_perm_eq_of_swap_perm_eq [Infinite 𝔸] {α : Sort*} [MulPerm 𝔸 α]
@@ -194,7 +194,7 @@ theorem Finsupp.swap_perm_injOn [Infinite 𝔸] {α : Type*} [MulPerm 𝔸 α] (
   by_contra hbc
   have h' := swap_perm_eq_of_swap_perm_eq x a b c (by aesop) (by aesop) h
   have := sx.supports
-  rw [supports_iff] at this
+  rw [Finperm.supports_iff] at this
   rw [this b c hb₂ hc₂ hbc] at h'
   exact hb₁ h'
 
@@ -380,6 +380,11 @@ theorem supp_subset [Infinite 𝔸] [Nominal 𝔸 α] (x : α) {t : Finset 𝔸}
     supp x ⊆ t :=
   (Nominal.finsupp x).isBot ⟨t, ht⟩
 
+/-- `t` supports `x` if and only if `t` is a superset of the minimum support of `x`. -/
+theorem supports_iff [Infinite 𝔸] [Nominal 𝔸 α] (x : α) {t : Finset 𝔸} :
+    Supports t x ↔ supp x ⊆ t :=
+  ⟨supp_subset x, (supp_supports x).mono⟩
+
 def LinearMap.mkOfSuppSubset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
     (hf : ∀ x, supp (𝔸 := 𝔸) x ⊆ supp (f x)) : α →ₗ[𝔸] β where
   toEquivariantMap := f
@@ -396,17 +401,17 @@ def LinearMap.mkOfSuppEq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f 
     rw [hf]
     exact supp_subset (f x) hs
 
-protected theorem EquivariantMap.supp_subset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+theorem supp_apply_subset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) (x : α) :
     supp (𝔸 := 𝔸) (f x) ⊆ supp x :=
   (supp_subset (f x)) ((supp_supports (𝔸 := 𝔸) x).apply f)
 
 @[simp]
-protected theorem LinearMap.supp_eq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+theorem supp_apply_eq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F) (x : α) :
     supp (𝔸 := 𝔸) (f x) = supp x :=
   subset_antisymm
-    (EquivariantMap.supp_subset f x)
+    (supp_apply_subset f x)
     (supp_subset x (supports_of_map_supports f x _ (supp_supports (f x))))
 
 @[simp]
@@ -431,3 +436,9 @@ protected theorem Finset.supp_name_eq {α : Type*} [Infinite 𝔸] [Nominal 𝔸
   ext s : 1
   simp
   rfl
+
+@[simp]
+protected theorem Finset.supports_iff {α : Type*} [Infinite 𝔸] [Nominal 𝔸 α]
+    (s : Finset α) (t : Finset 𝔸) :
+    Supports t s ↔ ∀ x ∈ s, supp x ⊆ t := by
+  simp [supports_iff]

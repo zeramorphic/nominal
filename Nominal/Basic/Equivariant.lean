@@ -106,7 +106,7 @@ instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : EquivariantClass (α ≃[𝔸] β
 
 omit [DecidableEq 𝔸] in
 @[simp]
-theorem LinearEquiv.mk_map [HasPerm 𝔸 α] [HasPerm 𝔸 β]
+theorem LinearEquiv.mk_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     (f : α →ₑ[𝔸] β) (g : β → α) (h₁ h₂) (x : α) :
     (⟨f, g, h₁, h₂⟩ : α ≃[𝔸] β) x = f x :=
   rfl
@@ -148,6 +148,16 @@ instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : LinearClass (α ≃[𝔸] β) �
   supports_of_map_supports e x s hs := by
     have := hs.apply e.symm
     rwa [LinearEquiv.symm_apply_apply] at this
+
+def LinearEquiv.toLinearMap [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) : α →ₗ[𝔸] β where
+  toEquivariantMap := e.toEquivariantMap
+  supports_of_map_supports' := supports_of_map_supports e
+
+omit [DecidableEq 𝔸] in
+@[simp]
+theorem LinearEquiv.toLinearMap_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) (x : α) :
+    e.toLinearMap x = e x :=
+  rfl
 
 /-!
 ## Categorical structure
