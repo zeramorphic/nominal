@@ -1,6 +1,6 @@
 import Nominal.Basic.Supports
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Sort*}
 
 open Finperm
 
@@ -50,7 +50,7 @@ instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : EquivariantClass (α →ₑ[𝔸]
   map_perm := EquivariantMap.map_perm'
 
 omit [DecidableEq 𝔸] in
-@[ext]
+@[ext, aesop apply safe]
 theorem EquivariantMap.ext [HasPerm 𝔸 α] [HasPerm 𝔸 β] {e₁ e₂ : α →ₑ[𝔸] β} (h : ∀ x, e₁ x = e₂ x) :
     e₁ = e₂ :=
   DFunLike.coe_injective (funext h)
@@ -72,7 +72,7 @@ instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : LinearClass (α →ₗ[𝔸] β) 
   supports_of_map_supports f := f.supports_of_map_supports'
 
 omit [DecidableEq 𝔸] in
-@[ext]
+@[ext, aesop apply safe]
 theorem LinearMap.ext [HasPerm 𝔸 α] [HasPerm 𝔸 β] {e₁ e₂ : α →ₗ[𝔸] β} (h : ∀ x, e₁ x = e₂ x) :
     e₁ = e₂ :=
   DFunLike.coe_injective (funext h)
@@ -153,10 +153,21 @@ instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : LinearClass (α ≃[𝔸] β) �
 ## Categorical structure
 -/
 
-def EquivariantMap.refl (α : Type*) [HasPerm 𝔸 α] : α →ₑ[𝔸] α where
+def EquivariantMap.refl (α : Sort*) [HasPerm 𝔸 α] : α →ₑ[𝔸] α where
   toFun := id
   map_perm' _ _ := rfl
 
-def LinearMap.refl (α : Type*) [HasPerm 𝔸 α] : α →ₗ[𝔸] α where
+def EquivariantMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
+    (f : α →ₑ[𝔸] β) (g : β →ₑ[𝔸] γ) : α →ₑ[𝔸] γ where
+  toFun := g ∘ f
+  map_perm' π x := by simp
+
+def LinearMap.refl (α : Sort*) [HasPerm 𝔸 α] : α →ₗ[𝔸] α where
   supports_of_map_supports' _ _ := id
   __ := EquivariantMap.refl α
+
+def LinearMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
+    (f : α →ₗ[𝔸] β) (g : β →ₗ[𝔸] γ) : α →ₗ[𝔸] γ where
+  supports_of_map_supports' x s hs :=
+    supports_of_map_supports f x s (supports_of_map_supports g (f x) s hs)
+  __ := f.toEquivariantMap.trans g.toEquivariantMap
