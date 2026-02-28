@@ -1,0 +1,57 @@
+import Nominal.Basic.Support
+
+/-!
+# Freshness
+-/
+
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α α' β β' : Sort*}
+
+/-- `x` is *fresh for* `y` when their supports are disjoint.
+We write this in a slightly convoluted way to ensure that this is defined
+even when the types `α` and `β` are not nominal. -/
+def Fresh (𝔸 : Type*) [DecidableEq 𝔸]
+    [HasPerm 𝔸 α] [HasPerm 𝔸 β] (x : α) (y : β) : Prop :=
+  ∃ (s : Support 𝔸 x) (t : Support 𝔸 y), s.supp ∩ t.supp = ∅
+
+@[inherit_doc] notation:50 x " #[" 𝔸:50 "] " y:50 => Fresh 𝔸 x y
+
+binder_predicate x " #["𝔸:term"] " y:term => `($x #[$𝔸] $y)
+
+theorem fresh_def [HasPerm 𝔸 α] [HasPerm 𝔸 β] (x : α) (y : β) :
+    x #[𝔸] y ↔ ∃ (s : Support 𝔸 x) (t : Support 𝔸 y), s.supp ∩ t.supp = ∅ :=
+  Iff.rfl
+
+theorem Nominal.fresh_iff [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (x : α) (y : β) :
+    x #[𝔸] y ↔ (supp x : Finset 𝔸) ∩ supp y = ∅ := by
+  simp only [fresh_def, Finset.eq_empty_iff_forall_notMem, Finset.mem_inter,
+    Support.mem_supp, not_and]
+  constructor
+  · rintro ⟨s, t, hst⟩
+    intro a hx hy
+    exact hst a (supp_subset x s.supports hx) (supp_subset y t.supports hy)
+  · intro h
+    exact ⟨⟨supp x, supp_supports x⟩, ⟨supp y, supp_supports y⟩, h⟩
+
+def Fresh.perm [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α} {y : β} (h : x #[𝔸] y) (π : Finperm 𝔸) :
+    (π ⬝ x) #[𝔸] (π ⬝ y) := by
+  obtain ⟨s, t, h⟩ := h
+  refine ⟨s.perm π, t.perm π, ?_⟩
+  ext a
+  rw [Finset.eq_empty_iff_forall_notMem] at h
+  aesop
+
+def Fresh.apply_left [HasPerm 𝔸 α] [HasPerm 𝔸 α'] [HasPerm 𝔸 β] {x : α} {y : β} (h : x #[𝔸] y)
+    {F : Type*} [EquivariantClass F 𝔸 α α'] (f : F) :
+    (f x) #[𝔸] y := by
+  obtain ⟨s, t, h⟩ := h
+  refine ⟨s.apply f, t, ?_⟩
+  rw [Finset.eq_empty_iff_forall_notMem] at h ⊢
+  simpa using h
+
+def Fresh.apply_right [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 β'] {x : α} {y : β} (h : x #[𝔸] y)
+    {F : Type*} [EquivariantClass F 𝔸 β β'] (f : F) :
+    x #[𝔸] (f y) := by
+  obtain ⟨s, t, h⟩ := h
+  refine ⟨s, t.apply f, ?_⟩
+  rw [Finset.eq_empty_iff_forall_notMem] at h ⊢
+  simpa using h

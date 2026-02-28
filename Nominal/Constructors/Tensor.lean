@@ -1,0 +1,119 @@
+import Nominal.Constructors.Discrete
+
+/-!
+# Tensor product of nominal sets
+
+In this file, we define the tensor product of nominal sets, consisting of pairs
+`(x, y) : α × β` for which `supp x` is disjoint from `supp y`.
+-/
+
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ δ : Sort*}
+
+/-- The tensor product of nominal sets `α` and `β` consists of the
+pairs `x : α` and `y : β` where `x # y`. -/
+structure Tensor (𝔸 : Type*) [DecidableEq 𝔸] (α β : Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] where
+  fst' : α
+  snd' : β
+  fresh : fst' #[𝔸] snd'
+
+@[inherit_doc] notation:100 α:100 " ⊗[" 𝔸 "] " β:101 => Tensor 𝔸 α β
+
+instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : MulPerm 𝔸 (α ⊗[𝔸] β) where
+  perm π x := ⟨π ⬝ x.1, π ⬝ x.2, x.fresh.perm π⟩
+  one_perm := by rintro ⟨x, y⟩; simp
+  mul_perm π₁ π₂ := by rintro ⟨x, y⟩; simp
+
+def Tensor.fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α ⊗[𝔸] β →ₑ[𝔸] α where
+  toFun x := x.1
+  map_perm' _ _ := rfl
+
+def Tensor.snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α ⊗[𝔸] β →ₑ[𝔸] β where
+  toFun x := x.2
+  map_perm' _ _ := rfl
+
+@[simp]
+theorem Tensor.fst_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x : α) (y : β) (h : x #[𝔸] y) :
+    fst ⟨x, y, h⟩ = x :=
+  rfl
+
+@[simp]
+theorem Tensor.snd_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x : α) (y : β) (h : x #[𝔸] y) :
+    snd ⟨x, y, h⟩ = y :=
+  rfl
+
+@[ext, aesop apply safe]
+theorem Tensor.ext [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x y : α ⊗[𝔸] β) :
+    fst x = fst y → snd x = snd y → x = y := by
+  cases x
+  cases y
+  rintro rfl rfl
+  rfl
+
+theorem Tensor.supports_of_supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] {s : Finset 𝔸} {x : α ⊗[𝔸] β}
+    (h₁ : Supports s (fst x)) (h₂ : Supports s (snd x)) :
+    Supports s x := by
+  intro π hπ
+  ext <;> simp [h₁ π hπ, h₂ π hπ]
+
+instance Tensor.instNominal [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] :
+    Nominal 𝔸 (α ⊗[𝔸] β) where
+  finsupp x := {
+    supp := supp (fst x) ∪ supp (snd x)
+    supports := supports_of_supports
+      ((supp_supports (fst x)).mono Finset.subset_union_left)
+      ((supp_supports (snd x)).mono Finset.subset_union_right)
+    isBot := by
+      intro s a ha
+      rw [Finset.mem_union] at ha
+      cases ha with
+      | inl ha => exact (supp_subset (fst x)) (s.apply fst).supports ha
+      | inr ha => exact (supp_subset (snd x)) (s.apply snd).supports ha
+  }
+
+/-!
+## Functoriality
+-/
+
+/-- Functoriality of tensor product in the category of nominal sets and equivariant maps. -/
+def Tensor.mapₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 γ δ] (f : F) (g : G) :
+    α ⊗[𝔸] γ →ₑ[𝔸] β ⊗[𝔸] δ where
+  toFun x := ⟨f (fst x), g (snd x), (x.fresh.apply_left f).apply_right g⟩
+  map_perm' _ _ := by ext <;> simp
+
+@[simp]
+theorem Tensor.mapₑ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 γ δ] (f : F) (g : G)
+    (x : α ⊗[𝔸] γ) :
+    fst (mapₑ f g x) = f (fst x) :=
+  rfl
+
+@[simp]
+theorem Tensor.mapₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 γ δ] (f : F) (g : G)
+    (x : α ⊗[𝔸] γ) :
+    snd (mapₑ f g x) = g (snd x) :=
+  rfl
+
+/-- Functoriality of tensor product in the category of nominal sets and linear maps. -/
+def Tensor.mapₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G) :
+    α ⊗[𝔸] γ →ₗ[𝔸] β ⊗[𝔸] δ where
+  supports_of_map_supports' x s hs := supports_of_supports
+    (supports_of_map_supports f (fst x) s (hs.apply (fst (𝔸 := 𝔸))))
+    (supports_of_map_supports g (snd x) s (hs.apply (snd (𝔸 := 𝔸))))
+  __ := mapₑ f g
+
+@[simp]
+theorem Tensor.mapₗ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G)
+    (x : α ⊗[𝔸] γ) :
+    fst (mapₗ f g x) = f (fst x) :=
+  rfl
+
+@[simp]
+theorem Tensor.mapₗ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G)
+    (x : α ⊗[𝔸] γ) :
+    snd (mapₗ f g x) = g (snd x) :=
+  rfl

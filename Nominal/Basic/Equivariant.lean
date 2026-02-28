@@ -1,5 +1,9 @@
 import Nominal.Basic.Supports
 
+/-!
+# Equivariant maps
+-/
+
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Sort*}
 
 open Finperm
@@ -43,6 +47,10 @@ class LinearClass (F 𝔸 : Type*) (α β : outParam Sort*) [HasPerm 𝔸 α] [H
     Supports s (f x) → Supports s x
 
 export LinearClass (supports_of_map_supports)
+
+/-!
+## Instances
+-/
 
 instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : EquivariantClass (α →ₑ[𝔸] β) 𝔸 α β where
   coe := EquivariantMap.toFun

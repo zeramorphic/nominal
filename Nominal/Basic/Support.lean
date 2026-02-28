@@ -1,0 +1,134 @@
+import Nominal.Basic.Nominal
+
+/-!
+# The support map
+-/
+
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*}
+
+theorem Supports.perm {α : Sort*} [MulPerm 𝔸 α] {s : Finset 𝔸} {x : α}
+    (h : Supports s x) (π : Finperm 𝔸) :
+    Supports (π ⬝ s) (π ⬝ x) := by
+  intro π' hπ'
+  rw [← inv_perm_eq_iff, ← mul_perm, ← mul_perm, h]
+  aesop
+
+def Support.perm [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (π : Finperm 𝔸) :
+    Support 𝔸 (π ⬝ x) where
+  supp := π ⬝ s.supp
+  supports := s.supports.perm π
+
+@[simp]
+theorem Support.mem_perm [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (π : Finperm 𝔸) (a : 𝔸) :
+    a ∈ s.perm π ↔ π⁻¹ a ∈ s := by
+  rw [perm]
+  simp
+
+def Support.cast [MulPerm 𝔸 α] {x y : α} (s : Support 𝔸 x) (h : x = y) :
+    Support 𝔸 y where
+  supp := s.supp
+  supports := h ▸ s.supports
+
+@[simp]
+theorem Support.mem_cast [MulPerm 𝔸 α] {x y : α} (s : Support 𝔸 x) (h : x = y) (a : 𝔸) :
+    a ∈ s.cast h ↔ a ∈ s :=
+  Iff.rfl
+
+def Support.unperm [MulPerm 𝔸 α] {x : α} {π : Finperm 𝔸} (s : Support 𝔸 (π ⬝ x)) :
+    Support 𝔸 x :=
+  (s.perm π⁻¹).cast (inv_perm_perm π x)
+
+def Finsupp.perm [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (π : Finperm 𝔸) :
+    Finsupp 𝔸 (π ⬝ x) where
+  isBot := by
+    intro t a ha
+    simp only [Support.mem_supp, Support.mem_perm, mem_toSupport] at ha
+    have := s.isBot t.unperm (a := π⁻¹ a) ha
+    simpa [Support.unperm] using this
+  __ := s.toSupport.perm π
+
+def supp [Infinite 𝔸] [Nominal 𝔸 α] : α →ₗ[𝔸] Finset 𝔸 where
+  toFun x := (Nominal.finsupp x).supp
+  map_perm' π x := by
+    change _ = ((Nominal.finsupp x).perm π).supp
+    rw [Finsupp.ext (Nominal.finsupp (π ⬝ x))]
+  supports_of_map_supports' x s hs := by
+    have := (Nominal.finsupp (Nominal.finsupp x).supp).isBot ⟨s, hs⟩
+    apply (Nominal.finsupp x).supports.mono
+    intro a ha
+    apply this
+    erw [Finset.mem_biUnion]
+    use ⟨a, ha⟩
+    simp only [Finset.mem_attach, Support.mem_supp, Finsupp.mem_toSupport, true_and]
+    exact Finset.mem_singleton_self a
+
+theorem supp_supports [Infinite 𝔸] [Nominal 𝔸 α] (x : α) :
+    Supports (supp (𝔸 := 𝔸) x) x :=
+  (Nominal.finsupp x).supports
+
+theorem supp_subset [Infinite 𝔸] [Nominal 𝔸 α] (x : α) {t : Finset 𝔸} (ht : Supports t x) :
+    supp x ⊆ t :=
+  (Nominal.finsupp x).isBot ⟨t, ht⟩
+
+/-- `t` supports `x` if and only if `t` is a superset of the minimum support of `x`. -/
+theorem supports_iff [Infinite 𝔸] [Nominal 𝔸 α] (x : α) {t : Finset 𝔸} :
+    Supports t x ↔ supp x ⊆ t :=
+  ⟨supp_subset x, (supp_supports x).mono⟩
+
+def LinearMap.mkOfSuppSubset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
+    (hf : ∀ x, supp (𝔸 := 𝔸) x ⊆ supp (f x)) : α →ₗ[𝔸] β where
+  toEquivariantMap := f
+  supports_of_map_supports' x s hs := by
+    apply (supp_supports x).mono
+    apply (hf _).trans
+    exact supp_subset (f x) hs
+
+def LinearMap.mkOfSuppEq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
+    (hf : ∀ x, supp (𝔸 := 𝔸) x = supp (f x)) : α →ₗ[𝔸] β where
+  toEquivariantMap := f
+  supports_of_map_supports' x s hs := by
+    apply (supp_supports x).mono
+    rw [hf]
+    exact supp_subset (f x) hs
+
+theorem supp_apply_subset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) (x : α) :
+    supp (𝔸 := 𝔸) (f x) ⊆ supp x :=
+  (supp_subset (f x)) ((supp_supports (𝔸 := 𝔸) x).apply f)
+
+@[simp]
+theorem supp_apply_eq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    {F : Type*} [LinearClass F 𝔸 α β] (f : F) (x : α) :
+    supp (𝔸 := 𝔸) (f x) = supp x :=
+  subset_antisymm
+    (supp_apply_subset f x)
+    (supp_subset x (supports_of_map_supports f x _ (supp_supports (f x))))
+
+@[simp]
+theorem supp_name_eq [Infinite 𝔸] (a : 𝔸) :
+    supp (𝔸 := 𝔸) a = {a} :=
+  rfl
+
+@[simp]
+protected theorem Finset.supp_eq {α : Type*} [Infinite 𝔸] [Nominal 𝔸 α] (s : Finset α) :
+    supp (𝔸 := 𝔸) s = s.biUnion supp := by
+  change s.attach.biUnion (λ (x : s) ↦ (Nominal.finsupp (x : α)).supp) = _
+  aesop
+
+@[simp]
+theorem Finset.biUnion_supp_name [Infinite 𝔸] (s : Finset 𝔸) :
+    s.biUnion supp = s :=
+  by ext; simp
+
+@[simp]
+protected theorem Finset.supp_name_eq {α : Type*} [Infinite 𝔸] [Nominal 𝔸 α] :
+    supp (𝔸 := 𝔸) = .refl (Finset 𝔸) := by
+  ext s : 1
+  simp
+  rfl
+
+@[simp]
+protected theorem Finset.supports_iff {α : Type*} [Infinite 𝔸] [Nominal 𝔸 α]
+    (s : Finset α) (t : Finset 𝔸) :
+    Supports t s ↔ ∀ x ∈ s, supp x ⊆ t := by
+  simp [supports_iff]
