@@ -175,6 +175,11 @@ theorem Support.mem_apply_iff [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     a ∈ s.apply f ↔ a ∈ s :=
   Iff.rfl
 
+def Supports.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
+    {x : α} (s : Finset 𝔸) (hs : Supports s (f x)) :
+    Supports s x :=
+  supports_of_map_supports f x s hs
+
 def Support.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
     {x : α} (s : Support 𝔸 (f x)) :
     Support 𝔸 x where

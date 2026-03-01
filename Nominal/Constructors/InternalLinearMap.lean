@@ -1,3 +1,4 @@
+import Nominal.Constructors.Function
 import Nominal.Constructors.Tensor
 
 /-!
@@ -7,7 +8,7 @@ In this file, we define the nominal set that internalises `α →ₗ[𝔸] β` i
 of nominal sets and linear maps.
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Sort*}
 
 /-- The type of internal linear maps from `α` to `β`.
 This is always a nominal set, even when `α` and `β` are not. Therefore, we use a somewhat
@@ -91,6 +92,12 @@ def InternalLinearMap.supp'' [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β]
 instance [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] : Nominal 𝔸 (α →ᵢₗ[𝔸] β) where
   finsupp f := Finsupp.liftNominal (InternalLinearMap.supp'' (𝔸 := 𝔸)) f.supp' (by simp; rfl)
 
+@[simp]
+theorem InternalLinearMap.supp_mk_eq [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β]
+    (s f h₁ h₂ h₃) :
+    supp (⟨s, f, h₁, h₂, h₃⟩ : α →ᵢₗ[𝔸] β) = s :=
+  rfl
+
 /-!
 ## Basic results
 -/
@@ -107,6 +114,13 @@ instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : CoeFun (α →ᵢₗ[𝔸] β) (�
 run_cmd Lean.Elab.Command.liftTermElabM do
   Lean.Meta.registerCoercion ``InternalLinearMap.coe
     (some { numArgs := 8, coercee := 7, type := .coeFun })
+
+omit [Infinite 𝔸] in
+@[simp]
+theorem InternalLinearMap.apply_mk_eq [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β]
+    (s f h₁ h₂ h₃) (x : α) (hx) :
+    (⟨s, f, h₁, h₂, h₃⟩ : α →ᵢₗ[𝔸] β) x hx = f x (hx.apply_right (supp (𝔸 := 𝔸))) :=
+  rfl
 
 @[ext]
 protected theorem InternalLinearMap.ext [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f g : α →ᵢₗ[𝔸] β)
@@ -144,6 +158,12 @@ theorem InternalLinearMap.map_perm_rev [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f : 
     π ⬝ f x hx = f (π ⬝ x) (map_perm_aux' hπ hx) :=
   (f.map_perm' x π hπ _ _).symm
 
+@[simp]
+theorem InternalLinearMap.perm_map [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f : α →ᵢₗ[𝔸] β) (π : Finperm 𝔸)
+    (x : α) (hx : x #[𝔸] (π ⬝ f)) :
+    (π ⬝ f) x hx = π ⬝ f (π⁻¹ ⬝ x) (Fresh.perm_right_iff.mp hx) :=
+  rfl
+
 /-- `f` is effectively a linear map, but we can't say this externally.
 This is the next best statement. -/
 theorem InternalLinearMap.supports_of_map_supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f : α →ᵢₗ[𝔸] β)
@@ -165,8 +185,8 @@ theorem InternalLinearMap.supports_apply [MulPerm 𝔸 α] [MulPerm 𝔸 β] {f 
   · intro a ha
     exact hπ a (supp_subset f hsf ha)
 
-/-- The main point of this definition: the support of `f x` is equal
-to the (disjoint) sum of the supports of `f` and `x`. -/
+/-- The main way to use the support conditions in this definition:
+the support of `f x` is equal to the (disjoint) sum of the supports of `f` and `x`. -/
 @[simp]
 theorem InternalLinearMap.supp_apply_eq [Nominal 𝔸 α] [Nominal 𝔸 β]
     (f : α →ᵢₗ[𝔸] β) (x : α) (hx : x #[𝔸] f) :
@@ -179,3 +199,78 @@ theorem InternalLinearMap.supp_apply_eq [Nominal 𝔸 α] [Nominal 𝔸 β]
   · apply Finset.union_subset
     · exact supp_subset_of_map_supports f x hx _ (supp_supports (f x hx))
     · exact supp_subset x (supports_of_map_supports f x hx _ (supp_supports (f x hx)))
+
+/-!
+## Evaluation
+-/
+
+open Tensor (fst snd)
+
+def InternalLinearMap.eval [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
+    α ⊗[𝔸] (α →ᵢₗ[𝔸] β) →ₗ[𝔸] β where
+  toFun x := (snd x) (fst x) x.fresh
+  map_perm' _ _ := by simp
+  supports_of_map_supports' x s hs := by
+    apply Tensor.supports_of_supports
+    · exact supports_of_map_supports (snd x) _ _ _ hs
+    · exact (supp_supports _).mono (supp_subset_of_map_supports (snd x) _ _ _ hs)
+
+def InternalLinearMap.curry [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
+    {F : Type*} [LinearClass F 𝔸 (α ⊗[𝔸] γ) β] (f : F) :
+    γ →ₗ[𝔸] α →ᵢₗ[𝔸] β where
+  toFun z := {
+    supp' := supp z
+    toFun x hx := f ⟨x, z, hx.lift_right⟩
+    map_perm' x π hπ hx₁ hx₂ := by
+      rw [← EquivariantClass.map_perm f]
+      congr 2
+      exact (supp_supports z π hπ).symm
+    supports_of_map_supports' x hx s hs := hs.lift.apply (fst (𝔸 := 𝔸))
+    supp'_subset_of_map_supports' x hx s hs := supp_subset z (hs.lift.apply (snd (𝔸 := 𝔸)))
+  }
+  map_perm' π z := by
+    apply InternalLinearMap.ext _ _ (by simp)
+    intro x hf hg
+    rw [apply_mk_eq, perm_map, apply_mk_eq, ← EquivariantClass.map_perm f]
+    congr 1
+    ext <;> simp
+  supports_of_map_supports' z s hs := by
+    apply (supp_supports z).mono
+    simpa using hs.apply (supp (𝔸 := 𝔸))
+
+@[simp]
+theorem InternalLinearMap.curry_apply [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
+    {F : Type*} [LinearClass F 𝔸 (α ⊗[𝔸] γ) β] (f : F) (z : γ) (x : α) (hx : x #[𝔸] curry f z) :
+    curry (𝔸 := 𝔸) f z x hx = f ⟨x, z, hx.lift_right⟩ :=
+  rfl
+
+def InternalLinearMap.uncurry [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F : Type*} [LinearClass F 𝔸 γ (α →ᵢₗ[𝔸] β)] (f : F) :
+    (α ⊗[𝔸] γ) →ₗ[𝔸] β :=
+  (Tensor.secondₗ f).trans eval
+
+@[simp]
+theorem InternalLinearMap.uncurry_apply [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F : Type*} [LinearClass F 𝔸 γ (α →ᵢₗ[𝔸] β)] (f : F) (x : α ⊗[𝔸] γ) :
+    uncurry (𝔸 := 𝔸) f x = f (snd x) (fst x) (x.fresh.apply_right f) :=
+  rfl
+
+@[simp]
+theorem InternalLinearMap.uncurry_curry [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
+    {F : Type*} [LinearClass F 𝔸 (α ⊗[𝔸] γ) β] (f : F) (x : α ⊗[𝔸] γ) :
+    uncurry (curry (𝔸 := 𝔸) f) x = f x :=
+  rfl
+
+@[simp]
+theorem InternalLinearMap.curry_uncurry [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
+    {F : Type*} [LinearClass F 𝔸 γ (α →ᵢₗ[𝔸] β)] (f : F) (z : γ) :
+    curry (uncurry (𝔸 := 𝔸) f) z = f z := by
+  apply InternalLinearMap.ext _ _ <;> simp
+
+def InternalLinearMap.curryEquiv [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ] :
+    (α ⊗[𝔸] γ →ₗ[𝔸] β) ≃[𝔸] (γ →ₗ[𝔸] α →ᵢₗ[𝔸] β) where
+  toFun := curry
+  invFun := uncurry
+  left_inv _ := rfl
+  right_inv _ := by ext : 1; simp
+  map_perm' _ _ := rfl

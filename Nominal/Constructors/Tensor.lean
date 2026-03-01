@@ -14,12 +14,12 @@ pairs `x : α` and `y : β` where `x # y`. -/
 structure Tensor (𝔸 : Type*) [DecidableEq 𝔸] (α β : Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] where
   fst' : α
   snd' : β
-  fresh : fst' #[𝔸] snd'
+  fresh' : fst' #[𝔸] snd'
 
 @[inherit_doc] notation:100 α:100 " ⊗[" 𝔸 "] " β:101 => Tensor 𝔸 α β
 
 instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : MulPerm 𝔸 (α ⊗[𝔸] β) where
-  perm π x := ⟨π ⬝ x.1, π ⬝ x.2, x.fresh.perm π⟩
+  perm π x := ⟨π ⬝ x.1, π ⬝ x.2, x.fresh'.perm π⟩
   one_perm := by rintro ⟨x, y⟩; simp
   mul_perm π₁ π₂ := by rintro ⟨x, y⟩; simp
 
@@ -30,6 +30,10 @@ def Tensor.fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α ⊗[𝔸] β →ₑ[𝔸
 def Tensor.snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α ⊗[𝔸] β →ₑ[𝔸] β where
   toFun x := x.2
   map_perm' _ _ := rfl
+
+theorem Tensor.fresh [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x : α ⊗[𝔸] β) :
+    (fst x) #[𝔸] (snd x) :=
+  x.fresh'
 
 @[simp]
 theorem Tensor.fst_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x : α) (y : β) (h : x #[𝔸] y) :
@@ -95,6 +99,18 @@ theorem Tensor.mapₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] 
     snd (mapₑ f g x) = g (snd x) :=
   rfl
 
+def Tensor.firstₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) :
+    α ⊗[𝔸] γ →ₑ[𝔸] β ⊗[𝔸] γ where
+  toFun x := ⟨f (fst x), snd x, x.fresh.apply_left f⟩
+  map_perm' _ _ := by ext <;> simp
+
+def Tensor.secondₑ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    {G : Type*} [EquivariantClass G 𝔸 γ δ] (g : G) :
+    α ⊗[𝔸] γ →ₑ[𝔸] α ⊗[𝔸] δ where
+  toFun x := ⟨fst x, g (snd x), x.fresh.apply_right g⟩
+  map_perm' _ _ := by ext <;> simp
+
 /-- Functoriality of tensor product in the category of nominal sets and linear maps. -/
 def Tensor.mapₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G) :
@@ -117,3 +133,17 @@ theorem Tensor.mapₗ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] 
     (x : α ⊗[𝔸] γ) :
     snd (mapₗ f g x) = g (snd x) :=
   rfl
+
+def Tensor.firstₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F : Type*} [LinearClass F 𝔸 α β] (f : F) :
+    α ⊗[𝔸] γ →ₗ[𝔸] β ⊗[𝔸] γ where
+  supports_of_map_supports' x s hs := supports_of_supports
+    (supports_of_map_supports f (fst x) s (hs.apply (fst (𝔸 := 𝔸)))) (hs.apply (snd (𝔸 := 𝔸)))
+  __ := firstₑ f
+
+def Tensor.secondₗ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    {G : Type*} [LinearClass G 𝔸 γ δ] (g : G) :
+    α ⊗[𝔸] γ →ₗ[𝔸] α ⊗[𝔸] δ where
+  supports_of_map_supports' x s hs := supports_of_supports
+    (hs.apply (fst (𝔸 := 𝔸))) (supports_of_map_supports g (snd x) s (hs.apply (snd (𝔸 := 𝔸))))
+  __ := secondₑ g
