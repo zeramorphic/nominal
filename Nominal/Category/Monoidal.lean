@@ -47,22 +47,16 @@ instance (α : LinearCat.{max u u₀} 𝔸) : Closed α where
     obj β := .of (α →ᵢₗ[𝔸] β)
     map {β γ} := InternalLinearMap.postcomp
   }
-  adj := {
-    unit := {
-      app β := InternalLinearMap.curryEquiv (.refl _)
-      naturality {β γ} f := by
-        apply LinearMap.ext
-        intro x
-        apply InternalLinearMap.ext _ _
-        · erw [InternalLinearMap.curry_supp]
-          conv_rhs => erw [InternalLinearMap.curry_supp, InternalLinearMap.curry_supp]
-          exact supp_apply_eq f x
-        · intros
-          rfl
-    }
-    counit := {
-      app β := InternalLinearMap.curryEquiv.symm (.refl _)
-    }
+  adj := Adjunction.mkOfHomEquiv {
+    homEquiv _ _ := InternalLinearMap.curryEquiv
+    homEquiv_naturality_left_symm _ _ := rfl
+    homEquiv_naturality_right {β γ δ} f g := by
+      apply LinearMap.ext
+      intro x
+      simp only [LinearCat.of_α, MonoidalCategory.curriedTensor_obj_obj]
+      apply InternalLinearMap.ext _ _ rfl
+      intros
+      rfl
   }
 
 instance : MonoidalClosed (LinearCat 𝔸) where

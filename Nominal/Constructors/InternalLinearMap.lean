@@ -135,9 +135,6 @@ theorem InternalLinearMap.map_perm_aux [MulPerm 𝔸 α] [MulPerm 𝔸 β] {f : 
   intro a ha
   conv_lhs => rw [← hπ a ha, Finperm.inv_apply_self]
 
-/-- This isn't an externally equivariant function (it's finitely supported)
-so we have to register this as a separate `@[simp]` lemma. -/
-@[simp]
 theorem InternalLinearMap.map_perm [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f : α →ᵢₗ[𝔸] β) (x : α)
     (π : Finperm 𝔸) (hπ : ∀ a ∈ supp f, π a = a)
     (hx : (π ⬝ x) #[𝔸] f) :
@@ -273,12 +270,11 @@ theorem InternalLinearMap.curry_uncurry [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nom
   apply InternalLinearMap.ext _ _ <;> simp
 
 def InternalLinearMap.curryEquiv [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ] :
-    (α ⊗[𝔸] γ →ₗ[𝔸] β) ≃[𝔸] (γ →ₗ[𝔸] α →ᵢₗ[𝔸] β) where
+    (α ⊗[𝔸] γ →ₗ[𝔸] β) ≃ (γ →ₗ[𝔸] α →ᵢₗ[𝔸] β) where
   toFun := curry
   invFun := uncurry
   left_inv _ := rfl
   right_inv _ := by ext : 1; simp
-  map_perm' _ _ := rfl
 
 @[simp]
 theorem InternalLinearMap.curryEquiv_apply [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
