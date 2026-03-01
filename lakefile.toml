@@ -15,3 +15,9 @@ scope = "leanprover-community"
 
 [[lean_lib]]
 name = "Nominal"
+
+[[lean_exe]]
+name = "mk_all"
+srcDir = "scripts"
+supportInterpreter = true
+weakLinkArgs = ["-lLake"]

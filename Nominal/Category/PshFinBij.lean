@@ -1,3 +1,4 @@
+import Nominal.Basic.Support
 import Nominal.Category.FinBij
 import Nominal.Category.Nominal
 

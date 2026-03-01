@@ -235,7 +235,6 @@ def InternalLinearMap.curry [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ
     congr 1
     ext <;> simp
   supports_of_map_supports' z s hs := by
-    apply (supp_supports z).mono
     simpa using hs.apply (supp (𝔸 := 𝔸))
 
 @[simp]
