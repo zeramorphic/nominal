@@ -57,6 +57,11 @@ theorem Support.mem_supp [HasPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (a : �
     a ∈ s.supp ↔ a ∈ s :=
   Iff.rfl
 
+@[simp]
+theorem Support.mem_inf [MulPerm 𝔸 α] [Infinite 𝔸] {x : α} (s t : Support 𝔸 x) (a : 𝔸) :
+    a ∈ s ⊓ t ↔ a ∈ s ∧ a ∈ t :=
+  Finset.mem_inter
+
 instance [HasPerm 𝔸 α] {x : α} : SetLike (Finsupp 𝔸 x) 𝔸 where
   coe s := s.supp
   coe_injective' s t _ := Finsupp.ext s t

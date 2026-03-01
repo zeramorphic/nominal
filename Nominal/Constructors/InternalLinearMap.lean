@@ -239,6 +239,12 @@ def InternalLinearMap.curry [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ
     simpa using hs.apply (supp (𝔸 := 𝔸))
 
 @[simp]
+theorem InternalLinearMap.curry_supp [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
+    {F : Type*} [LinearClass F 𝔸 (α ⊗[𝔸] γ) β] (f : F) (z : γ) :
+    supp (𝔸 := 𝔸) (curry (𝔸 := 𝔸) f z) = supp z :=
+  rfl
+
+@[simp]
 theorem InternalLinearMap.curry_apply [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
     {F : Type*} [LinearClass F 𝔸 (α ⊗[𝔸] γ) β] (f : F) (z : γ) (x : α) (hx : x #[𝔸] curry f z) :
     curry (𝔸 := 𝔸) f z x hx = f ⟨x, z, hx.lift_right⟩ :=
@@ -274,3 +280,27 @@ def InternalLinearMap.curryEquiv [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal �
   left_inv _ := rfl
   right_inv _ := by ext : 1; simp
   map_perm' _ _ := rfl
+
+@[simp]
+theorem InternalLinearMap.curryEquiv_apply [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
+    (f : α ⊗[𝔸] γ →ₗ[𝔸] β) :
+    curryEquiv f = curry f :=
+  rfl
+
+@[simp]
+theorem InternalLinearMap.curryEquiv_symm_apply [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
+    (f : γ →ₗ[𝔸] α →ᵢₗ[𝔸] β) :
+    curryEquiv.symm f = uncurry f :=
+  rfl
+
+/-!
+## Composition
+-/
+
+def InternalLinearMap.precomp [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    (f : α →ₗ[𝔸] β) : (β →ᵢₗ[𝔸] γ) →ₗ[𝔸] α →ᵢₗ[𝔸] γ :=
+  curryEquiv ((Tensor.firstₗ f).trans eval)
+
+def InternalLinearMap.postcomp [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    (f : β →ₗ[𝔸] γ) : (α →ᵢₗ[𝔸] β) →ₗ[𝔸] α →ᵢₗ[𝔸] γ :=
+  curryEquiv (eval.trans f)

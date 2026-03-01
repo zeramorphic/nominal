@@ -87,3 +87,13 @@ theorem Fresh.lift_right [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 β'] 
   refine ⟨s, t.lift, ?_⟩
   rw [Finset.eq_empty_iff_forall_notMem] at h ⊢
   simpa using h
+
+theorem Fresh.symm [HasPerm 𝔸 α] [HasPerm 𝔸 β] {x : α} {y : β} (h : x #[𝔸] y) :
+    y #[𝔸] x := by
+  obtain ⟨s, t, h⟩ := h
+  refine ⟨t, s, ?_⟩
+  rwa [Finset.inter_comm]
+
+theorem Fresh.symm_iff [HasPerm 𝔸 α] [HasPerm 𝔸 β] (x : α) (y : β) :
+    x #[𝔸] y ↔ y #[𝔸] x :=
+  ⟨symm, symm⟩

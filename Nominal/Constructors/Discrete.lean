@@ -23,7 +23,56 @@ def discreteNominal (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) : Nominal �
     __ := discreteMulPerm 𝔸 α
   }
 
+class Discrete (𝔸 : Type*) (α : Sort*) [HasPerm 𝔸 α] : Prop where
+  perm_eq : ∀ π : Finperm 𝔸, ∀ x : α, π ⬝ x = x
+
+attribute [simp] Discrete.perm_eq
+
+theorem discreteNominal_discrete {α : Sort*} :
+    letI := discreteNominal 𝔸 α
+    Discrete 𝔸 α :=
+  letI := discreteNominal 𝔸 α
+  ⟨λ _ _ ↦ rfl⟩
+
 instance : Nominal 𝔸 PUnit := discreteNominal 𝔸 PUnit
+instance : Discrete 𝔸 PUnit := discreteNominal_discrete
+
 instance : Nominal 𝔸 PEmpty := discreteNominal 𝔸 PEmpty
+instance : Discrete 𝔸 PEmpty := discreteNominal_discrete
+
 instance : Nominal 𝔸 ℕ := discreteNominal 𝔸 ℕ
+instance : Discrete 𝔸 ℕ := discreteNominal_discrete
+
 instance : Nominal 𝔸 Prop := discreteNominal 𝔸 Prop
+instance : Discrete 𝔸 Prop := discreteNominal_discrete
+
+omit [DecidableEq 𝔸] in
+@[simp]
+protected theorem Discrete.supports {α : Sort*} [HasPerm 𝔸 α] [Discrete 𝔸 α]
+    (x : α) (s : Finset 𝔸) : Supports s x := by
+  intro π hπ
+  simp
+
+@[simp]
+protected theorem Discrete.supp_eq [Infinite 𝔸] {α : Sort*} [Nominal 𝔸 α] [Discrete 𝔸 α]
+    (x : α) : supp (𝔸 := 𝔸) x = ∅ := by
+  rw [← Finset.subset_empty]
+  exact supp_subset _ (Discrete.supports x ∅)
+
+@[simp]
+protected theorem Discrete.fresh_left {α β : Sort*} [HasPerm 𝔸 α] [HasPerm 𝔸 β] [Discrete 𝔸 α]
+    (x : α) (y : β) : x #[𝔸] y ↔ Nonempty (Support 𝔸 y) := by
+  constructor
+  · rintro ⟨s, t, h⟩
+    exact ⟨t⟩
+  · rintro ⟨t⟩
+    exact ⟨⟨∅, Discrete.supports x ∅⟩, t, by simp⟩
+
+@[simp]
+protected theorem Discrete.fresh_right {α β : Sort*} [HasPerm 𝔸 α] [HasPerm 𝔸 β] [Discrete 𝔸 β]
+    (x : α) (y : β) : x #[𝔸] y ↔ Nonempty (Support 𝔸 x) := by
+  constructor
+  · rintro ⟨s, t, h⟩
+    exact ⟨s⟩
+  · rintro ⟨s⟩
+    exact ⟨s, ⟨∅, Discrete.supports y ∅⟩, by simp⟩

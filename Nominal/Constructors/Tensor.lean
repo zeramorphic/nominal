@@ -59,6 +59,13 @@ theorem Tensor.supports_of_supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] {s : Fin
   intro π hπ
   ext <;> simp [h₁ π hπ, h₂ π hπ]
 
+def Tensor.support_of_supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α ⊗[𝔸] β}
+    (s₁ : Support 𝔸 (fst x)) (s₂ : Support 𝔸 (snd x)) :
+    Support 𝔸 x where
+  supp := s₁.supp ∪ s₂.supp
+  supports := supports_of_supports
+    (s₁.supports.mono Finset.subset_union_left) (s₂.supports.mono Finset.subset_union_right)
+
 instance Tensor.instNominal [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] :
     Nominal 𝔸 (α ⊗[𝔸] β) where
   finsupp x := {
@@ -73,6 +80,22 @@ instance Tensor.instNominal [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] 
       | inl ha => exact (supp_subset (fst x)) (s.apply fst).supports ha
       | inr ha => exact (supp_subset (snd x)) (s.apply snd).supports ha
   }
+
+@[simp]
+theorem Tensor.fresh_right_iff [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] (x : α) (y : β ⊗[𝔸] γ) :
+    x #[𝔸] y ↔ x #[𝔸] fst y ∧ x #[𝔸] snd y := by
+  constructor
+  · intro h
+    refine ⟨h.apply_right fst, h.apply_right snd⟩
+  · rintro ⟨⟨s₁, t, h₁⟩, ⟨s₂, u, h₂⟩⟩
+    refine ⟨s₁ ⊓ s₂, support_of_supports t u, ?_⟩
+    simp [Finset.eq_empty_iff_forall_notMem, support_of_supports] at h₁ h₂ ⊢
+    grind
+
+@[simp]
+theorem Tensor.fresh_left_iff [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] (x : α) (y : β ⊗[𝔸] γ) :
+    y #[𝔸] x ↔ (fst y) #[𝔸] x ∧ (snd y) #[𝔸] x := by
+  rw [Fresh.symm_iff, fresh_right_iff, Fresh.symm_iff (fst y), Fresh.symm_iff (snd y)]
 
 /-!
 ## Functoriality
@@ -147,3 +170,39 @@ def Tensor.secondₗ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
   supports_of_map_supports' x s hs := supports_of_supports
     (hs.apply (fst (𝔸 := 𝔸))) (supports_of_map_supports g (snd x) s (hs.apply (snd (𝔸 := 𝔸))))
   __ := secondₑ g
+
+/-!
+## Monoidal structure
+-/
+
+def Tensor.leftUnit [Nominal 𝔸 α] :
+    PUnit ⊗[𝔸] α ≃[𝔸] α where
+  toFun := snd
+  invFun x := ⟨.unit, x, by simp⟩
+  map_perm' := by simp
+
+def Tensor.rightUnit [Nominal 𝔸 α] :
+    α ⊗[𝔸] PUnit ≃[𝔸] α where
+  toFun := fst
+  invFun x := ⟨x, .unit, by simp⟩
+  map_perm' := by simp
+
+def Tensor.assoc [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] :
+    (α ⊗[𝔸] β) ⊗[𝔸] γ ≃[𝔸] α ⊗[𝔸] (β ⊗[𝔸] γ) where
+  toFun x := {
+    fst' := fst (fst x),
+    snd' := ⟨snd (fst x), snd x, x.fresh.apply_left _⟩
+    fresh' := by have := x.fresh; have := (fst x).fresh; simp_all
+  }
+  invFun x := {
+    fst' := ⟨fst x, fst (snd x), x.fresh.apply_right _⟩
+    snd' := snd (snd x),
+    fresh' := by have := x.fresh; have := (snd x).fresh; simp_all
+  }
+  map_perm' := by aesop
+
+def Tensor.symm [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
+    α ⊗[𝔸] β ≃[𝔸] β ⊗[𝔸] α where
+  toFun x := ⟨snd x, fst x, x.fresh.symm⟩
+  invFun x := ⟨snd x, fst x, x.fresh.symm⟩
+  map_perm' := by aesop

@@ -96,6 +96,14 @@ theorem supports_iff [Infinite 𝔸] [Nominal 𝔸 α] (x : α) {t : Finset 𝔸
     Supports t x ↔ supp x ⊆ t :=
   ⟨supp_subset x, (supp_supports x).mono⟩
 
+instance [Infinite 𝔸] {α : Sort*} [Nominal 𝔸 α] (x : α) : Inhabited (Support 𝔸 x) :=
+  ⟨⟨supp x, supp_supports x⟩⟩
+
+@[simp]
+theorem Nominal.support_nonempty {α : Sort*} [Nominal 𝔸 α] (x : α) :
+    Nonempty (Support 𝔸 x) :=
+  ⟨(Nominal.finsupp x).toSupport⟩
+
 def LinearMap.mkOfSuppSubset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
     (hf : ∀ x, supp (𝔸 := 𝔸) x ⊆ supp (f x)) : α →ₗ[𝔸] β where
   toEquivariantMap := f

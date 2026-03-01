@@ -163,6 +163,12 @@ def LinearEquiv.toLinearMap [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸
 
 omit [DecidableEq 𝔸] in
 @[simp]
+theorem LinearEquiv.toEquivariantMap_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) (x : α) :
+    e.toEquivariantMap x = e x :=
+  rfl
+
+omit [DecidableEq 𝔸] in
+@[simp]
 theorem LinearEquiv.toLinearMap_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) (x : α) :
     e.toLinearMap x = e x :=
   rfl

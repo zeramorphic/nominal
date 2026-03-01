@@ -84,6 +84,17 @@ instance LinearCat.instConcreteCategory : ConcreteCategory (LinearCat 𝔸) (· 
   ofHom := id
 
 @[simps]
+def NominalCat.mkIso {α β : NominalCat 𝔸} (f : α ≃[𝔸] β) : α ≅ β where
+  hom := f.toEquivariantMap
+  inv := f.symm.toEquivariantMap
+
+@[simps]
 def LinearCat.mkIso {α β : LinearCat 𝔸} (f : α ≃[𝔸] β) : α ≅ β where
   hom := f.toLinearMap
   inv := f.symm.toLinearMap
+
+instance {α β : NominalCat 𝔸} : EquivariantClass (α ⟶ β) 𝔸 α β :=
+  inferInstanceAs (EquivariantClass (α →ₑ[𝔸] β) 𝔸 α β)
+
+instance {α β : LinearCat 𝔸} : LinearClass (α ⟶ β) 𝔸 α β :=
+  inferInstanceAs (LinearClass (α →ₗ[𝔸] β) 𝔸 α β)
