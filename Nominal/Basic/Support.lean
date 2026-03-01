@@ -44,6 +44,10 @@ theorem Supports.perm {α : Sort*} [MulPerm 𝔸 α] {s : Finset 𝔸} {x : α}
   rw [← inv_perm_eq_iff, ← mul_perm, ← mul_perm, h]
   aesop
 
+theorem Supports.unperm_iff {α : Sort*} [MulPerm 𝔸 α] {s : Finset 𝔸} {x : α} (π : Finperm 𝔸) :
+    Supports s (π ⬝ x) ↔ Supports (π⁻¹ ⬝ s) x :=
+  ⟨by convert (Supports.perm · π⁻¹); simp, by convert (Supports.perm · π); simp⟩
+
 def Support.perm [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (π : Finperm 𝔸) :
     Support 𝔸 (π ⬝ x) where
   supp := π ⬝ s.supp
@@ -187,6 +191,13 @@ def Supports.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F
     {x : α} (s : Finset 𝔸) (hs : Supports s (f x)) :
     Supports s x :=
   supports_of_map_supports f x s hs
+
+omit [DecidableEq 𝔸] in
+@[simp]
+theorem Supports.apply_iff [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
+    {x : α} (s : Finset 𝔸) :
+    Supports s (f x) ↔ Supports s x :=
+  ⟨Supports.lift _, Supports.apply _⟩
 
 def Support.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
     {x : α} (s : Support 𝔸 (f x)) :
