@@ -32,7 +32,7 @@ theorem Nominal.fresh_iff [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (x
   · intro h
     exact ⟨⟨supp x, supp_supports x⟩, ⟨supp y, supp_supports y⟩, h⟩
 
-def Fresh.perm [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α} {y : β} (h : x #[𝔸] y) (π : Finperm 𝔸) :
+theorem Fresh.perm [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α} {y : β} (h : x #[𝔸] y) (π : Finperm 𝔸) :
     (π ⬝ x) #[𝔸] (π ⬝ y) := by
   obtain ⟨s, t, h⟩ := h
   refine ⟨s.perm π, t.perm π, ?_⟩
@@ -40,7 +40,23 @@ def Fresh.perm [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α} {y : β} (h : x #[�
   rw [Finset.eq_empty_iff_forall_notMem] at h
   aesop
 
-def Fresh.apply_left [HasPerm 𝔸 α] [HasPerm 𝔸 α'] [HasPerm 𝔸 β] {x : α} {y : β} (h : x #[𝔸] y)
+theorem Fresh.of_perm [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α} {y : β} {π : Finperm 𝔸}
+    (h : (π ⬝ x) #[𝔸] (π ⬝ y)) : x #[𝔸] y := by
+  convert h.perm π⁻¹ <;> simp
+
+theorem Fresh.perm_iff [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α} {y : β} (π : Finperm 𝔸) :
+    x #[𝔸] y ↔ (π ⬝ x) #[𝔸] (π ⬝ y) :=
+  ⟨λ h ↦ h.perm π, λ h ↦ h.of_perm⟩
+
+theorem Fresh.perm_left_iff [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α} {y : β} {π : Finperm 𝔸} :
+    (π ⬝ x) #[𝔸] y ↔ x #[𝔸] (π⁻¹ ⬝ y) := by
+  convert perm_iff (x := π ⬝ x) (y := y) π⁻¹; simp
+
+theorem Fresh.perm_right_iff [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α} {y : β} {π : Finperm 𝔸} :
+    x #[𝔸] (π ⬝ y) ↔ (π⁻¹ ⬝ x) #[𝔸] y := by
+  convert perm_iff (x := x) (y := π ⬝ y) π⁻¹; simp
+
+theorem Fresh.apply_left [HasPerm 𝔸 α] [HasPerm 𝔸 α'] [HasPerm 𝔸 β] {x : α} {y : β} (h : x #[𝔸] y)
     {F : Type*} [EquivariantClass F 𝔸 α α'] (f : F) :
     (f x) #[𝔸] y := by
   obtain ⟨s, t, h⟩ := h
@@ -48,10 +64,26 @@ def Fresh.apply_left [HasPerm 𝔸 α] [HasPerm 𝔸 α'] [HasPerm 𝔸 β] {x :
   rw [Finset.eq_empty_iff_forall_notMem] at h ⊢
   simpa using h
 
-def Fresh.apply_right [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 β'] {x : α} {y : β} (h : x #[𝔸] y)
+theorem Fresh.apply_right [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 β'] {x : α} {y : β} (h : x #[𝔸] y)
     {F : Type*} [EquivariantClass F 𝔸 β β'] (f : F) :
     x #[𝔸] (f y) := by
   obtain ⟨s, t, h⟩ := h
   refine ⟨s, t.apply f, ?_⟩
+  rw [Finset.eq_empty_iff_forall_notMem] at h ⊢
+  simpa using h
+
+theorem Fresh.lift_left [HasPerm 𝔸 α] [HasPerm 𝔸 α'] [HasPerm 𝔸 β] {x : α} {y : β}
+    {F : Type*} [LinearClass F 𝔸 α α'] {f : F} (h : (f x) #[𝔸] y) :
+    x #[𝔸] y := by
+  obtain ⟨s, t, h⟩ := h
+  refine ⟨s.lift, t, ?_⟩
+  rw [Finset.eq_empty_iff_forall_notMem] at h ⊢
+  simpa using h
+
+theorem Fresh.lift_right [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 β'] {x : α} {y : β}
+    {F : Type*} [LinearClass F 𝔸 β β'] {f : F} (h : x #[𝔸] (f y)) :
+    x #[𝔸] y := by
+  obtain ⟨s, t, h⟩ := h
+  refine ⟨s, t.lift, ?_⟩
   rw [Finset.eq_empty_iff_forall_notMem] at h ⊢
   simpa using h

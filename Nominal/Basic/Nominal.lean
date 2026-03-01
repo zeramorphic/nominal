@@ -27,11 +27,6 @@ instance [MulPerm 𝔸 α] [Infinite 𝔸] {x : α} : Lattice (Support 𝔸 x) w
   inf_le_right _ _ := Finset.inter_subset_right
   le_inf _ _ _ := Finset.subset_inter
 
-def Support.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
-    {x : α} (s : Support 𝔸 x) :
-    Support 𝔸 (f x) :=
-  ⟨s.supp, s.supports.apply f⟩
-
 /-- An object is called *finitely supported* if it has a minimum finite support.
 This is a data-carrying definition.
 Classically, the existence of any finite support is enough to prove that a minimum such
@@ -62,13 +57,6 @@ theorem Support.mem_supp [HasPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (a : �
     a ∈ s.supp ↔ a ∈ s :=
   Iff.rfl
 
-@[simp]
-theorem Support.mem_apply_iff [HasPerm 𝔸 α] [HasPerm 𝔸 β]
-    {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
-    {x : α} (s : Support 𝔸 x) (a : 𝔸) :
-    a ∈ s.apply f ↔ a ∈ s :=
-  Iff.rfl
-
 instance [HasPerm 𝔸 α] {x : α} : SetLike (Finsupp 𝔸 x) 𝔸 where
   coe s := s.supp
   coe_injective' s t _ := Finsupp.ext s t
@@ -87,6 +75,10 @@ theorem Finsupp.mem_supp [HasPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (a : �
 theorem Finsupp.mem_toSupport [HasPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (a : 𝔸) :
     a ∈ s.toSupport ↔ a ∈ s :=
   Iff.rfl
+
+/-!
+## Definition of nominal sets
+-/
 
 instance commInter (α : Type*) [SemilatticeInf α] : Std.Commutative (α := α) (· ⊓ ·) :=
   ⟨inf_comm⟩
@@ -210,7 +202,6 @@ theorem Finsupp.swap_perm_injOn [Infinite 𝔸] {α : Type*} [MulPerm 𝔸 α] (
   rw [this b c hb₂ hc₂ hbc] at h'
   exact hb₁ h'
 
-/-- TODO: This is not in the source material. -/
 theorem Finsupp.mem_supp_iff_range_infinite [Infinite 𝔸] {α : Type*} [MulPerm 𝔸 α]
     (x : α) (sx : Finsupp 𝔸 x) (a : 𝔸) :
     a ∈ sx ↔ (Set.range (swap a · ⬝ x)).Infinite := by

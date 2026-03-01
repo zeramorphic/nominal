@@ -19,7 +19,7 @@ structure EquivariantMap.{v, w} (𝔸 : Type*) (α : Sort v) (β : Sort w)
   /-- The proposition that the function commutes with permutation. -/
   protected map_perm' : ∀ (π : Finperm 𝔸), ∀ x, toFun (π ⬝ x) = π ⬝ toFun x
 
-notation:25 (name := «EquivariantMapNotation») α " →ₑ[" 𝔸:25 "] " β:0 => EquivariantMap 𝔸 α β
+notation:25 (name := EquivariantMapNotation) α " →ₑ[" 𝔸:25 "] " β:0 => EquivariantMap 𝔸 α β
 
 structure LinearMap (𝔸 : Type*) (α β : Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     extends EquivariantMap 𝔸 α β where
@@ -27,11 +27,11 @@ structure LinearMap (𝔸 : Type*) (α β : Sort*) [HasPerm 𝔸 α] [HasPerm �
   protected supports_of_map_supports' : ∀ (x : α), ∀ (s : Finset 𝔸),
     Supports s (toFun x) → Supports s x
 
-notation:25 (name := «LinearMapNotation») α " →ₗ[" 𝔸:25 "] " β:0 => LinearMap 𝔸 α β
+notation:25 (name := LinearMapNotation) α " →ₗ[" 𝔸:25 "] " β:0 => LinearMap 𝔸 α β
 
 structure LinearEquiv (𝔸 : Type*) (α β : Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] extends α →ₑ[𝔸] β, α ≃ β
 
-notation:25 (name := «LinearEquivNotation») α " ≃[" 𝔸:25 "] " β:0 => LinearEquiv 𝔸 α β
+notation:25 (name := LinearEquivNotation) α " ≃[" 𝔸:25 "] " β:0 => LinearEquiv 𝔸 α β
 
 class EquivariantClass (F 𝔸 : Type*) (α β : outParam Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     extends FunLike F α β where
