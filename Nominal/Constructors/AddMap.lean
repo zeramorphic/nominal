@@ -19,9 +19,6 @@ structure AddMap (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     (α β : Sort*) [Nominal 𝔸 α] [Nominal 𝔸 β] where
   supp' : Finset 𝔸
   toFun (x : α) : supp x = supp' → β
-  map_perm' (x : α) (π : Finperm 𝔸) (hπ : ∀ a ∈ supp', π a = a)
-    (hx₁ : supp x = supp') (hx₂ : supp (π ⬝ x) = supp') :
-    toFun (π ⬝ x) hx₂ = π ⬝ toFun x hx₁
   map_supp' (x : α) (hx : supp x = supp') :
     supp (toFun x hx) = supp'
 
@@ -39,11 +36,6 @@ instance : MulPerm 𝔸 (α →&[𝔸] β) where
   perm π f := {
     supp' := π ⬝ f.supp'
     toFun x hx := π ⬝ f.toFun (π⁻¹ ⬝ x) (by rw [map_perm, hx, inv_perm_eq_iff])
-    map_perm' x π' hπ hx₁ hx₂ := by
-      have := f.map_perm' (π⁻¹ ⬝ x) (π⁻¹ * π' * π) (by aesop) (by simp_all) (by simp_all)
-      simp only [mul_perm, perm_inv_perm] at this
-      rw [this]
-      simp
     map_supp' x hx := by simpa using f.map_supp' (π⁻¹ ⬝ x) (by simp [hx])
   }
   one_perm _ := by apply AddMap.ext' <;> simp
@@ -68,17 +60,26 @@ def AddMap.supp'' : (α →&[𝔸] β) →ₗ[𝔸] Finset 𝔸 where
         rw [← hπ a (hs a ha)]
         simpa
     · intro x hf hg
-      have := f.map_perm' (π⁻¹ ⬝ x) π (by aesop) ?_ (by simpa)
-      simp only [perm_inv_perm] at this
-      rw [this]
-      rfl
+      change π ⬝ _ = _
+      have : supp (π⁻¹ ⬝ x) = f.supp' := by
+        rw [map_perm, hf]
+        apply inv_perm_perm
+      rw [supp_supports (f.toFun (π⁻¹ ⬝ x) this) π]
+      congr
+      · apply supp_supports
+        intro a ha
+        rw [hg] at ha
+        conv_lhs => rw [← hπ a (hs a ha), Finperm.inv_apply_self]
+      · intro a ha
+        rw [f.map_supp'] at ha
+        rw [hπ a (hs a ha)]
 
 instance : Nominal 𝔸 (α →&[𝔸] β) where
   finsupp f := Finsupp.liftNominal (AddMap.supp'' (𝔸 := 𝔸)) f.supp' (by simp; rfl)
 
 @[simp]
-theorem AddMap.supp_mk_eq (s f h₁ h₂) :
-    supp (⟨s, f, h₁, h₂⟩ : α →&[𝔸] β) = s :=
+theorem AddMap.supp_mk_eq (s f h) :
+    supp (⟨s, f, h⟩ : α →&[𝔸] β) = s :=
   rfl
 
 /-!
@@ -98,8 +99,8 @@ run_cmd Lean.Elab.Command.liftTermElabM do
     (some { numArgs := 8, coercee := 7, type := .coeFun })
 
 @[simp]
-theorem AddMap.apply_mk_eq (s f h₁ h₂) (x : α) (hx) :
-    (⟨s, f, h₁, h₂⟩ : α →&[𝔸] β) x hx = f x hx :=
+theorem AddMap.apply_mk_eq (s f h) (x : α) (hx) :
+    (⟨s, f, h⟩ : α →&[𝔸] β) x hx = f x hx :=
   rfl
 
 @[ext]
@@ -124,8 +125,10 @@ theorem AddMap.map_perm_aux {f : α →&[𝔸] β} {x : α}
 @[simp]
 theorem AddMap.map_perm (f : α →&[𝔸] β) (x : α) (π : Finperm 𝔸) (hπ : ∀ a ∈ supp f, π a = a)
     (hx : supp (𝔸 := 𝔸) (π ⬝ x) = supp f) :
-    f (π ⬝ x) hx = π ⬝ f x (map_perm_aux hπ hx) :=
-  f.map_perm' x π hπ _ _
+    f (π ⬝ x) hx = f x (map_perm_aux hπ hx) := by
+  have := supp_supports (π ⬝ x) π (by rwa [hx])
+  rw [perm_left_cancel_iff] at this
+  congr
 
 @[simp]
 theorem AddMap.perm_map (f : α →&[𝔸] β) (π : Finperm 𝔸)
@@ -159,10 +162,6 @@ def AddMap.curry {F : Type*} [LinearClass F 𝔸 (α &[𝔸] γ) β] (f : F) :
   toFun z := {
     supp' := supp z
     toFun x h := f ⟨x, z, λ _ ↦ by rw [supports_iff, supports_iff, h]⟩
-    map_perm' x π hπ hx₁ hx₂ := by
-      rw [← EquivariantClass.map_perm]
-      congr
-      exact (supp_supports z π hπ).symm
     map_supp' x hx := by
       rw [supp_apply_eq, AddProd.supp_eq_snd]
       rfl
