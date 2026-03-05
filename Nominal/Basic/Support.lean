@@ -194,7 +194,7 @@ def Supports.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F
   supports_of_map_supports f x s hs
 
 omit [DecidableEq 𝔸] in
-@[simp]
+/-- This isn't a `@[simp]` lemma because it's not always wanted. -/
 theorem Supports.apply_iff [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
     {x : α} (s : Finset 𝔸) :
     Supports s (f x) ↔ Supports s x :=

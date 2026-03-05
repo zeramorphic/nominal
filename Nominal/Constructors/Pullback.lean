@@ -13,13 +13,13 @@ structure Pullback {F G : Type*} [FunLike F α γ] [FunLike G β γ]
     (f : F) (g : G) where
   fst : α
   snd : β
-  prop : f fst = g snd
+  prop' : f fst = g snd
 
 instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
     (f : F) (g : G) :
     MulPerm 𝔸 (Pullback f g) where
-  perm π x := ⟨π ⬝ x.fst, π ⬝ x.snd, by rw [map_perm, map_perm, x.prop]⟩
+  perm π x := ⟨π ⬝ x.fst, π ⬝ x.snd, by rw [map_perm, map_perm, x.prop']⟩
   one_perm := by simp
   mul_perm := by simp
 
@@ -30,6 +30,13 @@ def Pullback.fstₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
   toFun x := x.fst
   map_perm' _ _ := rfl
 
+@[simp]
+theorem Pullback.fstₑ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
+    {f : F} {g : G} (x : α) (y : β) (h : f x = g y) :
+    fstₑ (⟨x, y, h⟩ : Pullback f g) = x :=
+  rfl
+
 def Pullback.sndₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
     {f : F} {g : G} :
@@ -37,10 +44,86 @@ def Pullback.sndₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
   toFun x := x.snd
   map_perm' _ _ := rfl
 
-@[ext]
-theorem Pullback.ext [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+@[simp]
+theorem Pullback.sndₑ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
+    {f : F} {g : G} (x : α) (y : β) (h : f x = g y) :
+    sndₑ (⟨x, y, h⟩ : Pullback f g) = y :=
+  rfl
+
+theorem Pullback.propₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
+    {f : F} {g : G} (x : Pullback f g) :
+    f (fstₑ x) = g (sndₑ x) :=
+  x.prop'
+
+@[ext 100]
+theorem Pullback.extₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
     {f : F} {g : G} (x y : Pullback f g) (h₁ : fstₑ x = fstₑ y) (h₂ : sndₑ x = sndₑ y) :
+    x = y := by
+  cases x; cases h₁; cases h₂; rfl
+
+theorem Pullback.supportsₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
+    {f : F} {g : G} {x : Pullback f g}
+    (s : Finset 𝔸) (h₁ : Supports s (fstₑ x)) (h₂ : Supports s (sndₑ x)) :
+    Supports s x := by
+  intro π hπ
+  ext
+  · simp [h₁ π hπ]
+  · simp [h₂ π hπ]
+
+/-- If `g` is linear, `fst` is linear.
+Note that it's `g` not `f` we're making the assumption on! -/
+def Pullback.fstₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α γ] [LinearClass G 𝔸 β γ]
+    {f : F} {g : G} :
+    Pullback f g →ₗ[𝔸] α where
+  toFun x := x.fst
+  map_perm' _ _ := rfl
+  supports_of_map_supports' x s hs := by
+    apply supportsₑ s hs
+    have := hs.apply f
+    rw [x.prop'] at this
+    exact supports_of_map_supports g _ s this
+
+def Pullback.sndₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F G : Type*} [LinearClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
+    {f : F} {g : G} :
+    Pullback f g →ₗ[𝔸] β where
+  toFun x := x.snd
+  map_perm' _ _ := rfl
+  supports_of_map_supports' x s hs := by
+    apply supportsₑ s _ hs
+    have := hs.apply g
+    rw [← x.prop'] at this
+    exact supports_of_map_supports f _ s this
+
+@[simp]
+theorem Pullback.fstₗ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α γ] [LinearClass G 𝔸 β γ]
+    {f : F} {g : G} (x : α) (y : β) (h : f x = g y) :
+    fstₗ (⟨x, y, h⟩ : Pullback f g) = x :=
+  rfl
+
+@[simp]
+theorem Pullback.sndₗ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F G : Type*} [LinearClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
+    {f : F} {g : G} (x : α) (y : β) (h : f x = g y) :
+    sndₗ (⟨x, y, h⟩ : Pullback f g) = y :=
+  rfl
+
+theorem Pullback.propₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F G : Type*} [LinearClass F 𝔸 α γ] [LinearClass G 𝔸 β γ]
+    {f : F} {g : G} (x : Pullback f g) :
+    f (fstₗ x) = g (sndₗ x) :=
+  x.prop'
+
+@[ext]
+theorem Pullback.extₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F G : Type*} [LinearClass F 𝔸 α γ] [LinearClass G 𝔸 β γ]
+    {f : F} {g : G} (x y : Pullback f g) (h₁ : fstₗ x = fstₗ y) (h₂ : sndₗ x = sndₗ y) :
     x = y := by
   cases x; cases h₁; cases h₂; rfl
 

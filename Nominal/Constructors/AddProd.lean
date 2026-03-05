@@ -106,11 +106,11 @@ def AddProd.support_of_supports_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α 
 def AddProd.map [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G) :
     α &[𝔸] γ →ₗ[𝔸] β &[𝔸] δ where
-  toFun x := ⟨f (fst x), g (snd x), by simp⟩
+  toFun x := ⟨f (fst x), g (snd x), by simp [Supports.apply_iff]⟩
   map_perm' := by aesop
   supports_of_map_supports' x s hs := by
     apply supports_of_map_supports (fst (𝔸 := 𝔸))
-    simpa using hs.apply (fst (𝔸 := 𝔸))
+    simpa [Supports.apply_iff] using hs.apply (fst (𝔸 := 𝔸))
 
 @[simp]
 theorem AddProd.map_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
@@ -129,16 +129,16 @@ theorem AddProd.map_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [M
 def AddProd.first [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F) :
     α &[𝔸] γ →ₗ[𝔸] β &[𝔸] γ where
-  toFun x := ⟨f (fst x), snd x, by simp⟩
+  toFun x := ⟨f (fst x), snd x, by simp [Supports.apply_iff]⟩
   map_perm' := by aesop
   supports_of_map_supports' x s hs := by
     apply supports_of_map_supports (fst (𝔸 := 𝔸))
-    simpa using hs.apply (fst (𝔸 := 𝔸))
+    simpa [Supports.apply_iff] using hs.apply (fst (𝔸 := 𝔸))
 
 def AddProd.second [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [LinearClass G 𝔸 γ δ] (g : G) :
     α &[𝔸] γ →ₗ[𝔸] α &[𝔸] δ where
-  toFun x := ⟨fst x, g (snd x), by simp⟩
+  toFun x := ⟨fst x, g (snd x), by simp [Supports.apply_iff]⟩
   map_perm' := by aesop
   supports_of_map_supports' x s hs := by
     apply supports_of_map_supports (fst (𝔸 := 𝔸))
@@ -151,7 +151,7 @@ def AddProd.second [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
 def AddProd.leftUnit [Infinite 𝔸] [Nominal 𝔸 α] :
     Finset 𝔸 &[𝔸] α ≃[𝔸] α where
   toFun := snd
-  invFun x := ⟨supp x, x, by simp⟩
+  invFun x := ⟨supp x, x, by simp [Supports.apply_iff]⟩
   map_perm' := by simp
   left_inv := by
     intro x
@@ -164,7 +164,7 @@ def AddProd.leftUnit [Infinite 𝔸] [Nominal 𝔸 α] :
 def AddProd.rightUnit [Infinite 𝔸] [Nominal 𝔸 α] :
     α &[𝔸] Finset 𝔸 ≃[𝔸] α where
   toFun := fst
-  invFun x := ⟨x, supp x, by simp⟩
+  invFun x := ⟨x, supp x, by simp [Supports.apply_iff]⟩
   map_perm' := by simp
   left_inv := by
     intro x
@@ -178,7 +178,7 @@ def AddProd.assoc [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm �
     (α &[𝔸] β) &[𝔸] γ ≃[𝔸] α &[𝔸] (β &[𝔸] γ) where
   toFun x := {
     fst' := fst (fst x),
-    snd' := ⟨snd (fst x), snd x, by simp⟩
+    snd' := ⟨snd (fst x), snd x, by simp [Supports.apply_iff]⟩
     supports_iff_supports' := by
       intro s
       simp only [Supports.apply_iff]
@@ -186,7 +186,7 @@ def AddProd.assoc [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm �
       simp only [fst_mk, Supports.apply_iff]
   }
   invFun x := {
-    fst' := ⟨fst x, fst (snd x), by simp⟩
+    fst' := ⟨fst x, fst (snd x), by simp [Supports.apply_iff]⟩
     snd' := snd (snd x),
     supports_iff_supports' := by
       intro s
