@@ -33,7 +33,8 @@ structure LinearEquiv (𝔸 : Type*) (α β : Sort*) [HasPerm 𝔸 α] [HasPerm 
 
 notation:25 (name := LinearEquivNotation) α " ≃[" 𝔸:25 "] " β:0 => LinearEquiv 𝔸 α β
 
-class EquivariantClass (F 𝔸 : Type*) (α β : outParam Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
+class EquivariantClass (F : Type*) (𝔸 : outParam Type*) (α β : outParam Sort*)
+    [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     extends FunLike F α β where
   map_perm : ∀ (f : F), ∀ (π : Finperm 𝔸), ∀ (x : α), f (π ⬝ x) = π ⬝ f x
 
@@ -41,7 +42,8 @@ export EquivariantClass (map_perm)
 
 attribute [simp] map_perm
 
-class LinearClass (F 𝔸 : Type*) (α β : outParam Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
+class LinearClass (F : Type*) (𝔸 : outParam Type*) (α β : outParam Sort*)
+    [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     extends EquivariantClass F 𝔸 α β where
   supports_of_map_supports : ∀ (f : F), ∀ (x : α), ∀ (s : Finset 𝔸),
     Supports s (f x) → Supports s x

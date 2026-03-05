@@ -1,4 +1,3 @@
-import Nominal.Basic.Support
 import Nominal.Constructors.Pullback
 
 /-!
@@ -57,7 +56,7 @@ def InternalPi.coe [MulPerm 𝔸 α] {g : β →ₗ[𝔸] α} {t : γ →ₗ[�
     (b : β) (hb : g b = val f) : γ :=
   f.toFun b hb
 
-/-- External application of an internal linear function. -/
+/-- External application of an internal dependent function. -/
 instance [MulPerm 𝔸 α] {g : β →ₗ[𝔸] α} {t : γ →ₗ[𝔸] β} : CoeFun (InternalPi g t)
     (λ f ↦ (b : β) → g b = InternalPi.val f → γ) where
   coe := InternalPi.coe

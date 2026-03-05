@@ -200,7 +200,7 @@ theorem AddMap.uncurry_curry {F : Type*} [LinearClass F 𝔸 (α &[𝔸] γ) β]
 @[simp]
 theorem AddMap.curry_uncurry {F : Type*} [LinearClass F 𝔸 γ (α →&[𝔸] β)] (f : F) (z : γ) :
     curry (uncurry (𝔸 := 𝔸) f) z = f z := by
-  apply AddMap.ext _ _ <;> aesop
+  apply AddMap.ext _ _ <;> aesop (add simp supp_apply_eq)
 
 def AddMap.curryEquiv : (α &[𝔸] γ →ₗ[𝔸] β) ≃ (γ →ₗ[𝔸] α →&[𝔸] β) where
   toFun := curry

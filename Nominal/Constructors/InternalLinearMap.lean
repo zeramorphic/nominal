@@ -267,7 +267,7 @@ theorem InternalLinearMap.uncurry_curry [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nom
 theorem InternalLinearMap.curry_uncurry [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
     {F : Type*} [LinearClass F 𝔸 γ (α →ᵢₗ[𝔸] β)] (f : F) (z : γ) :
     curry (uncurry (𝔸 := 𝔸) f) z = f z := by
-  apply InternalLinearMap.ext _ _ <;> simp
+  apply InternalLinearMap.ext _ _ <;> simp [_root_.supp_apply_eq]
 
 def InternalLinearMap.curryEquiv [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ] :
     (α ⊗[𝔸] γ →ₗ[𝔸] β) ≃ (γ →ₗ[𝔸] α →ᵢₗ[𝔸] β) where

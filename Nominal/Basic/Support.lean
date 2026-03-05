@@ -129,7 +129,7 @@ theorem supp_apply_subset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     supp (𝔸 := 𝔸) (f x) ⊆ supp x :=
   (supp_subset (f x)) ((supp_supports (𝔸 := 𝔸) x).apply f)
 
-@[simp]
+/-- This is not a `@[simp]` lemma because this the RHS is not always actually simpler. -/
 theorem supp_apply_eq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F) (x : α) :
     supp (𝔸 := 𝔸) (f x) = supp x :=
@@ -175,6 +175,7 @@ protected theorem Finset.supports_iff {α : Type*} [Infinite 𝔸] [Nominal 𝔸
 ## Moving supports along equivariant maps
 -/
 
+@[simps]
 def Support.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
     {x : α} (s : Support 𝔸 x) :
     Support 𝔸 (f x) :=
