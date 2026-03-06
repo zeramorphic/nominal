@@ -97,3 +97,17 @@ theorem Fresh.symm [HasPerm 𝔸 α] [HasPerm 𝔸 β] {x : α} {y : β} (h : x 
 theorem Fresh.symm_iff [HasPerm 𝔸 α] [HasPerm 𝔸 β] (x : α) (y : β) :
     x #[𝔸] y ↔ y #[𝔸] x :=
   ⟨symm, symm⟩
+
+@[simp]
+theorem Finset.empty_fresh {β : Type*} [Nominal 𝔸 α] [MulPerm 𝔸 β] (x : α) :
+    x #[𝔸] (∅ : Finset β) := by
+  use (Nominal.finsupp x).toSupport
+  use ⟨∅, by intro π hπ; ext; simp⟩
+  simp
+
+@[simp]
+theorem Finset.fresh_empty {β : Type*} [Nominal 𝔸 α] [MulPerm 𝔸 β] (x : α) :
+    (∅ : Finset β) #[𝔸] x := by
+  use ⟨∅, by intro π hπ; ext; simp⟩
+  use (Nominal.finsupp x).toSupport
+  simp

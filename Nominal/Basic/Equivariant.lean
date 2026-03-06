@@ -183,17 +183,27 @@ def EquivariantMap.refl (α : Sort*) [HasPerm 𝔸 α] : α →ₑ[𝔸] α wher
   toFun := id
   map_perm' _ _ := rfl
 
-def EquivariantMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
-    (f : α →ₑ[𝔸] β) (g : β →ₑ[𝔸] γ) : α →ₑ[𝔸] γ where
+def EquivariantClass.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 β γ]
+    (f : F) (g : G) : α →ₑ[𝔸] γ where
   toFun := g ∘ f
   map_perm' π x := by simp
+
+def EquivariantMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
+    (f : α →ₑ[𝔸] β) (g : β →ₑ[𝔸] γ) : α →ₑ[𝔸] γ :=
+  EquivariantClass.trans f g
 
 def LinearMap.refl (α : Sort*) [HasPerm 𝔸 α] : α →ₗ[𝔸] α where
   supports_of_map_supports' _ _ := id
   __ := EquivariantMap.refl α
 
-def LinearMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
-    (f : α →ₗ[𝔸] β) (g : β →ₗ[𝔸] γ) : α →ₗ[𝔸] γ where
+def LinearClass.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
+    {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 β γ]
+    (f : F) (g : G) : α →ₗ[𝔸] γ where
   supports_of_map_supports' x s hs :=
     supports_of_map_supports f x s (supports_of_map_supports g (f x) s hs)
-  __ := f.toEquivariantMap.trans g.toEquivariantMap
+  __ := EquivariantClass.trans f g
+
+def LinearMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
+    (f : α →ₗ[𝔸] β) (g : β →ₗ[𝔸] γ) : α →ₗ[𝔸] γ :=
+  LinearClass.trans f g

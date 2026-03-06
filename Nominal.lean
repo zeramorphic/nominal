@@ -15,5 +15,6 @@ import Nominal.Constructors.Discrete
 import Nominal.Constructors.Function
 import Nominal.Constructors.InternalLinearMap
 import Nominal.Constructors.InternalPi
+import Nominal.Constructors.Junk
 import Nominal.Constructors.Pullback
 import Nominal.Constructors.Tensor
