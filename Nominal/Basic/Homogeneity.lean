@@ -1,0 +1,229 @@
+import Mathlib.Data.Finset.Sort
+import Nominal.Basic.Nominal
+
+/-!
+# Homogeneity
+
+In this file, we prove various forms of the *homogeneity lemma*. Broadly speaking, this
+lemma allows us to extend a given finite description of a permutation into a full
+`Finperm 𝔸`. For example, we can produce a finite permutation extending a given bijection
+`s ≃ t` of finite sets of atoms, and we can produce a finite permutation that maps
+a given finite set `s` outside another given set `t`.
+
+For good computational behaviour, we assume at various points that `𝔸` is linearly ordered
+or is constructively infinite.
+-/
+
+variable {𝔸 : Type*} [DecidableEq 𝔸] [LinearOrder 𝔸]
+
+/-- Like `Finset.equivFin` but computable, making use of a designated linear order on `𝔸`. -/
+def Finset.computeEquivFin (s : Finset 𝔸) :
+    (s : Finset 𝔸) ≃ Fin s.card where
+  toFun x := {
+    val := s.sort.idxOf x.val,
+    isLt := (List.idxOf_lt_length_of_mem (by simp)).trans_eq (by simp)
+  }
+  invFun n := {
+    val := s.sort.get (n.cast (by simp)),
+    property := by
+      rw [← mem_sort (· ≤ ·)]
+      simp only [List.get_eq_getElem, Fin.val_cast, List.getElem_mem]
+  }
+  left_inv := by rintro ⟨x, h⟩; simp
+  right_inv := by rintro ⟨x, h⟩; simp
+
+omit [LinearOrder 𝔸] in
+theorem Finset.sdiff_card_eq_sdiff_card {s t : Finset 𝔸} (e : s ≃ t) :
+    (t \ s).card = (s \ t).card := by
+  rw [Finset.card_sdiff_eq_card_sdiff_iff]
+  exact Finset.card_eq_of_equiv e.symm
+
+def Finperm.diffEquiv {s t : Finset 𝔸} (e : s ≃ t) :
+    (t \ s : Finset 𝔸) ≃ (s \ t : Finset 𝔸) :=
+  (t \ s).computeEquivFin.trans
+    ((finCongr (Finset.sdiff_card_eq_sdiff_card e)).trans (s \ t).computeEquivFin.symm)
+
+theorem Finperm.diffEquiv_symm {s t : Finset 𝔸} (e : s ≃ t)
+    (a : (t \ s : Finset 𝔸)) :
+    diffEquiv e.symm (diffEquiv e a) = a := by
+  unfold diffEquiv
+  simp
+
+def Finperm.ofEquivMap {s t : Finset 𝔸} (e : s ≃ t) (a : 𝔸) : 𝔸 :=
+  if hs : a ∈ s then
+    e ⟨a, hs⟩
+  else if ht : a ∈ t then
+    diffEquiv e ⟨a, by grind⟩
+  else
+    a
+
+theorem Finperm.ofEquivMap_symm {s t : Finset 𝔸} (e : s ≃ t) (a : 𝔸) :
+    ofEquivMap e.symm (ofEquivMap e a) = a := by
+  unfold ofEquivMap
+  by_cases hs : a ∈ s
+  · simp [hs]
+  by_cases ht : a ∈ t
+  · simp only [hs, ht, ↓reduceDIte, Subtype.coe_eta, dite_eq_ite]
+    have := (diffEquiv e ⟨a, by grind⟩).prop
+    rw [Finset.mem_sdiff] at this
+    simp only [this.2, ↓reduceDIte, this.1, ↓reduceIte, diffEquiv_symm]
+  · simp only [hs, ht, ↓reduceDIte]
+
+/-- *The homogeneity lemma*: there is a `Finperm 𝔸` extending any given equivalence
+of finite sets `s ≃ t`, acting as the identity outside `s ∪ t` -/
+def Finperm.ofEquiv {s t : Finset 𝔸} (e : s ≃ t) : Finperm 𝔸 where
+  toFun := ofEquivMap e
+  invFun := ofEquivMap e.symm
+  left_inv := ofEquivMap_symm e
+  right_inv := ofEquivMap_symm e.symm
+  support := (s ∪ t).filter (λ x ↦ ofEquivMap e x ≠ x)
+  mem_support_iff' a := by
+    simp only [ne_eq, Finset.mem_filter, Finset.mem_union, and_iff_right_iff_imp]
+    unfold ofEquivMap
+    split_ifs <;> tauto
+
+theorem Finperm.ofEquiv_apply_of_mem {s t : Finset 𝔸} (e : s ≃ t)
+    (a : 𝔸) (ha : a ∈ s) :
+    ofEquiv e a = e ⟨a, ha⟩ := by
+  rw [ofEquiv, mk_apply, Equiv.coe_fn_mk, ofEquivMap, dif_pos ha]
+
+theorem Finperm.ofEquiv_apply_of_not_mem {s t : Finset 𝔸} (e : s ≃ t)
+    (a : 𝔸) (has : a ∉ s) (hat : a ∉ t) :
+    ofEquiv e a = a := by
+  rw [ofEquiv, mk_apply, Equiv.coe_fn_mk, ofEquivMap, dif_neg has, dif_neg hat]
+
+@[simp]
+theorem Finperm.ofEquiv_inv {s t : Finset 𝔸} (e : s ≃ t) :
+    (ofEquiv e)⁻¹ = ofEquiv e.symm := by
+  ext; rfl
+
+omit [DecidableEq 𝔸] [LinearOrder 𝔸] in
+theorem Function.Embedding.toEquivRangeFinset_aux {s t : Finset 𝔸} (f : s ↪ t)
+    (x : (s.attach.map f).map (subtype (· ∈ t))) :
+    ∃! a : s, a ∈ s.attach ∧ (λ y ↦ (f y : 𝔸) = x) a := by
+  obtain ⟨x, h⟩ := x
+  simp only [Finset.mem_attach, true_and]
+  simp only [Finset.mem_map, Finset.mem_attach, true_and, Subtype.exists, subtype_apply,
+    exists_and_right, exists_eq_right] at h
+  obtain ⟨hx, a, ha, h⟩ := h
+  refine ⟨⟨a, ha⟩, congr_arg _ h, ?_⟩
+  · intro b hb
+    rw [Subtype.coe_eq_iff] at hb
+    obtain ⟨h', hb⟩ := hb
+    exact f.injective (hb.trans h.symm)
+
+def Function.Embedding.toEquivRangeFinset {s t : Finset 𝔸} (f : s ↪ t) :
+    s ≃ (s.attach.map f).map (subtype _) where
+  toFun x := ⟨f x, by simp⟩
+  invFun x := s.attach.choose (λ y ↦ (f y : 𝔸) = x) (toEquivRangeFinset_aux f x)
+  left_inv := by
+    rintro ⟨x, hx⟩
+    simp only
+    apply f.injective
+    ext
+    apply s.attach.choose_property (λ y ↦ (f y : 𝔸) = (f ⟨x, hx⟩))
+  right_inv := by
+    rintro ⟨x, hx⟩
+    simp only [Subtype.mk.injEq]
+    apply s.attach.choose_property (λ y ↦ (f y : 𝔸) = x)
+
+/-- *The homogeneity lemma*: there is a `Finperm 𝔸` extending any given embedding
+of finite sets `s ↪ t`, acting as the identity outside `s ∪ t` -/
+def Finperm.ofInj {s t : Finset 𝔸} (f : s ↪ t) : Finperm 𝔸 :=
+  Finperm.ofEquiv f.toEquivRangeFinset
+
+theorem Finperm.ofInj_apply_of_mem {s t : Finset 𝔸} (f : s ↪ t)
+    (a : 𝔸) (ha : a ∈ s) :
+    ofInj f a = f ⟨a, ha⟩ := by
+  rw [ofInj, ofEquiv_apply_of_mem]
+  rfl
+
+theorem Finperm.ofInj_apply_of_not_mem {s t : Finset 𝔸} (f : s ↪ t)
+    (a : 𝔸) (has : a ∉ s) (hat : a ∉ t) :
+    ofInj f a = a := by
+  rw [ofInj, ofEquiv_apply_of_not_mem _ _ has]
+  aesop
+
+/-!
+## Freshening
+-/
+
+/-- A constructive infinity principle. -/
+class CInfinite (𝔸 : Type*) where
+  getNotMem : Finset 𝔸 → 𝔸
+  getNotMem_notMem : ∀ s, getNotMem s ∉ s
+
+variable [CInfinite 𝔸]
+
+instance : Infinite 𝔸 where
+  not_finite h := by
+    have := Fintype.ofFinite 𝔸
+    have := CInfinite.getNotMem_notMem (𝔸 := 𝔸) Finset.univ
+    simp at this
+
+/-- Given a set `s`, generate a stream of distinct elements, disjoint from `s`. -/
+def CInfinite.stream (s : Finset 𝔸) (n : ℕ) : 𝔸 :=
+  getNotMem (s ∪ (Finset.range n).attach.image
+    (λ k ↦ have := Finset.mem_range.mp k.prop; stream s k.val))
+
+omit [LinearOrder 𝔸] in
+theorem CInfinite.stream_notMem (s : Finset 𝔸) (n : ℕ) :
+    stream s n ∉ s := by
+  rw [stream]
+  have := getNotMem_notMem (s ∪ (Finset.range n).attach.image (λ k ↦ stream s k.val))
+  grind
+
+omit [LinearOrder 𝔸] in
+theorem CInfinite.stream_injective (s : Finset 𝔸) :
+    Function.Injective (stream s) := by
+  intro n₁ n₂ h
+  wlog hn : n₁ < n₂
+  · obtain (hn' | hn' | hn') := lt_trichotomy n₁ n₂
+    · contradiction
+    · exact hn'
+    · exact (this s h.symm hn').symm
+  have := getNotMem_notMem (s ∪ (Finset.range n₂).attach.image (λ k ↦ stream s k.val))
+  simp only [Finset.mem_union, Finset.mem_image, Finset.mem_attach, true_and, Subtype.exists,
+    Finset.mem_range, exists_prop, not_or, not_exists, not_and] at this
+  conv_rhs at h => rw [stream]
+  cases this.2 n₁ hn h
+
+/-- Given sets `s` and `t`, create a new set of the same size as `s`, but disjoint from `t`. -/
+def CInfinite.freshen (s t : Finset 𝔸) : Finset 𝔸 :=
+  (Finset.range s.card).map ⟨stream t, stream_injective t⟩
+
+def CInfinite.freshenEquiv (s t : Finset 𝔸) : s ≃ freshen s t :=
+  s.computeEquivFin.trans
+    ((finCongr (by rw [freshen, Finset.card_map, Finset.card_range])).trans
+      (freshen s t).computeEquivFin.symm)
+
+omit [LinearOrder 𝔸] in
+theorem CInfinite.freshen_disjoint (s t : Finset 𝔸) :
+    Disjoint (freshen s t) t := by
+  rw [Finset.disjoint_iff_ne]
+  rintro a ha b hb rfl
+  simp only [freshen, Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk] at ha
+  obtain ⟨n, hn, rfl⟩ := ha
+  exact stream_notMem t n hb
+
+/-- Another useful statement of the homogeneity lemma: for any two finite sets `s, t`,
+there is a finite permutation that maps `s` outside `t`, and is the identity on `t \ s`. -/
+def Finperm.freshen (s t : Finset 𝔸) : Finperm 𝔸 :=
+  Finperm.ofEquiv (CInfinite.freshenEquiv s t)
+
+theorem Finperm.freshen_notMem_of_mem (s t : Finset 𝔸)
+    (a : 𝔸) (ha : a ∈ s) :
+    freshen s t a ∉ t := by
+  rw [freshen, ofEquiv_apply_of_mem _ a ha]
+  intro ha'
+  have := CInfinite.freshen_disjoint s t
+  rw [Finset.disjoint_iff_ne] at this
+  exact this _ (((CInfinite.freshenEquiv s t) ⟨a, ha⟩).prop) _ ha' rfl
+
+theorem Finperm.freshen_apply_of_not_mem (s t : Finset 𝔸)
+    (a : 𝔸) (has : a ∉ s) (hat : a ∈ t) :
+    freshen s t a = a := by
+  rw [freshen, ofEquiv_apply_of_not_mem _ _ has]
+  have := CInfinite.freshen_disjoint s t
+  rw [Finset.disjoint_iff_ne] at this
+  grind

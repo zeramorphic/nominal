@@ -2,6 +2,7 @@ import Nominal.Basic.Equivariant
 import Nominal.Basic.Finperm
 import Nominal.Basic.Fresh
 import Nominal.Basic.HasPerm
+import Nominal.Basic.Homogeneity
 import Nominal.Basic.Nominal
 import Nominal.Basic.Support
 import Nominal.Basic.Supports

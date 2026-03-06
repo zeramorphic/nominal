@@ -213,5 +213,5 @@ theorem Junk.lift_drop [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     · intro ha
       refine ⟨(this a).mp (Or.inr ha), ?_⟩
       have := (f x).fresh
-      simp [Nominal.fresh_iff, Finset.eq_empty_iff_forall_notMem,] at this
+      simp [Nominal.fresh_iff, Finset.eq_empty_iff_forall_notMem] at this
       tauto
