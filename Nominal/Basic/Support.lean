@@ -158,7 +158,6 @@ protected theorem Finset.supp_name_eq {α : Type*} [Infinite 𝔸] [Nominal 𝔸
     supp (𝔸 := 𝔸) = .refl (Finset 𝔸) := by
   ext s : 1
   simp
-  rfl
 
 @[simp]
 theorem supports_name_iff [Infinite 𝔸] (t : Finset 𝔸) (a : 𝔸) :

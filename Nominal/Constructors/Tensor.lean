@@ -192,6 +192,13 @@ theorem Tensor.mapₗ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] 
     snd (mapₗ f g x) = g (snd x) :=
   rfl
 
+@[simp]
+theorem Tensor.mapₗ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G)
+    (x : α) (y : γ) (h : x #[𝔸] y) :
+    mapₗ f g ⟨x, y, h⟩ = ⟨f x, g y, (h.apply_left f).apply_right g⟩ :=
+  rfl
+
 def Tensor.firstₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F) :
     α ⊗[𝔸] γ →ₗ[𝔸] β ⊗[𝔸] γ where
@@ -200,17 +207,24 @@ def Tensor.firstₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
   __ := firstₑ f
 
 @[simp]
-theorem Tensor.firstₗ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Tensor.firstₗ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F)
     (x : α ⊗[𝔸] γ) :
     fst (firstₗ f x) = f (fst x) :=
   rfl
 
 @[simp]
-theorem Tensor.firstₗ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Tensor.firstₗ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F)
     (x : α ⊗[𝔸] γ) :
     snd (firstₗ f x) = snd x :=
+  rfl
+
+@[simp]
+theorem Tensor.firstₗ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    {F : Type*} [LinearClass F 𝔸 α β] (f : F)
+    (x : α) (y : γ) (h : x #[𝔸] y) :
+    firstₗ f ⟨x, y, h⟩ = ⟨f x, y, h.apply_left f⟩ :=
   rfl
 
 def Tensor.secondₗ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
@@ -221,17 +235,24 @@ def Tensor.secondₗ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
   __ := secondₑ g
 
 @[simp]
-theorem Tensor.secondₗ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Tensor.secondₗ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [LinearClass G 𝔸 γ δ] (g : G)
     (x : α ⊗[𝔸] γ) :
     fst (secondₗ g x) = fst x :=
   rfl
 
 @[simp]
-theorem Tensor.secondₗ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Tensor.secondₗ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [LinearClass G 𝔸 γ δ] (g : G)
     (x : α ⊗[𝔸] γ) :
     snd (secondₗ g x) = g (snd x) :=
+  rfl
+
+@[simp]
+theorem Tensor.secondₗ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    {G : Type*} [LinearClass G 𝔸 γ δ] (g : G)
+    (x : α) (y : γ) (h : x #[𝔸] y) :
+    secondₗ g ⟨x, y, h⟩ = ⟨x, g y, h.apply_right g⟩ :=
   rfl
 
 /-!
@@ -325,3 +346,20 @@ def Tensor.symm [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
   toFun x := ⟨snd x, fst x, x.fresh.symm⟩
   invFun x := ⟨snd x, fst x, x.fresh.symm⟩
   map_perm' := by aesop
+
+@[simp]
+theorem Tensor.symm_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β]
+    (x : α ⊗[𝔸] β) :
+    snd (symm x) = fst x :=
+  rfl
+
+@[simp]
+theorem Tensor.symm_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β]
+    (x : α ⊗[𝔸] β) :
+    fst (symm x) = snd x :=
+  rfl
+
+@[simp]
+theorem Tensor.symm_symm [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
+    (symm (α := α) (β := β)).symm = symm (𝔸 := 𝔸) (β := α) (α := β) :=
+  rfl

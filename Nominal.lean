@@ -6,12 +6,16 @@ import Nominal.Basic.Homogeneity
 import Nominal.Basic.Nominal
 import Nominal.Basic.Support
 import Nominal.Basic.Supports
+import Nominal.Category.CartesianMonoidal
 import Nominal.Category.FinBij
+import Nominal.Category.Junk
 import Nominal.Category.Monoidal
 import Nominal.Category.Nominal
 import Nominal.Category.PshFinBij
+import Nominal.Category.Synonyms
 import Nominal.Constructors.AddMap
 import Nominal.Constructors.AddProd
+import Nominal.Constructors.ArbitraryProd
 import Nominal.Constructors.Discrete
 import Nominal.Constructors.Function
 import Nominal.Constructors.InternalLinearMap
@@ -19,3 +23,4 @@ import Nominal.Constructors.InternalPi
 import Nominal.Constructors.Junk
 import Nominal.Constructors.Pullback
 import Nominal.Constructors.Tensor
+import Nominal.Structure.SepMonoid

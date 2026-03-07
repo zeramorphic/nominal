@@ -85,7 +85,7 @@ def linearToPsh : LinearCat.{u} 𝔸 ⥤ FinBij 𝔸 ⥤ Type u where
     map_comp f g := by ext; erw [SuppEq.map_trans]; rfl
   }
   map f := {
-    app α x := x.comap f
+    app α x := x.comap f.hom
   }
 
 structure PshToLinear (P : FinBij 𝔸 ⥤ Type u) : Type (max u u₀) where
@@ -170,12 +170,12 @@ instance (P : FinBij 𝔸 ⥤ Type _) : Nominal 𝔸 (PshToLinear P) where
 @[simps]
 def pshToLinear : (FinBij 𝔸 ⥤ Type u) ⥤ LinearCat.{max u u₀} 𝔸 where
   obj P := .of (PshToLinear P)
-  map {P Q} f := LinearMap.mkOfSuppEq ⟨λ x ↦ ⟨x.supp, f.app ⟨x.supp⟩ x.val⟩,
+  map {P Q} f := LinearCat.ofHom (LinearMap.mkOfSuppEq ⟨λ x ↦ ⟨x.supp, f.app ⟨x.supp⟩ x.val⟩,
     by
       rintro π ⟨s, v⟩
       apply congr_arg (PshToLinear.mk _)
       rw [← types_comp_apply (f.app _) (Q.map _), ← f.naturality ⟦⟨π, rfl⟩⟧]
-      rfl⟩ (λ _ ↦ rfl)
+      rfl⟩ (λ _ ↦ rfl))
   map_id _ := by simp; rfl
   map_comp _ _ := by simp; rfl
 
@@ -223,7 +223,7 @@ def PshToLinear.counitIso (P : FinBij 𝔸 ⥤ Type (max u u₀)) :
       induction f using Quotient.inductionOn with | h f =>
       ext x
       dsimp at x
-      simp only [pshToLinear_obj, linearToPsh_obj_obj, LinearCat.of_α, Equiv.toIso_hom,
+      simp only [linearToPsh_obj_obj, Equiv.toIso_hom,
         Equiv.coe_fn_mk, types_comp_apply, linearToPsh_obj_map]
       erw [SuppEq.map_mk' f x]
       rw [← types_comp_apply (P.map _) (P.map _), ← P.map_comp]
@@ -244,7 +244,7 @@ def linearEquiv : LinearCat.{max u u₀} 𝔸 ≌ (FinBij 𝔸 ⥤ Type (max u u
     intro α β f
     ext x
     dsimp at x
-    apply PshToLinear.ext (supp_apply_eq (show α →ₗ[𝔸] β from f) x)
+    apply PshToLinear.ext (supp_apply_eq f.hom x)
     apply SuppEq.ext
     simp
     rfl)
@@ -254,15 +254,15 @@ def linearEquiv : LinearCat.{max u u₀} 𝔸 ≌ (FinBij 𝔸 ⥤ Type (max u u
     simp
     change _ = f.app _ _
     unfold PshToLinear.counitIso
-    simp only [pshToLinear_obj, linearToPsh_obj_obj, LinearCat.of_α, NatIso.ofComponents_hom_app,
+    simp only [linearToPsh_obj_obj, NatIso.ofComponents_hom_app,
       Equiv.toIso_hom, Equiv.coe_fn_mk, SuppEq.comap_val]
     rw [← types_comp_apply (P.map _) (f.app _), f.naturality]
     rfl)
   functor_unitIso_comp α := by
     ext s x
     apply SuppEq.ext
-    simp only [Functor.id_obj, Functor.comp_obj, pshToLinear_obj, NatIso.ofComponents_hom_app,
-      LinearCat.unitIso, LinearCat.of_α, PshToLinear.counitIso, linearToPsh_obj_obj,
+    simp only [Functor.id_obj, Functor.comp_obj,  NatIso.ofComponents_hom_app,
+      LinearCat.unitIso, PshToLinear.counitIso, linearToPsh_obj_obj,
       linearToPsh_obj_map, FunctorToTypes.comp, linearToPsh_map_app, Equiv.toIso_hom,
       Equiv.coe_fn_mk, SuppEq.comap_val, NatTrans.id_app, types_id_apply]
     erw [SuppEq.map_eqToHom]

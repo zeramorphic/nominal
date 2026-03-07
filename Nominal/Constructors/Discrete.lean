@@ -76,3 +76,8 @@ protected theorem Discrete.fresh_right {α β : Sort*} [HasPerm 𝔸 α] [HasPer
     exact ⟨s⟩
   · rintro ⟨s⟩
     exact ⟨s, ⟨∅, Discrete.supports y ∅⟩, by simp⟩
+
+def PUnit.terminal {α : Sort*} [HasPerm 𝔸 α] :
+    α →ₑ[𝔸] PUnit where
+  toFun x := .unit
+  map_perm' := by simp

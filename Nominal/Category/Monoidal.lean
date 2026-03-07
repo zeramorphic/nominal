@@ -10,17 +10,17 @@ In this file, we prove the symmetric monoidal structure on `NominalCat` and `Lin
 We additionally prove the closed structure on `LinearCat`.
 -/
 
-open CategoryTheory
+open CategoryTheory MonoidalCategory
 
 universe u u₀
 
 variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 
-instance : MonoidalCategory (NominalCat 𝔸) where
+instance NominalCat.instMonoidalCategory : MonoidalCategory (NominalCat 𝔸) where
   tensorObj α β := .of (α ⊗[𝔸] β)
-  whiskerLeft α β γ f := Tensor.secondₑ (𝔸 := 𝔸) f
-  whiskerRight f α := Tensor.firstₑ (𝔸 := 𝔸) f
-  tensorHom f g := Tensor.mapₑ f g
+  whiskerLeft α β γ f := ofHom (Tensor.secondₑ (𝔸 := 𝔸) f.hom)
+  whiskerRight f α := ofHom (Tensor.firstₑ (𝔸 := 𝔸) f.hom)
+  tensorHom f g := ofHom (Tensor.mapₑ f.hom g.hom)
   tensorUnit := .of PUnit
   associator _ _ _ := NominalCat.mkIso Tensor.assoc
   leftUnitor _ := NominalCat.mkIso Tensor.leftUnit
@@ -29,11 +29,31 @@ instance : MonoidalCategory (NominalCat 𝔸) where
 instance : SymmetricCategory (NominalCat 𝔸) where
   braiding _ _ := NominalCat.mkIso Tensor.symm
 
-instance : MonoidalCategory (LinearCat 𝔸) where
+@[simp]
+theorem NominalCat.tensorObj {α β : NominalCat 𝔸} :
+    (α ⊗ β) = .of (α ⊗[𝔸] β) :=
+  rfl
+
+@[simp]
+theorem NominalCat.tensorUnit :
+    𝟙_ (NominalCat.{u} 𝔸) = .of PUnit.{u + 1} :=
+  rfl
+
+@[simp]
+theorem NominalCat.whiskerLeft {α β γ : NominalCat 𝔸} (f : β ⟶ γ) :
+    (α ◁ f).hom = Tensor.secondₑ f.hom :=
+  rfl
+
+@[simp]
+theorem NominalCat.whiskerRight {α β γ : NominalCat 𝔸} (f : β ⟶ γ) :
+    (f ▷ α).hom = Tensor.firstₑ f.hom :=
+  rfl
+
+instance LinearCat.instMonoidalCategory : MonoidalCategory (LinearCat 𝔸) where
   tensorObj α β := .of (α ⊗[𝔸] β)
-  whiskerLeft α β γ f := Tensor.secondₗ (𝔸 := 𝔸) f
-  whiskerRight f α := Tensor.firstₗ (𝔸 := 𝔸) f
-  tensorHom f g := Tensor.mapₗ f g
+  whiskerLeft α β γ f := ofHom (Tensor.secondₗ (𝔸 := 𝔸) f.hom)
+  whiskerRight f α := ofHom (Tensor.firstₗ (𝔸 := 𝔸) f.hom)
+  tensorHom f g := ofHom (Tensor.mapₗ f.hom g.hom)
   tensorUnit := .of PUnit
   associator _ _ _ := LinearCat.mkIso Tensor.assoc
   leftUnitor _ := LinearCat.mkIso Tensor.leftUnit
@@ -42,21 +62,35 @@ instance : MonoidalCategory (LinearCat 𝔸) where
 instance : SymmetricCategory (LinearCat 𝔸) where
   braiding _ _ := LinearCat.mkIso Tensor.symm
 
-instance (α : LinearCat.{max u u₀} 𝔸) : Closed α where
+@[simp]
+theorem LinearCat.tensorObj {α β : LinearCat 𝔸} :
+    (α ⊗ β) = .of (α ⊗[𝔸] β) :=
+  rfl
+
+@[simp]
+theorem LinearCat.tensorUnit :
+    𝟙_ (LinearCat.{u} 𝔸) = .of PUnit.{u + 1} :=
+  rfl
+
+@[simp]
+theorem LinearCat.whiskerLeft {α β γ : LinearCat 𝔸} (f : β ⟶ γ) :
+    (α ◁ f).hom = Tensor.secondₗ f.hom :=
+  rfl
+
+@[simp]
+theorem LinearCat.whiskerRight {α β γ : LinearCat 𝔸} (f : β ⟶ γ) :
+    (f ▷ α).hom = Tensor.firstₗ f.hom :=
+  rfl
+
+instance LinearCat.instClosed (α : LinearCat.{max u u₀} 𝔸) : Closed α where
   rightAdj := {
     obj β := .of (α →ᵢₗ[𝔸] β)
-    map {β γ} := InternalLinearMap.postcomp
+    map {β γ} f := ofHom (InternalLinearMap.postcomp f.hom)
   }
   adj := Adjunction.mkOfHomEquiv {
-    homEquiv _ _ := InternalLinearMap.curryEquiv
-    homEquiv_naturality_left_symm _ _ := rfl
-    homEquiv_naturality_right {β γ δ} f g := by
-      apply LinearMap.ext
-      intro x
-      simp only [LinearCat.of_α, MonoidalCategory.curriedTensor_obj_obj]
-      apply InternalLinearMap.ext _ _ rfl
-      intros
-      rfl
+    homEquiv β γ := Equiv.trans ConcreteCategory.homEquiv
+      ((InternalLinearMap.curryEquiv).trans
+          (ConcreteCategory.homEquiv (Y := LinearCat.of (α →ᵢₗ[𝔸] γ))).symm)
   }
 
 instance : MonoidalClosed (LinearCat 𝔸) where
