@@ -14,7 +14,7 @@ For good computational behaviour, we assume at various points that `𝔸` is lin
 or is constructively infinite.
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] [LinearOrder 𝔸]
+variable {𝔸 : Type*} [LinearOrder 𝔸]
 
 /-- Like `Finset.equivFin` but computable, making use of a designated linear order on `𝔸`. -/
 def Finset.computeEquivFin (s : Finset 𝔸) :
@@ -33,7 +33,7 @@ def Finset.computeEquivFin (s : Finset 𝔸) :
   right_inv := by rintro ⟨x, h⟩; simp
 
 omit [LinearOrder 𝔸] in
-theorem Finset.sdiff_card_eq_sdiff_card {s t : Finset 𝔸} (e : s ≃ t) :
+theorem Finset.sdiff_card_eq_sdiff_card [DecidableEq 𝔸] {s t : Finset 𝔸} (e : s ≃ t) :
     (t \ s).card = (s \ t).card := by
   rw [Finset.card_sdiff_eq_card_sdiff_iff]
   exact Finset.card_eq_of_equiv e.symm
@@ -97,7 +97,7 @@ theorem Finperm.ofEquiv_inv {s t : Finset 𝔸} (e : s ≃ t) :
     (ofEquiv e)⁻¹ = ofEquiv e.symm := by
   ext; rfl
 
-omit [DecidableEq 𝔸] [LinearOrder 𝔸] in
+omit [LinearOrder 𝔸] in
 theorem Function.Embedding.toEquivRangeFinset_aux {s t : Finset 𝔸} (f : s ↪ t)
     (x : (s.attach.map f).map (subtype (· ∈ t))) :
     ∃! a : s, a ∈ s.attach ∧ (λ y ↦ (f y : 𝔸) = x) a := by
@@ -166,14 +166,12 @@ def CInfinite.stream (s : Finset 𝔸) (n : ℕ) : 𝔸 :=
   getNotMem (s ∪ (Finset.range n).attach.image
     (λ k ↦ have := Finset.mem_range.mp k.prop; stream s k.val))
 
-omit [LinearOrder 𝔸] in
 theorem CInfinite.stream_notMem (s : Finset 𝔸) (n : ℕ) :
     stream s n ∉ s := by
   rw [stream]
   have := getNotMem_notMem (s ∪ (Finset.range n).attach.image (λ k ↦ stream s k.val))
   grind
 
-omit [LinearOrder 𝔸] in
 theorem CInfinite.stream_injective (s : Finset 𝔸) :
     Function.Injective (stream s) := by
   intro n₁ n₂ h
@@ -197,7 +195,6 @@ def CInfinite.freshenEquiv (s t : Finset 𝔸) : s ≃ freshen s t :=
     ((finCongr (by rw [freshen, Finset.card_map, Finset.card_range])).trans
       (freshen s t).computeEquivFin.symm)
 
-omit [LinearOrder 𝔸] in
 theorem CInfinite.freshen_disjoint (s t : Finset 𝔸) :
     Disjoint (freshen s t) t := by
   rw [Finset.disjoint_iff_ne]
