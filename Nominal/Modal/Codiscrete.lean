@@ -175,7 +175,7 @@ and linear maps, not equivariant maps. -/
 theorem Codiscrete.lift_unlift [Infinite 𝔸] [Nominal 𝔸 α]
     {F : Type*} [LinearClass F 𝔸 α (Codiscrete 𝔸 β)] (f : F) (x : α) :
     lift (unlift f) x = f x := by
-  simp
+  simp only [lift_apply]
   split_ifs with h
   · rw [unlift, Eqv.map]
     simp only [LinearMap.mk_map, EquivariantMap.mk_map, Eqv.val_mk]
@@ -187,6 +187,39 @@ theorem Codiscrete.lift_unlift [Infinite 𝔸] [Nominal 𝔸 α]
     | injVal y => rfl
     | injSet s hs => simp [equivariant_iff] at pf; contradiction
   · generalize hy : f x = y
+    cases y with
+    | injVal y =>
+      have := congr_arg (supp (𝔸 := 𝔸)) hy
+      simp only [supp_apply_eq, supp_injVal] at this
+      contradiction
+    | injSet s hs =>
+      have := congr_arg (supp (𝔸 := 𝔸)) hy
+      simp only [supp_apply_eq, supp_injSet] at this
+      cases this
+      rfl
+
+def Codiscrete.unmap [Infinite 𝔸] {F : Type*} [LinearClass F 𝔸 (Codiscrete 𝔸 α) (Codiscrete 𝔸 β)]
+    (f : F) (x : α) : β :=
+  Codiscrete.unwrap ⟨f (.injVal x), λ π ↦ (map_perm f π _).symm⟩
+
+@[simp]
+theorem Codiscrete.map_unmap [Infinite 𝔸] {F : Type*}
+    [LinearClass F 𝔸 (Codiscrete 𝔸 α) (Codiscrete 𝔸 β)]
+    (f : F) (x : Codiscrete 𝔸 α) :
+    map (unmap f) x = f x := by
+  cases x with
+  | injVal x =>
+    rw [map_injVal, unmap]
+    generalize_proofs pf
+    revert pf
+    generalize hy : f (injVal x) = y
+    intro pf
+    cases y with
+    | injVal y => rfl
+    | injSet s hs => simp [equivariant_iff] at pf; contradiction
+  | injSet s hs =>
+    rw [map_injSet]
+    generalize hy : f (injSet s hs) = y
     cases y with
     | injVal y =>
       have := congr_arg (supp (𝔸 := 𝔸)) hy

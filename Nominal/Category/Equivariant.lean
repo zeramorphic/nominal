@@ -14,7 +14,8 @@ Let `F : C ⥤ D` be any functor between small categories.
 We have a precomposition-by-`F` map `(D ⥤ Type) ⥤ (C ⥤ Type)`.
 Since `Type` is complete and cocomplete, we can use
 [Kan extensions](https://ncatlab.org/nlab/show/Kan+extension) to build left and
-right adjoints to this functor.
+right adjoints to this functor
+(c.f. [here](https://ncatlab.org/nlab/show/geometric+morphism#BetweenPresheafToposes)).
 
 In our situation, recall that `Lin` is equivalent to `FinBij 𝔸 ⥤ Type` (and of course,
 `Type` itself is equivalent to `Unit ⥤ Type`). Moreover, if we define the functor
@@ -60,6 +61,13 @@ instance {α : Type*} : _root_.IsDiscrete 𝔸 ((discₑ (𝔸 := 𝔸)).obj α)
 
 instance {α : Type*} : _root_.IsDiscrete 𝔸 ((discₗ (𝔸 := 𝔸)).obj α) :=
   inferInstanceAs (_root_.IsDiscrete 𝔸 (_root_.Discrete α))
+
+instance [Infinite 𝔸] : (discₗ (𝔸 := 𝔸)).FullyFaithful where
+  preimage {α β} f x := (f (.disc x)).ofDisc
+
+instance [Infinite 𝔸] : (codiscₗ (𝔸 := 𝔸)).FullyFaithful where
+  preimage {α β} f := Codiscrete.unmap f.hom
+  map_preimage f := by ext x; exact Codiscrete.map_unmap f.hom x
 
 /-- The global sections geometric morphism in the category
 of nominal sets and equivariant functions. -/
