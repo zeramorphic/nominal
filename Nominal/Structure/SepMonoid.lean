@@ -1,3 +1,4 @@
+import Nominal.Basic.Equivariant
 import Nominal.Constructors.Tensor
 
 /-!

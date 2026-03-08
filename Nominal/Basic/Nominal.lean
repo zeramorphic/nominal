@@ -1,4 +1,4 @@
-import Nominal.Basic.Equivariant
+import Nominal.Basic.Map
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*}
 
@@ -134,12 +134,6 @@ theorem Support.exists_finsupp [MulPerm 𝔸 α] [Infinite 𝔸] {x : α} (s : S
     Subtype.forall] at ha
   by_contra ha'
   exact ht a ha.1 ⟨u, ha'⟩ (ha.2 a ha.1 (Finset.mem_attach _ _))
-
-def Equivariant.finsupp {α : Sort*} [HasPerm 𝔸 α] {x : α}
-    (h : Equivariant 𝔸 x) : Finsupp 𝔸 x where
-  supp := ∅
-  supports π _ := h π
-  isBot _ := Finset.empty_subset _
 
 /-- A type is called *𝔸-nominal* if each element of that type is finitely supported. -/
 class Nominal (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*)

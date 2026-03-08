@@ -3,10 +3,12 @@ import Nominal.Basic.Finperm
 import Nominal.Basic.Fresh
 import Nominal.Basic.HasPerm
 import Nominal.Basic.Homogeneity
+import Nominal.Basic.Map
 import Nominal.Basic.Nominal
 import Nominal.Basic.Support
 import Nominal.Basic.Supports
 import Nominal.Category.CartesianMonoidal
+import Nominal.Category.Equivariant
 import Nominal.Category.FinBij
 import Nominal.Category.Junk
 import Nominal.Category.Monoidal
@@ -23,4 +25,7 @@ import Nominal.Constructors.InternalPi
 import Nominal.Constructors.Junk
 import Nominal.Constructors.Pullback
 import Nominal.Constructors.Tensor
+import Nominal.Modal.Codiscrete
+import Nominal.Modal.Discrete
+import Nominal.Modal.Equivariant
 import Nominal.Structure.SepMonoid
