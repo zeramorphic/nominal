@@ -129,7 +129,6 @@ def Codiscrete.lift [Infinite 𝔸] [Nominal 𝔸 α]
     · simpa
     · simp)
 
-@[simp]
 theorem Codiscrete.lift_apply [Infinite 𝔸] [Nominal 𝔸 α]
     (f : Eqv 𝔸 α → β) (x : α) :
     lift f x =
@@ -230,3 +229,63 @@ theorem Codiscrete.map_unmap [Infinite 𝔸] {F : Type*}
       simp only [supp_apply_eq, supp_injSet] at this
       cases this
       rfl
+
+def Codiscrete.unit [Infinite 𝔸] [Nominal 𝔸 α] :
+    α →ₗ[𝔸] Codiscrete 𝔸 α :=
+  lift Eqv.val
+
+theorem Codiscrete.unit_map [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    {F : Type*} [LinearClass F 𝔸 α β] (f : F) (x : α) :
+    unit (𝔸 := 𝔸) (f x) = Codiscrete.map f (unit x) := by
+  rw [unit, unit, lift_apply, lift_apply]
+  split_ifs with h₁ h₂ h₂
+  · rfl
+  · simp [supp_apply_eq] at h₁
+    contradiction
+  · simp [supp_apply_eq] at h₁
+    contradiction
+  · simp [supp_apply_eq]
+
+def Codiscrete.counit [Infinite 𝔸] [Nominal 𝔸 α] :
+    Eqv 𝔸 (Codiscrete 𝔸 (Eqv 𝔸 α)) ≃[𝔸] Eqv 𝔸 α where
+  toFun x := Codiscrete.unwrap x
+  invFun x := ⟨.injVal x, by simp [equivariant_iff]⟩
+  left_inv x := by
+    obtain ⟨x | ⟨s, hs⟩, h⟩ := x
+    · rfl
+    · simp [equivariant_iff] at h
+      contradiction
+  map_perm' _ _ := by simp
+
+theorem Codiscrete.adj_unit_naturality [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    {F : Type*} [LinearClass F 𝔸 α β] (f : F) (x : α) :
+    lift Eqv.dup (f x) = map (Eqv.map (Eqv.map f)) (lift Eqv.dup x) := by
+  rw [lift_apply, lift_apply]
+  split_ifs with h₁ h₂ h₂
+  · rfl
+  · simp [supp_apply_eq] at h₁
+    contradiction
+  · simp [supp_apply_eq] at h₁
+    contradiction
+  · simp [supp_apply_eq]
+
+theorem Codiscrete.adj_counit_naturality [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    {F : Type*} [LinearClass F 𝔸 α β] (f : F) (x : Eqv 𝔸 (Codiscrete 𝔸 (Eqv 𝔸 α))) :
+    (counit (x.map (map (Eqv.map f)))).val = f (counit x).val := by
+  obtain ⟨x | ⟨s, hs⟩, h⟩ := x
+  · rfl
+  · simp [equivariant_iff] at h
+    contradiction
+
+theorem Codiscrete.left_triangle_components [Infinite 𝔸] [Nominal 𝔸 α] (x : Eqv 𝔸 α) :
+    (counit (x.map (lift Eqv.dup))).val = x := by
+  simp only [counit, unwrap, ne_eq, Eqv.map, lift_apply, Eqv.supp_val, ↓reduceDIte,
+    LinearMap.mk_map, EquivariantMap.mk_map, LinearEquiv.mk_apply]
+  rfl
+
+theorem Codiscrete.right_triangle_components [Infinite 𝔸] [Nominal 𝔸 α]
+    (x : Codiscrete 𝔸 (Eqv 𝔸 α)) :
+    map (Eqv.map (counit.toLinearMap.trans Eqv.val)) (lift Eqv.dup x) = x := by
+  cases x with
+  | injVal x => rfl
+  | injSet s hs => simp [lift_apply, dif_neg hs]

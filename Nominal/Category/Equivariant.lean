@@ -1,4 +1,4 @@
-import Mathlib.CategoryTheory.Monad.Basic
+import Mathlib.CategoryTheory.Monad.Adjunction
 import Mathlib.CategoryTheory.Monoidal.Types.Basic
 import Nominal.Category.Monoidal
 import Nominal.Modal.Discrete
@@ -193,3 +193,23 @@ def eqvComonadₗ : Comonad (LinearCat 𝔸) where
   δ := {
     app α := LinearCat.ofHom Eqv.dup
   }
+
+def codiscMonad [Infinite 𝔸] : Monad (LinearCat 𝔸) :=
+  codiscAdj.toMonad
+
+theorem codiscMonad_obj [Infinite 𝔸] {α : LinearCat 𝔸} :
+    (codiscMonad (𝔸 := 𝔸)).obj α = LinearCat.of (Codiscrete 𝔸 (Eqv 𝔸 α)) :=
+  rfl
+
+def eqvCodiscAdj [Infinite 𝔸] :
+    eqvComonadₗ.toFunctor ⊣ (codiscMonad (𝔸 := 𝔸)).toFunctor where
+  unit := {
+    app α := LinearCat.ofHom (Codiscrete.lift Eqv.dup)
+    naturality α β f := by ext x; exact Codiscrete.adj_unit_naturality f.hom x
+  }
+  counit := {
+    app α := LinearCat.ofHom (Codiscrete.counit.toLinearMap.trans Eqv.val)
+    naturality α β f := by ext x; exact Codiscrete.adj_counit_naturality f.hom x
+  }
+  left_triangle_components α := by ext x; exact Codiscrete.left_triangle_components x
+  right_triangle_components α := by ext x; exact Codiscrete.right_triangle_components x
