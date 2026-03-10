@@ -24,6 +24,11 @@ instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : MulPerm 𝔸 (α ⊗[𝔸] β) wh
   one_perm := by rintro ⟨x, y⟩; simp
   mul_perm π₁ π₂ := by rintro ⟨x, y⟩; simp
 
+@[simp]
+theorem Tensor.perm_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x : α) (y : β) (h : x #[𝔸] y) (π : Finperm 𝔸) :
+    π ⬝ (⟨x, y, h⟩ : α ⊗[𝔸] β) = ⟨π ⬝ x, π ⬝ y, h.perm π⟩ :=
+  rfl
+
 def Tensor.fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α ⊗[𝔸] β →ₑ[𝔸] α where
   toFun x := x.1
   map_perm' _ _ := rfl

@@ -31,10 +31,10 @@ def linearDistrib'' [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
       (Cotensor.freshen_rel (𝔸 := 𝔸) y (supp x))⟩
     (Cotensor.freshen (𝔸 := 𝔸) y (supp x)).snd
 
-theorem linearDistrib'_def [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
+theorem linearDistrib''_eq [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
     [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
-    {x : α} {y : β × γ} {hy : x #[𝔸] Cotensor.mk 𝔸 y.1 y.2} (z : β × γ)
-    (hz₁ :  Disjoint (supp (𝔸 := 𝔸) x) (supp z.1 ∩ supp z.2)) (hz₂ : Cotensor.Rel 𝔸 y z) :
+    {x : α} {y : β × γ} (hy : x #[𝔸] Cotensor.mk 𝔸 y.1 y.2) (z : β × γ)
+    (hz₁ : Disjoint (supp (𝔸 := 𝔸) x) (supp z.1 ∩ supp z.2)) (hz₂ : Cotensor.Rel 𝔸 y z) :
     ∃ h, linearDistrib'' x y hy = Cotensor.mk 𝔸 ⟨x, z.1, h⟩ z.2 := by
   use linearDistrib''_aux hy hz₁ hz₂
   rw [linearDistrib'']
@@ -96,7 +96,19 @@ theorem linearDistrib'_aux [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*
     (π : Finperm 𝔸) (hπ : ∀ a ∈ symmDiff (supp y) (supp z), π a = a)
     (hx : x #[𝔸] Cotensor.mk 𝔸 (π ⬝ y) (π ⬝ z)) (hx' : x #[𝔸] Cotensor.mk 𝔸 y z) :
     linearDistrib'' x (y, z) hx' = linearDistrib'' x (π ⬝ y, π ⬝ z) hx := by
-  sorry
+  have := linearDistrib''_eq (y := (π ⬝ y, π ⬝ z)) hx
+    (Cotensor.freshen (y, z) (supp (𝔸 := 𝔸) x))
+    (Cotensor.freshen_fresh _ _) ?_
+  have := linearDistrib''_eq (y := (y, z)) hx'
+    (Cotensor.freshen (y, z) (supp (𝔸 := 𝔸) x))
+    (Cotensor.freshen_fresh _ _) (Cotensor.freshen_rel _ _)
+  · obtain ⟨h, h'⟩ := this
+    rw [h']
+    obtain ⟨h, h'⟩ := this
+    rw [h']
+  · apply Cotensor.rel_equivalence.trans
+      (Cotensor.rel_equivalence.symm _) (Cotensor.freshen_rel _ _)
+    exact ⟨π, hπ, rfl⟩
 
 private def cast_apply_eq {p q : Prop} {α : Sort*}
     (f : p → α) (hpq : p = q) (hp : p) (hq : q) :
@@ -125,9 +137,61 @@ def linearDistrib' [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
       exact linearDistrib'_aux π hπ hx hx')
     x.fresh
 
--- def linearDistrib : α ⊗[𝔸] (β ⅋[𝔸] γ) ≃[𝔸] (α ⊗[𝔸] β) ⅋[𝔸] γ where
---   toFun x := x.snd.lift _ _
---   invFun := sorry
---   left_inv := sorry
---   right_inv := sorry
---   map_perm' := sorry
+theorem linearDistrib'_def [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
+    [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
+    (x : α) (y : β) (z : γ) (h : x #[𝔸] Cotensor.mk 𝔸 y z) :
+    linearDistrib' (𝔸 := 𝔸) ⟨x, Cotensor.mk 𝔸 y z, h⟩ = linearDistrib'' x (y, z) h :=
+  rfl
+
+theorem Finset.symmDiff_union_eq_of_disjoint {α : Type*} [DecidableEq α]
+    {s t u : Finset α} (h : Disjoint s u) :
+    symmDiff (s ∪ t) u = s ∪ symmDiff t u := by
+  ext a
+  rw [Finset.disjoint_iff_ne] at h
+  simp [Finset.mem_symmDiff]
+  aesop
+
+def linearDistrib [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
+    [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] :
+    α ⊗[𝔸] (β ⅋[𝔸] γ) →ₗ[𝔸] (α ⊗[𝔸] β) ⅋[𝔸] γ :=
+  LinearMap.mkOfSuppEq {
+    toFun := linearDistrib'
+    map_perm' := by
+      rintro π ⟨x, y, h⟩
+      induction y using Cotensor.inductionFresh (supp (𝔸 := 𝔸) x) with | h y z hxyz =>
+      simp only [Tensor.perm_mk, Cotensor.mk_perm, linearDistrib'_def]
+      generalize_proofs _ h'
+      have := linearDistrib''_eq h' (π ⬝ (Cotensor.freshen (y, z) (supp (𝔸 := 𝔸) x))) ?_ ?_
+      · obtain ⟨ht, ht'⟩ := linearDistrib''_eq (y := (y, z)) h _
+          (Cotensor.freshen_fresh _ _) (Cotensor.freshen_rel _ _)
+        rw [ht']
+        obtain ⟨ht, ht'⟩ := this
+        rw [ht']
+        rfl
+      · have := Cotensor.freshen_fresh (y, z) (supp (𝔸 := 𝔸) x)
+        rw [Finset.disjoint_iff_ne] at this ⊢
+        simp only [Finset.mem_inter, ne_eq, and_imp, map_perm, Finset.mem_perm,
+          Finperm.perm_name_eq, Prod.perm_fst, Prod.perm_snd] at this ⊢
+        grind
+      · obtain ⟨π', hπ₁, hπ₂⟩ := Cotensor.freshen_rel (y, z) (supp (𝔸 := 𝔸) x)
+        exact ⟨π * π' * π⁻¹, by aesop, by aesop⟩
+  }
+  (by
+    rintro ⟨x, y, h⟩
+    induction y using Cotensor.inductionFresh (supp (𝔸 := 𝔸) x) with | h y z hxyz =>
+    obtain ⟨ht, ht'⟩ := linearDistrib''_eq (y := (y, z)) h _
+      (Cotensor.freshen_fresh _ _) (Cotensor.freshen_rel _ _)
+    have h₂ := congr_arg (supp (𝔸 := 𝔸))
+      (Cotensor.eq_of_rel (Cotensor.freshen_rel (y, z) (supp (𝔸 := 𝔸) x)))
+    simp [Tensor.supp_eq, linearDistrib'_def, Cotensor.supp_mk, ht'] at h₂ ⊢
+    rw [h₂, Finset.symmDiff_union_eq_of_disjoint]
+    have h₃ := Cotensor.freshen_fresh (y, z) (supp (𝔸 := 𝔸) x)
+    simp only [Finset.disjoint_iff_ne, Finset.mem_inter, ne_eq, and_imp,
+      Finset.forall_mem_not_eq] at h₃ ⊢
+    intro a ha ha'
+    have := λ h ↦ h₃ a ha a h ha' rfl
+    have := (iff_of_eq (congr_arg (a ∈ ·) h₂)).mpr (by simp [Finset.mem_symmDiff]; aesop)
+    simp only [Nominal.fresh_iff, Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, not_and] at h
+    have := h a ha
+    rw [Cotensor.supp_mk] at this
+    contradiction)
