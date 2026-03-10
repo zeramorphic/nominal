@@ -68,6 +68,10 @@ instance [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] : Nominal 𝔸 (α 
       | inr ha => exact supp_subset _ (s.supports.apply (Prod.sndₑ (𝔸 := 𝔸))) ha
   }
 
+theorem Prod.supp_eq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (x : α × β) :
+    supp (𝔸 := 𝔸) x = supp x.fst ∪ supp x.snd :=
+  rfl
+
 /-!
 ## Functoriality
 -/

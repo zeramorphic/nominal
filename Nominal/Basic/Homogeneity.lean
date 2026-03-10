@@ -1,4 +1,5 @@
 import Mathlib.Data.Finset.Sort
+import Mathlib.Order.Extension.Linear
 import Nominal.Basic.Nominal
 
 /-!
@@ -145,6 +146,40 @@ theorem Finperm.ofInj_apply_of_not_mem {s t : Finset 𝔸} (f : s ↪ t)
   aesop
 
 /-!
+## Noncomputable results
+-/
+
+theorem nonempty_linearOrder (𝔸 : Type*) : Nonempty (LinearOrder 𝔸) := by
+  haveI : Std.Antisymm (α := 𝔸) (· = ·) := ⟨λ _ _ h _ ↦ h⟩
+  haveI : IsPartialOrder 𝔸 (· = ·) := ⟨⟩
+  obtain ⟨s, hs, -⟩ := extend_partialOrder (α := 𝔸) (· = ·)
+  constructor
+  exact {
+    le := s
+    le_refl := hs.refl
+    le_trans := hs.trans
+    le_antisymm := hs.antisymm
+    le_total := hs.total
+    toDecidableLE := Classical.decRel s
+  }
+
+omit [LinearOrder 𝔸] in
+theorem Finperm.exists_of_equiv {s t : Finset 𝔸} (e : s ≃ t) :
+    ∃ π : Finperm 𝔸,
+    (∀ (a : 𝔸) (ha : a ∈ s), π a = e ⟨a, ha⟩) ∧
+    (∀ a, a ∉ s → a ∉ t → π a = a) := by
+  haveI := (nonempty_linearOrder 𝔸).some
+  exact ⟨ofEquiv e, ofEquiv_apply_of_mem e, ofEquiv_apply_of_not_mem e⟩
+
+omit [LinearOrder 𝔸] in
+theorem Finperm.exists_of_inj {s t : Finset 𝔸} (f : s ↪ t) :
+    ∃ π : Finperm 𝔸,
+    (∀ (a : 𝔸) (ha : a ∈ s), π a = f ⟨a, ha⟩) ∧
+    (∀ a, a ∉ s → a ∉ t → π a = a) := by
+  haveI := (nonempty_linearOrder 𝔸).some
+  exact ⟨ofInj f, ofInj_apply_of_mem f, ofInj_apply_of_not_mem f⟩
+
+/-!
 ## Freshening
 -/
 
@@ -152,6 +187,12 @@ theorem Finperm.ofInj_apply_of_not_mem {s t : Finset 𝔸} (f : s ↪ t)
 class CInfinite (𝔸 : Type*) where
   getNotMem : Finset 𝔸 → 𝔸
   getNotMem_notMem : ∀ s, getNotMem s ∉ s
+
+theorem nonempty_cInfinite (𝔸 : Type*) [Infinite 𝔸] : Nonempty (CInfinite 𝔸) :=
+  ⟨
+    λ s ↦ (Infinite.exists_notMem_finset s).choose,
+    λ s ↦ (Infinite.exists_notMem_finset s).choose_spec,
+  ⟩
 
 variable [CInfinite 𝔸]
 
