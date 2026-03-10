@@ -19,6 +19,7 @@ import Nominal.Constructors.AddMap
 import Nominal.Constructors.AddProd
 import Nominal.Constructors.ArbitraryProd
 import Nominal.Constructors.Cotensor
+import Nominal.Constructors.CotensorMap
 import Nominal.Constructors.Discrete
 import Nominal.Constructors.Function
 import Nominal.Constructors.InternalLinearMap
@@ -29,5 +30,6 @@ import Nominal.Constructors.Tensor
 import Nominal.Modal.Codiscrete
 import Nominal.Modal.Discrete
 import Nominal.Modal.Equivariant
+import Nominal.Structure.AddProdCotensor
 import Nominal.Structure.SepMonoid
 import Nominal.Structure.TensorCotensor
