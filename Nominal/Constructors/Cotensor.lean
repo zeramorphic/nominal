@@ -108,6 +108,13 @@ theorem Cotensor.exact {x₁ x₂ : α} {y₁ y₂ : β} :
     Cotensor.mk 𝔸 x₁ y₁ = Cotensor.mk 𝔸 x₂ y₂ → Cotensor.Rel 𝔸 (x₁, y₁) (x₂, y₂) :=
   Quotient.exact
 
+@[inline, elab_as_elim]
+def Cotensor.rec {motive : α ⅋[𝔸] β → Sort*}
+    (f : (x : α × β) → motive (mk 𝔸 x.1 x.2))
+    (h : (x y : α × β) → (p : Cotensor.Rel 𝔸 x y) → Eq.ndrec (f x) (eq_of_rel p) = f y)
+    (q : α ⅋[𝔸] β) : motive q :=
+  Quotient.rec f h q
+
 def Cotensor.freshen [LinearOrder 𝔸] [CInfinite 𝔸] (x : α × β) (s : Finset 𝔸) : α × β :=
     Finperm.freshen (supp x.1 ∩ supp x.2) (supp x.1 ∪ supp x.2 ∪ s) ⬝ x
 
