@@ -11,12 +11,14 @@ including particular useful types such as `PUnit`, `PEmpty`, `ℕ`, and `Prop`.
 variable {𝔸 : Type*} [DecidableEq 𝔸]
 
 /-- A helper to endow a type with a discrete permutation structure. -/
+@[implicit_reducible]
 def discreteMulPerm (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) : MulPerm 𝔸 α where
   perm _ := id
   one_perm _ := rfl
   mul_perm _ _ _ := rfl
 
 /-- A helper to endow a type with a discrete nominal structure. -/
+@[implicit_reducible]
 def discreteNominal (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) : Nominal 𝔸 α :=
   letI := discreteMulPerm 𝔸 α
   {
