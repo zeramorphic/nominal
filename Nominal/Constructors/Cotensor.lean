@@ -12,7 +12,7 @@ abstraction operation.
 open symmDiff
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸]
-    {α β γ : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
+    {α β γ δ : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] [Nominal 𝔸 δ]
 
 omit [Infinite 𝔸] in
 theorem Finset.perm_inter (s t : Finset 𝔸) (π : Finperm 𝔸) :
@@ -151,6 +151,18 @@ theorem Cotensor.inductionFresh {motive : α ⅋[𝔸] β → Prop} (s : Finset 
   have := h (freshen (x, y) s).1 (freshen (x, y) s).2 (freshen_fresh _ _)
   rwa [Cotensor.eq_of_rel (freshen_rel (x, y) s)]
 
+theorem Cotensor.liftFresh_mk [LinearOrder 𝔸] [CInfinite 𝔸] {γ : Sort*}
+    (f : α × β → γ) (s : Finset 𝔸)
+    (h : (x y : α × β) → Cotensor.Rel 𝔸 x y →
+      Disjoint s (supp x.1 ∩ supp x.2) → Disjoint s (supp y.1 ∩ supp y.2) → f x = f y)
+    (x : α) (y : β) (hxy : Disjoint s (supp x ∩ supp y)) :
+    liftFresh f s h (mk 𝔸 x y) = f (x, y) := by
+  rw [liftFresh, lift_mk]
+  apply h
+  · exact rel_equivalence.symm (freshen_rel _ _)
+  · exact freshen_fresh _ _
+  · exact hxy
+
 instance : HasPerm 𝔸 (α ⅋[𝔸] β) where
   perm π := Cotensor.lift (λ x ↦ Cotensor.mk 𝔸 (π ⬝ x.1) (π ⬝ x.2))
     (by
@@ -233,57 +245,250 @@ theorem Cotensor.supp_mk (x : α) (y : β) :
   rfl
 
 /-!
+## Functoriality
+-/
+
+def Cotensor.map {F G : Type*} [LinearClass F 𝔸 α γ] [LinearClass G 𝔸 β δ] (f : F) (g : G) :
+    α ⅋[𝔸] β →ₗ[𝔸] γ ⅋[𝔸] δ :=
+  LinearMap.mkOfSuppEq {
+    toFun := lift (λ x ↦ mk 𝔸 (f x.1) (g x.2))
+      (by
+        rintro ⟨x, y⟩ _ ⟨π, hπ, rfl⟩
+        apply sound π ?_ (by simp) (by simp)
+        intro a ha
+        simp only [supp_apply_eq] at ha
+        exact hπ a ha)
+    map_perm' π x := by induction x; simp
+  }
+  (by intro x; induction x; simp [supp_mk, supp_apply_eq])
+
+@[simp]
+theorem Cotensor.map_mk {F G : Type*} [LinearClass F 𝔸 α γ] [LinearClass G 𝔸 β δ] (f : F) (g : G)
+    (x : α) (y : β) :
+    map f g (mk 𝔸 x y) = mk 𝔸 (f x) (g y) :=
+  rfl
+
+def Cotensor.first {F : Type*} [LinearClass F 𝔸 α γ] (f : F) :
+    α ⅋[𝔸] β →ₗ[𝔸] γ ⅋[𝔸] β :=
+  map f (LinearMap.refl β)
+
+@[simp]
+theorem Cotensor.first_mk {F : Type*} [LinearClass F 𝔸 α γ] (f : F)
+    (x : α) (y : β) :
+    first f (mk 𝔸 x y) = mk 𝔸 (f x) y :=
+  rfl
+
+def Cotensor.second {G : Type*} [LinearClass G 𝔸 β δ] (g : G) :
+    α ⅋[𝔸] β →ₗ[𝔸] α ⅋[𝔸] δ :=
+  map (LinearMap.refl α) g
+
+@[simp]
+theorem Cotensor.second_mk {G : Type*} [LinearClass G 𝔸 β δ] (g : G)
+    (x : α) (y : β) :
+    second g (mk 𝔸 x y) = mk 𝔸 x (g y) :=
+  rfl
+
+/-!
 ## Monoidal structure
 -/
 
+def Cotensor.symm :
+    α ⅋[𝔸] β ≃[𝔸] β ⅋[𝔸] α where
+  toFun := lift (λ x ↦ Cotensor.mk 𝔸 x.2 x.1)
+    (by rintro ⟨x, y⟩ _ ⟨π, hπ, rfl⟩; apply sound π (by rwa [symmDiff_comm]) rfl rfl)
+  invFun := lift (λ x ↦ Cotensor.mk 𝔸 x.2 x.1)
+    (by rintro ⟨x, y⟩ _ ⟨π, hπ, rfl⟩; apply sound π (by rwa [symmDiff_comm]) rfl rfl)
+  left_inv x := by induction x; rfl
+  right_inv x := by induction x; rfl
+  map_perm' π x := by induction x; rfl
+
+@[simp]
+theorem Cotensor.symm_mk (x : α) (y : β) :
+    symm (mk 𝔸 x y) = mk 𝔸 y x :=
+  rfl
+
+@[simp]
+theorem Cotensor.symm_symm :
+    (symm (𝔸 := 𝔸) (α := α) (β := β)).symm = symm :=
+  rfl
+
+theorem Cotensor.assoc'_aux {x : α} {y : β} {z : γ} {π : Finperm 𝔸}
+    (hπ : ∀ a ∈ supp x ∆ supp y, π a = a)
+    (h₁ : ∀ a ∈ supp (𝔸 := 𝔸) z, a ∈ supp x → a ∉ supp y)
+    (h₂ : ∀ a ∈ supp z, π⁻¹ a ∈ supp x → π⁻¹ a ∉ supp y) :
+    mk 𝔸 x (mk 𝔸 y z) = mk 𝔸 (π ⬝ x) (mk 𝔸 (π ⬝ y) z) := by
+  have := Finperm.exists_combine π 1 (supp x ∪ supp y) (supp z) ?_ ?_
+  · obtain ⟨π', hπ₁, hπ₂, hπ₃⟩ := this
+    conv_rhs =>
+      rw [(supp_supports x).perm_eq_perm π π' (by simp_all),
+        (supp_supports y).perm_eq_perm π π' (by simp_all),
+        ← supp_supports z π' (by simp_all)]
+    rw [← mk_perm, ← mk_perm]
+    symm
+    apply supp_supports
+    simp only [supp_mk, Finset.mem_symmDiff, not_or, not_and, Decidable.not_not]
+    rintro a (⟨ha₁, ha₂, ha₃⟩ | ⟨⟨ha₁, ha₂⟩ | ⟨ha₁, ha₂⟩, ha₃⟩)
+    · by_cases ha₄ : a ∈ supp y
+      · have := h₁ a (ha₂ ha₄) ha₁
+        contradiction
+      rw [hπ₁ a (by simp_all), hπ a (by simp_all [Finset.mem_symmDiff])]
+    · rw [hπ₁ a (by simp_all), hπ a (by simp_all [Finset.mem_symmDiff])]
+    · rw [hπ₂ a ha₁, Finperm.coe_one, id_eq]
+  · intro a ha₁ ha₂
+    suffices a ∈ supp x ∆ supp y by simp [hπ a this]
+    rw [Finset.mem_union] at ha₁
+    rw [Finset.mem_symmDiff]
+    cases ha₁ with
+    | inl ha₁ =>
+      simp only [ha₁, true_and, not_true_eq_false, and_false, or_false]
+      intro ha₃
+      grind
+    | inr ha₁ =>
+      simp only [ha₁, true_and, not_true_eq_false, and_false, false_or]
+      intro ha₃
+      grind
+  · intro a ha₁ _ ha₂ rfl
+    suffices a ∈ supp x ∆ supp y by simp [hπ a this]
+    rw [Finset.mem_union] at ha₁
+    rw [Finset.mem_symmDiff]
+    cases ha₁ with
+    | inl ha₁ =>
+      simp only [ha₁, true_and, not_true_eq_false, and_false, or_false]
+      intro ha₃
+      have := h₂ (π a) ha₂ (by simpa)
+      aesop
+    | inr ha₁ =>
+      simp only [ha₁, true_and, not_true_eq_false, and_false, false_or]
+      intro ha₃
+      have := h₂ (π a) ha₂ (by simpa)
+      aesop
+
 def Cotensor.assoc' [CInfinite 𝔸] [LinearOrder 𝔸] :
-    (α ⅋[𝔸] β) ⅋[𝔸] γ →ₑ[𝔸] α ⅋[𝔸] (β ⅋[𝔸] γ) where
-  toFun := lift (λ x ↦ liftFresh (λ y ↦ mk 𝔸 y.1 (mk 𝔸 y.2 x.2)) (supp x)
-    (by
-      obtain ⟨x', z⟩ := x
-      rintro ⟨x, y⟩ _ ⟨π, hπ, rfl⟩ h₁ h₂
-      dsimp only [Prod.perm_mk] at *
-      simp only [Prod.supp_eq, Finset.disjoint_iff_inter_eq_empty, map_perm] at h₁ h₂
-      simp only [Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, Finset.mem_union, not_and,
-        Finset.mem_perm, Finperm.perm_name_eq] at h₁ h₂
-      have := Finperm.exists_of_inj (𝔸 := 𝔸)
-        (s := supp x ∪ supp y ∪ supp z) (t := π ⬝ supp x ∪ π ⬝ supp y ∪ supp z)
-        ⟨λ a ↦ ⟨if a.val ∈ supp z then a else π a, ?_⟩, ?_⟩
-      · obtain ⟨π', hπ₁, hπ₂⟩ := this
-        have hx : π ⬝ x = π' ⬝ x := sorry
-        have hy : π ⬝ y = π' ⬝ y := sorry
-        have hz : z = π' ⬝ z := sorry
-        conv_rhs => rw [hx, hy, hz]
-        rw [← mk_perm, ← mk_perm]
-        symm
-        apply supp_supports
-        rw [supp_mk, supp_mk]
-        sorry
-      · cases a
-        sorry
-        -- split_ifs <;> aesop
-      · rintro ⟨a, ha⟩ ⟨b, hb⟩
-        simp only [Subtype.mk.injEq]
-        split_ifs with ha' hb' hb'
-        · exact id
-        · rintro rfl
-          by_cases hbx : b ∈ supp x <;> by_cases hby : b ∈ supp y
-          · cases h₂ (π b) (Or.inr ha') (by simpa) (by simpa)
-          · exact hπ b (by simp [Finset.mem_symmDiff, hbx, hby])
-          · exact hπ b (by simp [Finset.mem_symmDiff, hbx, hby])
-          · simp [hbx, hby, hb'] at hb
-        · rintro rfl
-          by_cases hax : a ∈ supp x <;> by_cases hay : a ∈ supp y
-          · cases h₂ (π a) (Or.inr hb') (by simpa) (by simpa)
-          · exact (hπ a (by simp [Finset.mem_symmDiff, hax, hay])).symm
-          · exact (hπ a (by simp [Finset.mem_symmDiff, hax, hay])).symm
-          · simp [hax, hay, ha'] at ha
-        · rw [← Finperm.inv_apply_eq_iff_eq, Finperm.inv_apply_self]
-          exact id)
-    x.1)
+    (α ⅋[𝔸] β) ⅋[𝔸] γ → α ⅋[𝔸] (β ⅋[𝔸] γ) :=
+  lift (λ x ↦ liftFresh (λ y ↦ mk 𝔸 y.1 (mk 𝔸 y.2 x.2)) (supp x)
+      (by
+        obtain ⟨x', z⟩ := x
+        rintro ⟨x, y⟩ _ ⟨π, hπ, rfl⟩ h₁ h₂
+        simp only [Prod.supp_eq, Finset.disjoint_iff_inter_eq_empty,
+          Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, Finset.mem_union, not_and] at h₁ h₂
+        apply assoc'_aux hπ (by aesop) (by aesop)) x.1)
     (by
       rintro ⟨x, z⟩ _ ⟨π, hπ, rfl⟩
-      induction x with | h x y =>
+      induction x using inductionFresh (𝔸 := 𝔸) (supp z ∪ π⁻¹ ⬝ supp z) with | h x y hz =>
       dsimp only [supp_mk, lift_mk, Prod.perm_mk, mk_perm] at *
-      sorry)
-  map_perm' := sorry
+      rw [liftFresh_mk, liftFresh_mk]
+      · simp only [← mk_perm]
+        symm
+        apply supp_supports
+        intro a ha
+        rw [supp_mk, supp_mk, ← symmDiff_assoc] at ha
+        exact hπ a ha
+      · rw [Finset.disjoint_iff_ne] at hz ⊢
+        simp only [← mk_perm, ← Prod.perm_mk, map_perm, Finset.mem_perm, Finperm.perm_name_eq,
+          Finset.mem_inter, ne_eq, and_imp]
+        rintro a ha₁ _ ha₂ ha₃ rfl
+        simp [Prod.supp_eq, supp_mk] at ha₁
+        cases ha₁ with
+        | inl ha₁ => simp [Finset.mem_symmDiff, ha₂, ha₃] at ha₁
+        | inr ha₁ =>
+          exact hz (π⁻¹ a) (by rw [Finset.mem_union]; exact Or.inl ha₁) (π⁻¹ a)
+            (by rw [Finset.mem_inter]; exact ⟨ha₂, ha₃⟩) rfl
+      · rw [Finset.disjoint_iff_ne] at hz ⊢
+        simp only [Finset.mem_inter, ne_eq, and_imp]
+        rintro a ha₁ _ ha₂ ha₃ rfl
+        simp [Prod.supp_eq, supp_mk] at ha₁
+        cases ha₁ with
+        | inl ha₁ => simp [Finset.mem_symmDiff, ha₂, ha₃] at ha₁
+        | inr ha₁ =>
+          exact hz a (by rw [Finset.mem_union]; exact Or.inl ha₁) a
+            (by rw [Finset.mem_inter]; exact ⟨ha₂, ha₃⟩) rfl)
+
+theorem Cotensor.assoc'_mk [CInfinite 𝔸] [LinearOrder 𝔸]
+    {x : α} {y : β} {z : γ} (h : supp (𝔸 := 𝔸) x ∩ supp y ∩ supp z = ∅) :
+    assoc' (mk 𝔸 (mk 𝔸 x y) z) = mk 𝔸 x (mk 𝔸 y z) := by
+  rw [assoc', lift_mk, liftFresh_mk]
+  rw [Finset.disjoint_iff_inter_eq_empty, Prod.supp_eq, Finset.union_inter_distrib_right,
+    Finset.union_eq_empty, supp_mk, Finset.eq_empty_iff_forall_notMem,
+    Finset.eq_empty_iff_forall_notMem]
+  rw [Finset.eq_empty_iff_forall_notMem] at h
+  simp [Finset.mem_symmDiff]
+  aesop
+
+def Cotensor.assoc [CInfinite 𝔸] [LinearOrder 𝔸] :
+    (α ⅋[𝔸] β) ⅋[𝔸] γ ≃[𝔸] α ⅋[𝔸] (β ⅋[𝔸] γ) where
+  toFun := assoc'
+  invFun x := first symm (symm (assoc' (first symm (symm x))))
+  left_inv x := by
+    induction x with | h x z =>
+    induction x using inductionFresh (supp (𝔸 := 𝔸) z) with | h x y h =>
+    rw [Finset.disjoint_iff_inter_eq_empty, Finset.inter_comm] at h
+    rw [assoc'_mk h]
+    dsimp only [symm_mk, first_mk]
+    rw [assoc'_mk]
+    rfl
+    simp_all [Finset.inter_comm]
+  right_inv x := by
+    induction x with | h x z =>
+    induction z using inductionFresh (supp (𝔸 := 𝔸) x) with | h y z h =>
+    rw [Finset.disjoint_iff_inter_eq_empty, Finset.inter_comm] at h
+    dsimp only [symm_mk, first_mk]
+    rw [assoc'_mk]
+    dsimp only [symm_mk, first_mk]
+    rw [assoc'_mk]
+    all_goals simp_all [Finset.inter_comm]
+  map_perm' π x := by
+    induction x with | h x z =>
+    induction x using inductionFresh (supp (𝔸 := 𝔸) z) with | h x y h =>
+    rw [Finset.disjoint_iff_inter_eq_empty, Finset.inter_comm] at h
+    rw [mk_perm, mk_perm, assoc'_mk, assoc'_mk]
+    rfl
+    · assumption
+    · rw [map_perm, map_perm, map_perm, ← Finset.perm_inter, ← Finset.perm_inter, h]
+      rfl
+
+theorem Cotensor.assoc_mk [CInfinite 𝔸] [LinearOrder 𝔸]
+    {x : α} {y : β} {z : γ} (h : supp (𝔸 := 𝔸) x ∩ supp y ∩ supp z = ∅) :
+    assoc (mk 𝔸 (mk 𝔸 x y) z) = mk 𝔸 x (mk 𝔸 y z) :=
+  Cotensor.assoc'_mk h
+
+def Cotensor.leftUnit : PUnit ⅋[𝔸] α ≃[𝔸] α where
+  toFun := lift Prod.snd (by
+    rintro ⟨⟨⟩, x⟩ _ ⟨π, hπ, rfl⟩
+    simp only [Prod.perm_mk, IsDiscrete.perm_eq]
+    apply (supp_supports x π _).symm
+    intro a ha
+    exact hπ a (by simp [Finset.mem_symmDiff, ha]))
+  invFun x := mk 𝔸 .unit x
+  left_inv x := by induction x; rfl
+  map_perm' π x := by induction x; rfl
+
+@[simp]
+theorem Cotensor.leftUnit_mk (x : PUnit) (y : α) :
+    leftUnit (mk 𝔸 x y) = y :=
+  rfl
+
+@[simp]
+theorem Cotensor.leftUnit_symm (x : α) :
+    leftUnit.symm x = mk 𝔸 .unit x :=
+  rfl
+
+def Cotensor.rightUnit : α ⅋[𝔸] PUnit ≃[𝔸] α where
+  toFun := lift Prod.fst (by
+    rintro ⟨x, ⟨⟩⟩ _ ⟨π, hπ, rfl⟩
+    simp only [Prod.perm_mk, IsDiscrete.perm_eq]
+    apply (supp_supports x π _).symm
+    intro a ha
+    exact hπ a (by simp [Finset.mem_symmDiff, ha]))
+  invFun x := mk 𝔸 x .unit
+  left_inv x := by induction x; rfl
+  map_perm' π x := by induction x; rfl
+
+@[simp]
+theorem Cotensor.rightUnit_mk (x : α) (y : PUnit) :
+    rightUnit (mk 𝔸 x y) = x :=
+  rfl
+
+@[simp]
+theorem Cotensor.rightUnit_symm (x : α) :
+    rightUnit.symm x = mk 𝔸 x .unit :=
+  rfl

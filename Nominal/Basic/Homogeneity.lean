@@ -145,6 +145,57 @@ theorem Finperm.ofInj_apply_of_not_mem {s t : Finset 𝔸} (f : s ↪ t)
   rw [ofInj, ofEquiv_apply_of_not_mem _ _ has]
   aesop
 
+/-- An application of the homogeneity lemma, allowing us to combine two finite permutations. -/
+def Finperm.combine {π₁ π₂ : Finperm 𝔸} {s₁ s₂ : Finset 𝔸}
+    (_h₁ : ∀ a, a ∈ s₁ → a ∈ s₂ → π₁ a = π₂ a)
+    (h₂ : ∀ a ∈ s₁, ∀ b ∈ s₂, π₁ a = π₂ b → a = b) :
+    Finperm 𝔸 :=
+  Finperm.ofInj (s := s₁ ∪ s₂) (t := π₁ ⬝ s₁ ∪ π₂ ⬝ s₂) {
+    toFun a := if h : a.val ∈ s₁ then
+      ⟨π₁ a, by
+        simp only [Finset.mem_union, Finset.mem_perm, perm_name_eq, inv_apply_self]
+        exact Or.inl h⟩
+    else
+      ⟨π₂ a, by
+        have := a.prop
+        simp only [Finset.mem_union, Finset.mem_perm, perm_name_eq,
+          inv_apply_self, h, false_or] at this ⊢
+        exact Or.inr this⟩
+    inj' := by
+      rintro ⟨a, ha⟩ ⟨b, hb⟩ h
+      dsimp only at h
+      rw [Subtype.mk.injEq] at h ⊢
+      split_ifs at h with hab hab' hab'
+      · aesop
+      · simp only [Finset.mem_union, hab', false_or] at hb
+        exact h₂ a hab b hb h
+      · simp only [Finset.mem_union, hab, false_or] at ha
+        exact (h₂ b hab' a ha h.symm).symm
+      · aesop
+  }
+
+theorem Finperm.combine_apply_of_mem₁ {π₁ π₂ : Finperm 𝔸} {s₁ s₂ : Finset 𝔸}
+    {h₁ : ∀ a, a ∈ s₁ → a ∈ s₂ → π₁ a = π₂ a}
+    {h₂ : ∀ a ∈ s₁, ∀ b ∈ s₂, π₁ a = π₂ b → a = b}
+    (a : 𝔸) (ha : a ∈ s₁) : combine h₁ h₂ a = π₁ a := by
+  simp [combine, ofInj_apply_of_mem, ha]
+
+theorem Finperm.combine_apply_of_mem₂ {π₁ π₂ : Finperm 𝔸} {s₁ s₂ : Finset 𝔸}
+    {h₁ : ∀ a, a ∈ s₁ → a ∈ s₂ → π₁ a = π₂ a}
+    {h₂ : ∀ a ∈ s₁, ∀ b ∈ s₂, π₁ a = π₂ b → a = b}
+    (a : 𝔸) (ha : a ∈ s₂) : combine h₁ h₂ a = π₂ a := by
+  simp only [combine, Finset.mem_union, ha, or_true, ofInj_apply_of_mem,
+    Function.Embedding.coeFn_mk]
+  split_ifs with ha'
+  · exact h₁ a ha' ha
+  · rfl
+
+theorem Finperm.combine_apply_of_notMem {π₁ π₂ : Finperm 𝔸} {s₁ s₂ : Finset 𝔸}
+    {h₁ : ∀ a, a ∈ s₁ → a ∈ s₂ → π₁ a = π₂ a}
+    {h₂ : ∀ a ∈ s₁, ∀ b ∈ s₂, π₁ a = π₂ b → a = b}
+    (a : 𝔸) (ha₁ : a ∉ s₁ ∪ s₂ ∪ π₁ ⬝ s₁ ∪ π₂ ⬝ s₂) : combine h₁ h₂ a = a := by
+  rw [combine, ofInj_apply_of_not_mem] <;> aesop
+
 /-!
 ## Noncomputable results
 -/
@@ -178,6 +229,20 @@ theorem Finperm.exists_of_inj {s t : Finset 𝔸} (f : s ↪ t) :
     (∀ a, a ∉ s → a ∉ t → π a = a) := by
   haveI := (nonempty_linearOrder 𝔸).some
   exact ⟨ofInj f, ofInj_apply_of_mem f, ofInj_apply_of_not_mem f⟩
+
+-- `omit [LinearOrder 𝔸]` doesn't actually work here because `LinearOrder` provides
+-- a `DecidableEq` instance used by `∪`!
+theorem Finperm.exists_combine {𝔸 : Type*} [DecidableEq 𝔸]
+    (π₁ π₂ : Finperm 𝔸) (s₁ s₂ : Finset 𝔸)
+    (h₁ : ∀ a, a ∈ s₁ → a ∈ s₂ → π₁ a = π₂ a)
+    (h₂ : ∀ a ∈ s₁, ∀ b ∈ s₂, π₁ a = π₂ b → a = b) :
+    ∃ π : Finperm 𝔸,
+    (∀ a ∈ s₁, π a = π₁ a) ∧
+    (∀ a ∈ s₂, π a = π₂ a) ∧
+    (∀ a ∉ s₁ ∪ s₂ ∪ π₁ ⬝ s₁ ∪ π₂ ⬝ s₂, π a = a) := by
+  haveI := (nonempty_linearOrder 𝔸).some
+  refine ⟨combine h₁ h₂, combine_apply_of_mem₁, combine_apply_of_mem₂, ?_⟩
+  convert combine_apply_of_notMem (h₁ := h₁) (h₂ := h₂)
 
 /-!
 ## Freshening
