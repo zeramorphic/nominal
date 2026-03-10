@@ -98,6 +98,35 @@ def AddProd.support_of_supports_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α 
   supp := s.supp
   supports := supports_of_map_supports _ _ _ s.supports
 
+def AddProd.mk' [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    (x : α) (y : β) (h : supp (𝔸 := 𝔸) x = supp y) :
+    α &[𝔸] β where
+  fst' := x
+  snd' := y
+  supports_iff_supports' := by simp [supports_iff, h]
+
+@[simp]
+def AddProd.mk'_fst [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    (x : α) (y : β) (h : supp (𝔸 := 𝔸) x = supp y) :
+    fst (mk' x y h) = x :=
+  rfl
+
+@[simp]
+def AddProd.mk'_snd [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    (x : α) (y : β) (h : supp (𝔸 := 𝔸) x = supp y) :
+    snd (mk' x y h) = y :=
+  rfl
+
+theorem AddProd.mk'_perm [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    {x : α} {y : β} (h : supp (𝔸 := 𝔸) x = supp y) (π : Finperm 𝔸) :
+    π ⬝ mk' x y h = mk' (π ⬝ x) (π ⬝ y) (by simp [h]) :=
+  rfl
+
+theorem AddProd.mk'_perm_rev [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    {x : α} {y : β} {π : Finperm 𝔸} (h : supp (𝔸 := 𝔸) (π ⬝ x) = supp (π ⬝ y)) :
+    mk' (π ⬝ x) (π ⬝ y) h = π ⬝ mk' x y (by simp_all) :=
+  rfl
+
 /-!
 ## Functoriality
 -/

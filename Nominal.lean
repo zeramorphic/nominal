@@ -29,5 +29,5 @@ import Nominal.Constructors.Tensor
 import Nominal.Modal.Codiscrete
 import Nominal.Modal.Discrete
 import Nominal.Modal.Equivariant
-import Nominal.Structure.Distribution
 import Nominal.Structure.SepMonoid
+import Nominal.Structure.TensorCotensor

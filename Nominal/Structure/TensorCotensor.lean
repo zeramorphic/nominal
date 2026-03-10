@@ -2,7 +2,7 @@ import Nominal.Constructors.Tensor
 import Nominal.Constructors.Cotensor
 
 /-!
-# Distribution laws
+# `⊗`-`⅋` distribution laws
 -/
 
 variable {𝔸 : Type*}
@@ -151,6 +151,7 @@ theorem Finset.symmDiff_union_eq_of_disjoint {α : Type*} [DecidableEq α]
   simp [Finset.mem_symmDiff]
   aesop
 
+/-- The linear distribution `α ⊗ (β ⅋ γ) → (α ⊗ β) ⅋ γ`. -/
 def linearDistrib [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
     [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] :
     α ⊗[𝔸] (β ⅋[𝔸] γ) →ₗ[𝔸] (α ⊗[𝔸] β) ⅋[𝔸] γ :=
@@ -195,3 +196,12 @@ def linearDistrib [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
     have := h a ha
     rw [Cotensor.supp_mk] at this
     contradiction)
+
+/-- The canonical "mixor" map `α ⊗ β → α ⅋ β`,
+c.f. [the nLab](https://ncatlab.org/nlab/show/linearly+distributive+category).
+It is easy to see that this is not always an isomorphism: for instance, take `α = β = 𝔸`.
+As a consequence, `linearDistrib` is not always an isomorphism. -/
+def mixor [CInfinite 𝔸] [LinearOrder 𝔸] {α β : Type*}
+    [Nominal 𝔸 α] [Nominal 𝔸 β] : α ⊗[𝔸] β →ₗ[𝔸] α ⅋[𝔸] β :=
+  LinearMap.trans (Tensor.secondₗ Cotensor.leftUnit.symm)
+    (LinearMap.trans linearDistrib (Cotensor.first Tensor.rightUnit.{1}))
