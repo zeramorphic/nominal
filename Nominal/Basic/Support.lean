@@ -205,6 +205,12 @@ def Support.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 
   supp := s.supp
   supports := supports_of_map_supports f x s.supp s.supports
 
+@[simp]
+theorem Support.mem_lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β]
+    {f : F} {x : α} (s : Support 𝔸 (f x)) (a : 𝔸) :
+    a ∈ lift s ↔ a ∈ s :=
+  Iff.rfl
+
 def Finsupp.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] (f : F)
     {x : α} (s : Finsupp 𝔸 x) :
     Finsupp 𝔸 (f x) :=

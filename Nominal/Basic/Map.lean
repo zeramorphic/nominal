@@ -52,7 +52,7 @@ export LinearClass (supports_of_map_supports)
 
 instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : EquivariantClass (α →ₑ[𝔸] β) 𝔸 α β where
   coe := EquivariantMap.toFun
-  coe_injective' := by rintro ⟨⟩ ⟨⟩ rfl; rfl
+  coe_injective := by rintro ⟨⟩ ⟨⟩ rfl; rfl
   map_perm := EquivariantMap.map_perm'
 
 omit [DecidableEq 𝔸] in
@@ -70,7 +70,7 @@ theorem EquivariantMap.mk_map [HasPerm 𝔸 α] [HasPerm 𝔸 β]
 
 instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : LinearClass (α →ₗ[𝔸] β) 𝔸 α β where
   coe f := f.toFun
-  coe_injective' := by
+  coe_injective := by
     rintro ⟨f, hf⟩ ⟨g, hg⟩ h
     cases EquivariantMap.ext (congr_fun h)
     rfl

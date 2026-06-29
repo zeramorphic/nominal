@@ -45,7 +45,7 @@ theorem Finsupp.ext [HasPerm 𝔸 α] {x : α} (s₁ s₂ : Finsupp 𝔸 x) : s�
 
 instance [HasPerm 𝔸 α] {x : α} : SetLike (Support 𝔸 x) 𝔸 where
   coe s := s.supp
-  coe_injective' _ _ h := Support.ext (Finset.ext (Eq.to_iff ∘' congrFun h))
+  coe_injective _ _ h := Support.ext (Finset.ext (Eq.to_iff ∘' congrFun h))
 
 @[simp]
 theorem Support.mem_mk [HasPerm 𝔸 α] {x : α} (s : Finset 𝔸) (hs : Supports s x) (a : 𝔸) :
@@ -64,7 +64,7 @@ theorem Support.mem_inf [MulPerm 𝔸 α] [Infinite 𝔸] {x : α} (s t : Suppor
 
 instance [HasPerm 𝔸 α] {x : α} : SetLike (Finsupp 𝔸 x) 𝔸 where
   coe s := s.supp
-  coe_injective' s t _ := Finsupp.ext s t
+  coe_injective s t _ := Finsupp.ext s t
 
 @[simp]
 theorem Finsupp.mem_mk [HasPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (hs : IsBot s) (a : 𝔸) :
@@ -209,7 +209,7 @@ theorem Finsupp.mem_supp_iff_range_infinite [Infinite 𝔸] {α : Type*} [MulPer
     apply Set.infinite_of_injOn_mapsTo (swap_perm_injOn x sx a ha)
     · intro b _
       use b
-    · apply Set.Infinite.diff
+    · apply Set.Infinite.sdiff
       · rwa [mem_supp_iff_names_infinite] at ha
       · exact Finset.finite_toSet sx.supp
   · intro ha
