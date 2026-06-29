@@ -90,7 +90,7 @@ def AddMap.coe (f : α →&[𝔸] β) (x : α) (hx : supp (𝔸 := 𝔸) x = sup
   f.toFun x hx
 
 /-- External application of an internal linear function. -/
-instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : CoeFun (α →&[𝔸] β)
+instance : CoeFun (α →&[𝔸] β)
     (λ f ↦ (x : α) → supp (𝔸 := 𝔸) x = supp f → β) where
   coe := AddMap.coe
 
