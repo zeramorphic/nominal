@@ -1,4 +1,8 @@
-import Nominal.Constructors.Tensor
+module
+
+public import Nominal.Constructors.Tensor
+
+public section
 
 /-!
 # Junk functor
@@ -24,6 +28,7 @@ instance [MulPerm 𝔸 α] : MulPerm 𝔸 (Junk 𝔸 α) where
   one_perm := by simp
   mul_perm := by simp
 
+@[expose]
 def Junk.val [MulPerm 𝔸 α] : Junk 𝔸 α →ₑ[𝔸] α where
   toFun := val'
   map_perm' _ _ := rfl
@@ -33,6 +38,7 @@ theorem Junk.val_mk [MulPerm 𝔸 α] (x : α) (s : Finset 𝔸) (h : x #[𝔸] 
     val ⟨x, s, h⟩ = x :=
   rfl
 
+@[expose]
 def Junk.junk [MulPerm 𝔸 α] : Junk 𝔸 α →ₑ[𝔸] Finset 𝔸 where
   toFun := junk'
   map_perm' _ _ := rfl
@@ -53,6 +59,7 @@ theorem Junk.ext [MulPerm 𝔸 α] (x y : Junk 𝔸 α)
   cases x; cases hx; cases hj; rfl
 
 /-- The junk functor is given on objects by `Junk 𝔸 α ≃ α ⊗ Finset 𝔸`. -/
+@[expose]
 def Junk.equiv [MulPerm 𝔸 α] : Junk 𝔸 α ≃[𝔸] α ⊗[𝔸] Finset 𝔸 where
   toFun x := ⟨x.val, x.junk, x.fresh⟩
   invFun x := ⟨x.fst, x.snd, x.fresh⟩
@@ -109,6 +116,7 @@ theorem Junk.supp_eq [Infinite 𝔸] [Nominal 𝔸 α] (x : Junk 𝔸 α) :
     supp x = supp (val x) ∪ junk x :=
   rfl
 
+@[expose]
 def Junk.map [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) :
     Junk 𝔸 α →ₗ[𝔸] Junk 𝔸 β :=
@@ -174,6 +182,7 @@ theorem Junk.map_trans [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] [Nomi
 ## Adjunction
 -/
 
+@[expose]
 def Junk.lift [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) :
     α →ₗ[𝔸] Junk 𝔸 β :=
@@ -210,6 +219,7 @@ theorem Junk.lift_junk_of_linear [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸
     junk (lift f x) = ∅ := by
   rw [lift_junk, supp_apply_eq, sdiff_self, Finset.bot_eq_empty]
 
+@[expose]
 def Junk.unit [Nominal 𝔸 α] : α →ₗ[𝔸] Junk 𝔸 α where
   toFun x := ⟨x, ∅, by simp⟩
   map_perm' π x := rfl
@@ -225,6 +235,7 @@ theorem Junk.unit_junk [Nominal 𝔸 α] (x : α) :
     junk (unit (𝔸 := 𝔸) x) = ∅ :=
   rfl
 
+@[expose]
 def Junk.drop [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [EquivariantClass F 𝔸 α (Junk 𝔸 β)] (f : F) :
     α →ₑ[𝔸] β :=

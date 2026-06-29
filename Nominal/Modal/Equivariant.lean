@@ -1,5 +1,9 @@
-import Nominal.Basic.Equivariant
-import Nominal.Constructors.Discrete
+module
+
+public import Nominal.Basic.Equivariant
+public import Nominal.Constructors.Discrete
+
+public section
 
 /-!
 # Equivariant modality
@@ -16,6 +20,7 @@ structure Eqv (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) [HasPerm 𝔸 α] w
 instance [HasPerm 𝔸 α] : Nominal 𝔸 (Eqv 𝔸 α) := discreteNominal 𝔸 (Eqv 𝔸 α)
 instance [HasPerm 𝔸 α] : IsDiscrete 𝔸 (Eqv 𝔸 α) := discreteNominal_isDiscrete
 
+@[expose]
 def Eqv.val [HasPerm 𝔸 α] : Eqv 𝔸 α →ₗ[𝔸] α where
   toFun x := x.val'
   map_perm' π x := (x.prop' π).symm
@@ -39,6 +44,7 @@ theorem Eqv.supp_val [Infinite 𝔸] [Nominal 𝔸 α] (x : Eqv 𝔸 α) :
 theorem Eqv.ext [HasPerm 𝔸 α] {x y : Eqv 𝔸 α} (h : val x = val y) : x = y := by
   cases x; cases h; rfl
 
+@[expose]
 def Eqv.map [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) :
     Eqv 𝔸 α →ₗ[𝔸] Eqv 𝔸 β where
@@ -52,6 +58,7 @@ theorem Eqv.map_val [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     val (Eqv.map f x) = f (val x) :=
   rfl
 
+@[expose]
 def Eqv.dup [HasPerm 𝔸 α] :
     Eqv 𝔸 α →ₗ[𝔸] Eqv 𝔸 (Eqv 𝔸 α) where
   toFun x := ⟨x, by simp⟩

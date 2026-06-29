@@ -1,4 +1,8 @@
-import Nominal.Constructors.Pullback
+module
+
+public import Nominal.Constructors.Pullback
+
+public section
 
 /-!
 # Internal `Π` types
@@ -38,6 +42,7 @@ instance [MulPerm 𝔸 α] [LinearClass G 𝔸 β α] [LinearClass T 𝔸 γ β]
   one_perm f := by apply InternalPi.ext' <;> simp
   mul_perm π₁ π₂ f := by apply InternalPi.ext' <;> simp
 
+@[expose]
 def InternalPi.val [MulPerm 𝔸 α] [LinearClass G 𝔸 β α] [LinearClass T 𝔸 γ β] {g : G} {t : T} :
     InternalPi g t →ₗ[𝔸] α where
   toFun f := f.val'
@@ -69,6 +74,7 @@ theorem InternalPi.val_perm [MulPerm 𝔸 α] [LinearClass G 𝔸 β α] [Linear
     val (π ⬝ f) = π ⬝ val f :=
   rfl
 
+@[expose]
 def InternalPi.coe [MulPerm 𝔸 α] [LinearClass G 𝔸 β α] [LinearClass T 𝔸 γ β]
     {g : G} {t : T} (f : InternalPi g t)
     (b : β) (hb : g b = val f) : γ :=

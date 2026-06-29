@@ -1,4 +1,8 @@
-import Nominal.Basic.Support
+module
+
+public import Nominal.Basic.Support
+
+public section
 
 /-!
 # Freshness
@@ -9,6 +13,7 @@ variable {𝔸 : Type*} [DecidableEq 𝔸] {α α' β β' : Sort*}
 /-- `x` is *fresh for* `y` when their supports are disjoint.
 We write this in a slightly convoluted way to ensure that this is defined
 even when the types `α` and `β` are not nominal. -/
+@[expose]
 def Fresh (𝔸 : Type*) [DecidableEq 𝔸]
     [HasPerm 𝔸 α] [HasPerm 𝔸 β] (x : α) (y : β) : Prop :=
   ∃ (s : Support 𝔸 x) (t : Support 𝔸 y), s.supp ∩ t.supp = ∅

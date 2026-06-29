@@ -1,4 +1,8 @@
-import Nominal.Basic.Support
+module
+
+public import Nominal.Basic.Support
+
+public section
 
 /-!
 # Equivariant objects
@@ -7,16 +11,18 @@ import Nominal.Basic.Support
 variable {𝔸 : Type*} [DecidableEq 𝔸]
 
 /-- An object is called *equivariant* if it is fixed under all permutations of names. -/
+@[expose]
 def Equivariant (𝔸 : Type*) [DecidableEq 𝔸] {α : Sort*} [HasPerm 𝔸 α] (x : α) :=
   ∀ π : Finperm 𝔸, π ⬝ x = x
 
+@[expose]
 def Equivariant.finsupp {α : Sort*} [HasPerm 𝔸 α] {x : α}
     (h : Equivariant 𝔸 x) : Finsupp 𝔸 x where
   supp := ∅
   supports π _ := h π
   isBot _ := Finset.empty_subset _
 
-def Equivariant.apply {α β : Sort*} [HasPerm 𝔸 α] [HasPerm 𝔸 β]
+theorem Equivariant.apply {α β : Sort*} [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     {x : α} (hx : Equivariant 𝔸 x)
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) :
     Equivariant 𝔸 (f x) := by

@@ -1,6 +1,10 @@
-import Mathlib.Data.Finset.SymmDiff
-import Nominal.Basic.Homogeneity
-import Nominal.Constructors.ArbitraryProd
+module
+
+public import Mathlib.Data.Finset.SymmDiff
+public import Nominal.Basic.Homogeneity
+public import Nominal.Constructors.ArbitraryProd
+
+public section
 
 /-!
 # Cotensor product
@@ -31,6 +35,7 @@ theorem Finset.mem_symmDiff_perm (a : 𝔸) (s t : Finset 𝔸) (π : Finperm �
     a ∈ (π ⬝ s) ∆ (π ⬝ t) ↔ π⁻¹ a ∈ s ∆ t := by
   rw [← Finset.perm_symmDiff, mem_perm, Finperm.perm_name_eq]
 
+@[expose]
 def Cotensor.Rel (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] (x y : α × β) : Prop :=
   ∃ π : Finperm 𝔸,
@@ -58,18 +63,21 @@ theorem Cotensor.rel_equivalence : Equivalence (Cotensor.Rel 𝔸 (α := α) (β
     rw [hπ₂ (π₁ a), hπ₁ a ha]
     simpa
 
+@[expose]
 def cotensorSetoid (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] :
     Setoid (α × β) where
   r := Cotensor.Rel 𝔸
   iseqv := Cotensor.rel_equivalence
 
+@[expose]
 def Cotensor (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] :=
     Quotient (cotensorSetoid 𝔸 α β)
 
 notation:100 α:100 " ⅋[" 𝔸 "] " β:101 => Cotensor 𝔸 α β
 
+@[expose]
 def Cotensor.mk (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] (x : α) (y : β) : α ⅋[𝔸] β :=
   Quotient.mk (cotensorSetoid 𝔸 α β) (x, y)
@@ -89,6 +97,7 @@ theorem Cotensor.sound' {x : α} {y : β}
     Cotensor.mk 𝔸 (π ⬝ x) (π ⬝ y) = Cotensor.mk 𝔸 x y :=
   (sound π hπ rfl rfl).symm
 
+@[expose]
 def Cotensor.lift {γ : Sort*} (f : α × β → γ) :
     ((x y : α × β) → Cotensor.Rel 𝔸 x y → f x = f y) → α ⅋[𝔸] β → γ :=
   Quotient.lift (s := (cotensorSetoid 𝔸 α β)) f
@@ -108,7 +117,7 @@ theorem Cotensor.exact {x₁ x₂ : α} {y₁ y₂ : β} :
     Cotensor.mk 𝔸 x₁ y₁ = Cotensor.mk 𝔸 x₂ y₂ → Cotensor.Rel 𝔸 (x₁, y₁) (x₂, y₂) :=
   Quotient.exact
 
-@[inline, elab_as_elim]
+@[expose, inline, elab_as_elim]
 def Cotensor.rec {motive : α ⅋[𝔸] β → Sort*}
     (f : (x : α × β) → motive (mk 𝔸 x.1 x.2))
     (h : (x y : α × β) → (p : Cotensor.Rel 𝔸 x y) → Eq.ndrec (f x) (eq_of_rel p) = f y)
@@ -255,6 +264,7 @@ theorem Cotensor.supp_mk (x : α) (y : β) :
 ## Functoriality
 -/
 
+@[expose]
 def Cotensor.map {F G : Type*} [LinearClass F 𝔸 α γ] [LinearClass G 𝔸 β δ] (f : F) (g : G) :
     α ⅋[𝔸] β →ₗ[𝔸] γ ⅋[𝔸] δ :=
   LinearMap.mkOfSuppEq {
@@ -275,6 +285,7 @@ theorem Cotensor.map_mk {F G : Type*} [LinearClass F 𝔸 α γ] [LinearClass G 
     map f g (mk 𝔸 x y) = mk 𝔸 (f x) (g y) :=
   rfl
 
+@[expose]
 def Cotensor.first {F : Type*} [LinearClass F 𝔸 α γ] (f : F) :
     α ⅋[𝔸] β →ₗ[𝔸] γ ⅋[𝔸] β :=
   map f (LinearMap.refl β)
@@ -285,6 +296,7 @@ theorem Cotensor.first_mk {F : Type*} [LinearClass F 𝔸 α γ] (f : F)
     first f (mk 𝔸 x y) = mk 𝔸 (f x) y :=
   rfl
 
+@[expose]
 def Cotensor.second {G : Type*} [LinearClass G 𝔸 β δ] (g : G) :
     α ⅋[𝔸] β →ₗ[𝔸] α ⅋[𝔸] δ :=
   map (LinearMap.refl α) g
@@ -299,6 +311,7 @@ theorem Cotensor.second_mk {G : Type*} [LinearClass G 𝔸 β δ] (g : G)
 ## Monoidal structure
 -/
 
+@[expose]
 def Cotensor.symm :
     α ⅋[𝔸] β ≃[𝔸] β ⅋[𝔸] α where
   toFun := lift (λ x ↦ Cotensor.mk 𝔸 x.2 x.1)
@@ -370,6 +383,7 @@ theorem Cotensor.assoc'_aux {x : α} {y : β} {z : γ} {π : Finperm 𝔸}
       have := h₂ (π a) ha₂ (by simpa)
       aesop
 
+@[expose]
 def Cotensor.assoc' [CInfinite 𝔸] [LinearOrder 𝔸] :
     (α ⅋[𝔸] β) ⅋[𝔸] γ → α ⅋[𝔸] (β ⅋[𝔸] γ) :=
   lift (λ x ↦ liftFresh (λ y ↦ mk 𝔸 y.1 (mk 𝔸 y.2 x.2)) (supp x)
@@ -421,6 +435,7 @@ theorem Cotensor.assoc'_mk [CInfinite 𝔸] [LinearOrder 𝔸]
   simp [Finset.mem_symmDiff]
   aesop
 
+@[expose]
 def Cotensor.assoc [CInfinite 𝔸] [LinearOrder 𝔸] :
     (α ⅋[𝔸] β) ⅋[𝔸] γ ≃[𝔸] α ⅋[𝔸] (β ⅋[𝔸] γ) where
   toFun := assoc'
@@ -458,6 +473,7 @@ theorem Cotensor.assoc_mk [CInfinite 𝔸] [LinearOrder 𝔸]
     assoc (mk 𝔸 (mk 𝔸 x y) z) = mk 𝔸 x (mk 𝔸 y z) :=
   Cotensor.assoc'_mk h
 
+@[expose]
 def Cotensor.leftUnit : PUnit ⅋[𝔸] α ≃[𝔸] α where
   toFun := lift Prod.snd (by
     rintro ⟨⟨⟩, x⟩ _ ⟨π, hπ, rfl⟩
@@ -479,6 +495,7 @@ theorem Cotensor.leftUnit_symm (x : α) :
     leftUnit.symm x = mk 𝔸 .unit x :=
   rfl
 
+@[expose]
 def Cotensor.rightUnit : α ⅋[𝔸] PUnit ≃[𝔸] α where
   toFun := lift Prod.fst (by
     rintro ⟨x, ⟨⟩⟩ _ ⟨π, hπ, rfl⟩

@@ -1,4 +1,8 @@
-import Nominal.Basic.Map
+module
+
+public import Nominal.Basic.Map
+
+public section
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*}
 
@@ -269,7 +273,7 @@ theorem Finset.mem_perm {α : Type*} [MulPerm 𝔸 α] (s : Finset α) (π : Fin
   change x ∈ s.map _ ↔ _
   aesop
 
-@[simps]
+@[expose, simps]
 def Finset.support {α : Type*} [MulPerm 𝔸 α] (s : Finset α) (hs : ∀ x : s, Support 𝔸 (x : α)) :
     Support 𝔸 s where
   supp := s.attach.biUnion (λ x ↦ (hs x).supp)
@@ -291,7 +295,7 @@ def Finset.support {α : Type*} [MulPerm 𝔸 α] (s : Finset α) (hs : ∀ x : 
       · intro a ha
         conv_lhs => rw [← hπ a x hx ha, inv_apply_self]
 
-@[simps!]
+@[expose, simps!]
 def Finset.finsupp {α : Type*} [MulPerm 𝔸 α] [Infinite 𝔸]
     (s : Finset α) (hs : ∀ x : s, Finsupp 𝔸 (x : α)) :
     Finsupp 𝔸 s where

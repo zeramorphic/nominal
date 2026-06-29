@@ -1,5 +1,9 @@
-import Nominal.Constructors.Tensor
-import Nominal.Constructors.Cotensor
+module
+
+public import Nominal.Constructors.Tensor
+public import Nominal.Constructors.Cotensor
+
+public section
 
 /-!
 # `⊗`-`⅋` distribution laws
@@ -7,7 +11,7 @@ import Nominal.Constructors.Cotensor
 
 variable {𝔸 : Type*}
 
-def linearDistrib''_aux [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
+theorem linearDistrib''_aux [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
     [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
     {x : α} {y : β × γ} (hy : x #[𝔸] Cotensor.mk 𝔸 y.1 y.2) {z : β × γ}
     (hz₁ : Disjoint (supp (𝔸 := 𝔸) x) (supp z.1 ∩ supp z.2)) (hz₂ : Cotensor.Rel 𝔸 y z) :
@@ -21,6 +25,7 @@ def linearDistrib''_aux [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
   rw [this, Finset.mem_symmDiff]
   exact Or.inl ⟨ha₂, hz₁ a ha₁ ha₂⟩
 
+@[expose]
 def linearDistrib'' [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
     [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
     (x : α) (y : β × γ) (hy : x #[𝔸] Cotensor.mk 𝔸 y.1 y.2) :
@@ -140,7 +145,7 @@ def linearDistrib' [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
 theorem linearDistrib'_def [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
     [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
     (x : α) (y : β) (z : γ) (h : x #[𝔸] Cotensor.mk 𝔸 y z) :
-    linearDistrib' (𝔸 := 𝔸) ⟨x, Cotensor.mk 𝔸 y z, h⟩ = linearDistrib'' x (y, z) h :=
+    linearDistrib' (𝔸 := 𝔸) ⟨x, Cotensor.mk 𝔸 y z, h⟩ = linearDistrib'' x (y, z) h := by
   rfl
 
 theorem Finset.symmDiff_union_eq_of_disjoint {α : Type*} [DecidableEq α]

@@ -1,4 +1,8 @@
-import Nominal.Constructors.Discrete
+module
+
+public import Nominal.Constructors.Discrete
+
+public section
 
 /-!
 # Additive product of nominal sets
@@ -26,6 +30,7 @@ instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : MulPerm 𝔸 (α &[𝔸] β) wher
   one_perm := by rintro ⟨x, y⟩; simp
   mul_perm π₁ π₂ := by rintro ⟨x, y⟩; simp
 
+@[expose]
 def AddProd.fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α &[𝔸] β →ₗ[𝔸] α where
   toFun x := x.1
   map_perm' _ _ := rfl
@@ -34,6 +39,7 @@ def AddProd.fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α &[𝔸] β →ₗ[𝔸]
     erw [AddProd.mk.injEq]
     exact ⟨hs π hπ, (h s).mp hs π hπ⟩
 
+@[expose]
 def AddProd.snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α &[𝔸] β →ₗ[𝔸] β where
   toFun x := x.2
   map_perm' _ _ := rfl
@@ -98,6 +104,7 @@ def AddProd.support_of_supports_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α 
   supp := s.supp
   supports := supports_of_map_supports _ _ _ s.supports
 
+@[expose]
 def AddProd.mk' [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     (x : α) (y : β) (h : supp (𝔸 := 𝔸) x = supp y) :
     α &[𝔸] β where
@@ -106,13 +113,13 @@ def AddProd.mk' [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
   supports_iff_supports' := by simp [supports_iff, h]
 
 @[simp]
-def AddProd.mk'_fst [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+theorem AddProd.mk'_fst [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     (x : α) (y : β) (h : supp (𝔸 := 𝔸) x = supp y) :
     fst (mk' x y h) = x :=
   rfl
 
 @[simp]
-def AddProd.mk'_snd [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+theorem AddProd.mk'_snd [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     (x : α) (y : β) (h : supp (𝔸 := 𝔸) x = supp y) :
     snd (mk' x y h) = y :=
   rfl
@@ -132,6 +139,7 @@ theorem AddProd.mk'_perm_rev [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
 -/
 
 /-- Functoriality of additive product in the category of nominal sets and linear maps. -/
+@[expose]
 def AddProd.map [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G) :
     α &[𝔸] γ →ₗ[𝔸] β &[𝔸] δ where
@@ -155,6 +163,7 @@ theorem AddProd.map_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [M
     snd (map f g x) = g (snd x) :=
   rfl
 
+@[expose]
 def AddProd.first [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F) :
     α &[𝔸] γ →ₗ[𝔸] β &[𝔸] γ where
@@ -164,6 +173,7 @@ def AddProd.first [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     apply supports_of_map_supports (fst (𝔸 := 𝔸))
     simpa [Supports.apply_iff] using hs.apply (fst (𝔸 := 𝔸))
 
+@[expose]
 def AddProd.second [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [LinearClass G 𝔸 γ δ] (g : G) :
     α &[𝔸] γ →ₗ[𝔸] α &[𝔸] δ where
@@ -177,6 +187,7 @@ def AddProd.second [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
 ## Monoidal structure
 -/
 
+@[expose]
 def AddProd.leftUnit [Infinite 𝔸] [Nominal 𝔸 α] :
     Finset 𝔸 &[𝔸] α ≃[𝔸] α where
   toFun := snd
@@ -190,6 +201,7 @@ def AddProd.leftUnit [Infinite 𝔸] [Nominal 𝔸 α] :
       exact this.symm
     · rfl
 
+@[expose]
 def AddProd.rightUnit [Infinite 𝔸] [Nominal 𝔸 α] :
     α &[𝔸] Finset 𝔸 ≃[𝔸] α where
   toFun := fst
@@ -203,6 +215,7 @@ def AddProd.rightUnit [Infinite 𝔸] [Nominal 𝔸 α] :
       simp only [Finset.supp_eq, Finset.biUnion_supp_name] at this
       exact this
 
+@[expose]
 def AddProd.assoc [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] :
     (α &[𝔸] β) &[𝔸] γ ≃[𝔸] α &[𝔸] (β &[𝔸] γ) where
   toFun x := {
@@ -225,6 +238,7 @@ def AddProd.assoc [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm �
   }
   map_perm' := by aesop
 
+@[expose]
 def AddProd.symm [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
     α &[𝔸] β ≃[𝔸] β &[𝔸] α where
   toFun x := ⟨snd x, fst x, λ s ↦ (x.supports_iff_supports s).symm⟩

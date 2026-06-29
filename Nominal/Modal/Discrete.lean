@@ -1,4 +1,8 @@
-import Nominal.Constructors.Discrete
+module
+
+public import Nominal.Constructors.Discrete
+
+public section
 
 /-!
 # Discrete modality

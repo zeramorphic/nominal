@@ -1,4 +1,8 @@
-import Nominal.Basic.Nominal
+module
+
+public import Nominal.Basic.Nominal
+
+public section
 
 /-!
 # The support map
@@ -6,6 +10,7 @@ import Nominal.Basic.Nominal
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*}
 
+@[expose]
 def Support.cast [MulPerm 𝔸 α] {x y : α} (s : Support 𝔸 x) (h : x = y) :
     Support 𝔸 y where
   supp := s.supp
@@ -16,6 +21,7 @@ theorem Support.mem_cast [MulPerm 𝔸 α] {x y : α} (s : Support 𝔸 x) (h : 
     a ∈ s.cast h ↔ a ∈ s :=
   Iff.rfl
 
+@[expose]
 def Support.change [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (t : Finset 𝔸) (h : s.supp = t) :
     Support 𝔸 x where
   supp := t
@@ -26,6 +32,7 @@ theorem Support.mem_change [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (t : 
     a ∈ s.change t h ↔ a ∈ t :=
   Iff.rfl
 
+@[expose]
 def Finsupp.change [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (t : Finset 𝔸) (h : s.supp = t) :
     Finsupp 𝔸 x where
   supp := t
@@ -48,6 +55,7 @@ theorem Supports.unperm_iff {α : Sort*} [MulPerm 𝔸 α] {s : Finset 𝔸} {x 
     Supports s (π ⬝ x) ↔ Supports (π⁻¹ ⬝ s) x :=
   ⟨by convert (Supports.perm · π⁻¹); simp, by convert (Supports.perm · π); simp⟩
 
+@[expose]
 def Support.perm [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (π : Finperm 𝔸) :
     Support 𝔸 (π ⬝ x) where
   supp := π ⬝ s.supp
@@ -59,10 +67,12 @@ theorem Support.mem_perm [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (π : F
   rw [perm]
   simp
 
+@[expose]
 def Support.unperm [MulPerm 𝔸 α] {x : α} {π : Finperm 𝔸} (s : Support 𝔸 (π ⬝ x)) :
     Support 𝔸 x :=
   (s.perm π⁻¹).cast (inv_perm_perm π x)
 
+@[expose]
 def Finsupp.perm [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (π : Finperm 𝔸) :
     Finsupp 𝔸 (π ⬝ x) where
   isBot := by
@@ -72,6 +82,7 @@ def Finsupp.perm [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (π : Finperm �
     simpa [Support.unperm] using this
   __ := s.toSupport.perm π
 
+@[expose]
 def supp [Infinite 𝔸] [Nominal 𝔸 α] : α →ₗ[𝔸] Finset 𝔸 where
   toFun x := (Nominal.finsupp x).supp
   map_perm' π x := by
@@ -108,6 +119,7 @@ theorem Nominal.support_nonempty {α : Sort*} [Nominal 𝔸 α] (x : α) :
     Nonempty (Support 𝔸 x) :=
   ⟨(Nominal.finsupp x).toSupport⟩
 
+@[expose]
 def LinearMap.mkOfSuppSubset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
     (hf : ∀ x, supp (𝔸 := 𝔸) x ⊆ supp (f x)) : α →ₗ[𝔸] β where
   toEquivariantMap := f
@@ -116,6 +128,7 @@ def LinearMap.mkOfSuppSubset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     apply (hf _).trans
     exact supp_subset (f x) hs
 
+@[expose]
 def LinearMap.mkOfSuppEq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
     (hf : ∀ x, supp (𝔸 := 𝔸) x = supp (f x)) : α →ₗ[𝔸] β where
   toEquivariantMap := f
@@ -174,7 +187,7 @@ protected theorem Finset.supports_iff {α : Type*} [Infinite 𝔸] [Nominal 𝔸
 ## Moving supports along equivariant maps
 -/
 
-@[simps]
+@[expose, simps]
 def Support.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
     {x : α} (s : Support 𝔸 x) :
     Support 𝔸 (f x) :=
@@ -187,7 +200,8 @@ theorem Support.mem_apply_iff [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     a ∈ s.apply f ↔ a ∈ s :=
   Iff.rfl
 
-def Supports.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
+omit [DecidableEq 𝔸] in
+theorem Supports.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
     {x : α} (s : Finset 𝔸) (hs : Supports s (f x)) :
     Supports s x :=
   supports_of_map_supports f x s hs
@@ -199,6 +213,7 @@ theorem Supports.apply_iff [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [Line
     Supports s (f x) ↔ Supports s x :=
   ⟨Supports.lift _, Supports.apply _⟩
 
+@[expose]
 def Support.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
     {x : α} (s : Support 𝔸 (f x)) :
     Support 𝔸 x where
@@ -211,6 +226,7 @@ theorem Support.mem_lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [Linear
     a ∈ lift s ↔ a ∈ s :=
   Iff.rfl
 
+@[expose]
 def Finsupp.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] (f : F)
     {x : α} (s : Finsupp 𝔸 x) :
     Finsupp 𝔸 (f x) :=
@@ -218,12 +234,14 @@ def Finsupp.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F
     λ t ↦ s.isBot ⟨t.supp, supports_of_map_supports (𝔸 := 𝔸) f x t.supp t.supports⟩⟩
 
 /-- A useful lemma for building `Nominal` instances. -/
+@[expose]
 def Finsupp.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
     {x : α} (s : Finsupp 𝔸 (f x)) :
     Finsupp 𝔸 x :=
   ⟨s.toSupport.lift, λ t ↦ s.isBot (t.apply f)⟩
 
 /-- A useful lemma for building `Nominal` instances. -/
+@[expose]
 def Finsupp.liftNominal [Infinite 𝔸] [HasPerm 𝔸 α] [Nominal 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] (f : F)
     {x : α} (t : Finset 𝔸) (h : supp (f x) = t) : Finsupp 𝔸 x :=
   Finsupp.lift ((Nominal.finsupp (f x)).change t h)

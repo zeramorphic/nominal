@@ -1,5 +1,9 @@
-import Nominal.Basic.Equivariant
-import Nominal.Basic.Fresh
+module
+
+public import Nominal.Basic.Equivariant
+public import Nominal.Basic.Fresh
+
+public section
 
 /-!
 # Discrete nominal sets
@@ -11,14 +15,14 @@ including particular useful types such as `PUnit`, `PEmpty`, `ℕ`, and `Prop`.
 variable {𝔸 : Type*} [DecidableEq 𝔸]
 
 /-- A helper to endow a type with a discrete permutation structure. -/
-@[implicit_reducible]
+@[expose, implicit_reducible]
 def discreteMulPerm (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) : MulPerm 𝔸 α where
   perm _ := id
   one_perm _ := rfl
   mul_perm _ _ _ := rfl
 
 /-- A helper to endow a type with a discrete nominal structure. -/
-@[implicit_reducible]
+@[expose, implicit_reducible]
 def discreteNominal (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) : Nominal 𝔸 α :=
   letI := discreteMulPerm 𝔸 α
   {
@@ -86,6 +90,7 @@ protected theorem Discrete.fresh_right {α β : Sort*} [HasPerm 𝔸 α] [HasPer
   · rintro ⟨s⟩
     exact ⟨s, ⟨∅, IsDiscrete.supports y ∅⟩, by simp⟩
 
+@[expose]
 def PUnit.terminal {α : Sort*} [HasPerm 𝔸 α] :
     α →ₑ[𝔸] PUnit where
   toFun x := .unit

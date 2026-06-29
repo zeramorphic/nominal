@@ -1,4 +1,8 @@
-import Nominal.Constructors.Discrete
+module
+
+public import Nominal.Constructors.Discrete
+
+public section
 
 /-!
 # Arbitrary product
@@ -16,10 +20,12 @@ instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : MulPerm 𝔸 (α × β) where
   one_perm := by simp
   mul_perm := by simp
 
+@[expose]
 def Prod.fstₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α × β →ₑ[𝔸] α where
   toFun := fst
   map_perm' _ _ := by rfl
 
+@[expose]
 def Prod.sndₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α × β →ₑ[𝔸] β where
   toFun := snd
   map_perm' _ _ := by rfl
@@ -49,7 +55,7 @@ theorem Prod.perm_sndₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x : α × β) (π 
     (π ⬝ x).sndₑ (𝔸 := 𝔸) = π ⬝ x.sndₑ (𝔸 := 𝔸) :=
   rfl
 
-def Prod.supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] {s : Finset 𝔸} {x : α × β}
+theorem Prod.supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] {s : Finset 𝔸} {x : α × β}
     (h₁ : Supports s (fstₑ (𝔸 := 𝔸) x)) (h₂ : Supports s (sndₑ (𝔸 := 𝔸) x)) :
     Supports s x := by
   intro π hπ
@@ -77,6 +83,7 @@ theorem Prod.supp_eq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (x : α
 -/
 
 /-- Functoriality of cartesian product. -/
+@[expose]
 def Prod.mapₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 γ δ] (f : F) (g : G) :
     α × γ →ₑ[𝔸] β × δ where
@@ -97,6 +104,7 @@ theorem Prod.mapₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [M
     snd (mapₑ f g x) = g (snd x) :=
   rfl
 
+@[expose]
 def Prod.firstₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) :
     α × γ →ₑ[𝔸] β × γ where
@@ -117,6 +125,7 @@ theorem Prod.firstₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] 
     snd (firstₑ f x) = snd x :=
   rfl
 
+@[expose]
 def Prod.secondₑ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [EquivariantClass G 𝔸 γ δ] (g : G) :
     α × γ →ₑ[𝔸] α × δ where
@@ -141,6 +150,7 @@ theorem Prod.secondₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
 ## Universal property
 -/
 
+@[expose]
 def Prod.liftₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 α γ]
     (f : F) (g : G) :
@@ -166,6 +176,7 @@ theorem Prod.liftₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
 ## Monoidal structure
 -/
 
+@[expose]
 def Prod.leftUnitₑ [Nominal 𝔸 α] :
     PUnit.{u + 1} × α ≃[𝔸] α where
   toFun := snd
@@ -182,6 +193,7 @@ theorem Prod.leftUnitₑ_symm_snd [Nominal 𝔸 α] (x : α) :
     snd ((leftUnitₑ (𝔸 := 𝔸)).symm x) = x :=
   rfl
 
+@[expose]
 def Prod.rightUnitₑ [Nominal 𝔸 α] :
     α × PUnit.{u + 1} ≃[𝔸] α where
   toFun := fst
@@ -198,6 +210,7 @@ theorem Prod.rightUnitₑ_symm_snd [Nominal 𝔸 α] (x : α) :
     snd ((rightUnitₑ (𝔸 := 𝔸)).symm x) = .unit :=
   rfl
 
+@[expose]
 def Prod.assocₑ [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] :
     (α × β) × γ ≃[𝔸] α × (β × γ) where
   toFun x := (fst (fst x), (snd (fst x), snd x))
@@ -240,6 +253,7 @@ theorem Prod.assocₑ_symm_snd [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 �
     snd ((assocₑ (𝔸 := 𝔸)).symm x) = snd (snd x) :=
   rfl
 
+@[expose]
 def Prod.symmₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
     α × β ≃[𝔸] β × α where
   toFun x := (snd x, fst x)

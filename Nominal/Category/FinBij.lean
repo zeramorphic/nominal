@@ -1,5 +1,9 @@
-import Mathlib.CategoryTheory.Groupoid
-import Nominal.Basic.Nominal
+module
+
+public import Mathlib.CategoryTheory.Groupoid
+public import Nominal.Basic.Nominal
+
+public section
 
 open CategoryTheory
 
@@ -19,12 +23,15 @@ instance FinpermBij'.setoid (s t : Finset 𝔸) : Setoid (FinpermBij' s t) where
 def FinpermBij (s t : Finset 𝔸) :=
   Quotient (FinpermBij'.setoid s t)
 
+def FinpermBij.mk {s t : Finset 𝔸} (e : FinpermBij' s t) : FinpermBij s t :=
+  Quotient.mk _ e
+
 def FinpermBij.apply {s t : Finset 𝔸} (e : FinpermBij s t) (a : 𝔸) (ha : a ∈ s) : 𝔸 :=
   Quotient.lift (s := FinpermBij'.setoid s t) (λ e ↦ e.π a) (λ _ _ h ↦ h a ha) e
 
 @[simp]
 theorem FinpermBij.apply_mk {s t : Finset 𝔸} (e : FinpermBij' s t) (a : 𝔸) (ha : a ∈ s) :
-    FinpermBij.apply (Quotient.mk _ e) a ha = e.π ⬝ a :=
+    FinpermBij.apply (FinpermBij.mk e) a ha = e.π ⬝ a := by
   rfl
 
 theorem FinpermBij.apply_mem {s t : Finset 𝔸} (e : FinpermBij s t) (a : 𝔸) (ha : a ∈ s) :
@@ -47,7 +54,7 @@ protected def FinpermBij.refl (s : Finset 𝔸) : FinpermBij s s :=
 
 @[simp]
 theorem FinpermBij.refl_apply {s : Finset 𝔸} (a : 𝔸) (ha : a ∈ s) :
-    (FinpermBij.refl s).apply a ha = a :=
+    (FinpermBij.refl s).apply a ha = a := by
   rfl
 
 protected def FinpermBij.symm {s t : Finset 𝔸} (e : FinpermBij s t) :

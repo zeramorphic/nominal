@@ -1,5 +1,9 @@
-import Nominal.Constructors.AddProd
-import Nominal.Constructors.Cotensor
+module
+
+public import Nominal.Constructors.AddProd
+public import Nominal.Constructors.Cotensor
+
+public section
 
 /-!
 # `&`-`⅋` distribution laws

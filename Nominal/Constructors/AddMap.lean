@@ -1,4 +1,8 @@
-import Nominal.Constructors.AddProd
+module
+
+public import Nominal.Constructors.AddProd
+
+public section
 
 /-!
 # Right adjoint to additive product
@@ -41,6 +45,7 @@ instance : MulPerm 𝔸 (α →&[𝔸] β) where
   one_perm _ := by apply AddMap.ext' <;> simp
   mul_perm _ _ _ := by apply AddMap.ext' <;> simp
 
+@[expose]
 def AddMap.supp'' : (α →&[𝔸] β) →ₗ[𝔸] Finset 𝔸 where
   toFun f := f.supp'
   map_perm' _ _ := rfl
@@ -86,6 +91,7 @@ theorem AddMap.supp_mk_eq (s f h) :
 ## Basic results
 -/
 
+@[expose]
 def AddMap.coe (f : α →&[𝔸] β) (x : α) (hx : supp (𝔸 := 𝔸) x = supp f) : β :=
   f.toFun x hx
 
@@ -150,6 +156,7 @@ theorem AddMap.map_supp_x (f : α →&[𝔸] β) (x : α) (hx : supp (𝔸 := �
 
 open AddProd (fst snd)
 
+@[expose]
 def AddMap.eval : α &[𝔸] (α →&[𝔸] β) →ₗ[𝔸] β where
   toFun x := (snd x) (fst x) x.supp_fst_eq_supp_snd
   map_perm' _ _ := by simp
@@ -157,6 +164,7 @@ def AddMap.eval : α &[𝔸] (α →&[𝔸] β) →ₗ[𝔸] β where
     rw [supports_iff] at hs ⊢
     rwa [map_supp_f, supp_apply_eq] at hs
 
+@[expose]
 def AddMap.curry {F : Type*} [LinearClass F 𝔸 (α &[𝔸] γ) β] (f : F) :
     γ →ₗ[𝔸] α →&[𝔸] β where
   toFun z := {
@@ -188,6 +196,7 @@ theorem AddMap.curry_apply {F : Type*} [LinearClass F 𝔸 (α &[𝔸] γ) β] (
     curry (𝔸 := 𝔸) f z x hx = f ⟨x, z, λ _ ↦ by rw [supports_iff, supports_iff, hx]; rfl⟩ :=
   rfl
 
+@[expose]
 def AddMap.uncurry {F : Type*} [LinearClass F 𝔸 γ (α →&[𝔸] β)] (f : F) :
     (α &[𝔸] γ) →ₗ[𝔸] β :=
   (AddProd.second f).trans eval
@@ -202,6 +211,7 @@ theorem AddMap.curry_uncurry {F : Type*} [LinearClass F 𝔸 γ (α →&[𝔸] �
     curry (uncurry (𝔸 := 𝔸) f) z = f z := by
   apply AddMap.ext _ _ <;> aesop (add simp supp_apply_eq)
 
+@[expose]
 def AddMap.curryEquiv : (α &[𝔸] γ →ₗ[𝔸] β) ≃ (γ →ₗ[𝔸] α →&[𝔸] β) where
   toFun := curry
   invFun := uncurry
@@ -222,10 +232,12 @@ theorem AddMap.curryEquiv_symm_apply (f : γ →ₗ[𝔸] α →&[𝔸] β) :
 ## Composition
 -/
 
+@[expose]
 def AddMap.precomp (f : α →ₗ[𝔸] β) :
     (β →&[𝔸] γ) →ₗ[𝔸] α →&[𝔸] γ :=
   curryEquiv ((AddProd.first f).trans eval)
 
+@[expose]
 def AddMap.postcomp (f : β →ₗ[𝔸] γ) :
     (α →&[𝔸] β) →ₗ[𝔸] α →&[𝔸] γ :=
   curryEquiv (eval.trans f)

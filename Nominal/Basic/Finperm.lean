@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Logic.Equiv.Defs
+module
+
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Logic.Equiv.Defs
+
+public section
 
 open Equiv
 
@@ -57,11 +61,13 @@ theorem ofSubset_support_subset [DecidableEq α]
     (ofSubset π s hs).support ⊆ s :=
   Finset.filter_subset _ _
 
+@[expose]
 protected def refl (α : Type*) : Finperm α where
   support := ∅
   mem_support_iff' := by simp
   __ := Equiv.refl α
 
+@[expose]
 protected def symm (π : Finperm α) : Finperm α where
   support := π.support
   mem_support_iff' := by
@@ -69,6 +75,7 @@ protected def symm (π : Finperm α) : Finperm α where
     simp [symm_apply_eq, ne_comm]
   __ := π.toEquiv.symm
 
+@[expose]
 protected def trans [DecidableEq α] (π₁ π₂ : Finperm α) : Finperm α :=
   ofSubset (π₁.toEquiv.trans π₂) (π₁.support ∪ π₂.support) (by
     simp [mem_support_iff]
@@ -90,26 +97,26 @@ instance [DecidableEq α] : Group (Finperm α) where
     apply π.symm_apply_eq.mpr rfl
 
 theorem one_apply [DecidableEq α] (a : α) :
-    (1 : Finperm α) a = a :=
+    (1 : Finperm α) a = a := by
   rfl
 
 theorem mul_apply [DecidableEq α] (π₁ π₂ : Finperm α) (a : α) :
-    (π₁ * π₂) a = π₁ (π₂ a) :=
+    (π₁ * π₂) a = π₁ (π₂ a) := by
   rfl
 
 @[simp]
 theorem coe_one [DecidableEq α] :
-    ((1 : Finperm α) : α → α) = id :=
+    ((1 : Finperm α) : α → α) = id := by
   rfl
 
 @[simp]
 theorem coe_mul [DecidableEq α] (π₁ π₂ : Finperm α) :
-    ((π₁ * π₂) : α → α) = π₁ ∘ π₂ :=
+    ((π₁ * π₂) : α → α) = π₁ ∘ π₂ := by
   rfl
 
 @[simp]
 theorem one_support [DecidableEq α] :
-    (1 : Finperm α).support = ∅ :=
+    (1 : Finperm α).support = ∅ := by
   rfl
 
 theorem mul_support_subset [DecidableEq α] (π₁ π₂ : Finperm α) :
@@ -137,7 +144,7 @@ theorem inv_apply_eq_iff_eq [DecidableEq α] (π : Finperm α) (a b : α) :
 
 @[simp]
 theorem inv_support [DecidableEq α] (π : Finperm α) :
-    π⁻¹.support = π.support :=
+    π⁻¹.support = π.support := by
   rfl
 
 @[simp]
@@ -148,7 +155,7 @@ theorem mk_apply (π : Perm α) (s : Finset α) (hs : ∀ a, a ∈ s ↔ π.toFu
 @[simp]
 theorem mk_inv_apply [DecidableEq α] (π : Perm α) (s : Finset α)
     (hs : ∀ a, a ∈ s ↔ π.toFun a ≠ a) (a : α) :
-    (⟨π, s, hs⟩ : Finperm α)⁻¹ a = π.symm a :=
+    (⟨π, s, hs⟩ : Finperm α)⁻¹ a = π.symm a := by
   rfl
 
 /-- Copy of a `Finperm` with a new `toFun` equal to the old one.
@@ -165,7 +172,7 @@ protected def copy (π : Finperm α) (f g : α → α)
 @[simp]
 theorem coe_copy (π : Finperm α) (f g : α → α)
     (h₁ : f = π) (h₂ : g = π.invFun) :
-    (π.copy f g h₁ h₂ : α → α) = f :=
+    (π.copy f g h₁ h₂ : α → α) = f := by
   rfl
 
 def swap [DecidableEq α] (a b : α) : Finperm α where
@@ -174,7 +181,7 @@ def swap [DecidableEq α] (a b : α) : Finperm α where
   __ := Equiv.swap a b
 
 theorem swap_apply_def [DecidableEq α] (a b c : α) :
-    swap a b c = if c = a then b else if c = b then a else c :=
+    swap a b c = if c = a then b else if c = b then a else c := by
   rfl
 
 @[simp]
@@ -250,7 +257,7 @@ def remove [DecidableEq α] (π : Finperm α) (a : α) : Finperm α :=
     · aesop)
 
 theorem remove_apply [DecidableEq α] (π : Finperm α) (a b : α) :
-    π.remove a b = π (swap a (π⁻¹ a) b) :=
+    π.remove a b = π (swap a (π⁻¹ a) b) := by
   rfl
 
 theorem remove_mul_eq [DecidableEq α] (π : Finperm α) (a : α) :
@@ -344,7 +351,7 @@ def toPerm [DecidableEq α] (π : Finperm α) (s t : Finset α)
 @[simp]
 theorem toPerm_apply [DecidableEq α] {π : Finperm α} {s t : Finset α}
     (h : s.image π = t) (a : s) :
-    π.toPerm s t h a = π a :=
+    π.toPerm s t h a = π a := by
   rfl
 
 /-!
@@ -398,12 +405,12 @@ def swaps [DecidableEq α] {s t : Finset α} (hst : Disjoint s t) (π : s ≃ t)
 
 @[simp]
 theorem swaps_inv [DecidableEq α] {s t : Finset α} (hst : Disjoint s t) (π : s ≃ t) :
-    (swaps hst π)⁻¹ = swaps hst π :=
+    (swaps hst π)⁻¹ = swaps hst π := by
   rfl
 
 @[simp]
 theorem swaps_support [DecidableEq α] {s t : Finset α} (hst : Disjoint s t) (π : s ≃ t) :
-    (swaps hst π).support = s ∪ t :=
+    (swaps hst π).support = s ∪ t := by
   rfl
 
 @[simp]

@@ -1,4 +1,8 @@
-import Nominal.Modal.Equivariant
+module
+
+public import Nominal.Modal.Equivariant
+
+public section
 
 /-!
 # Codiscrete nominal sets
@@ -98,12 +102,12 @@ def Codiscrete.map (f : α → β) :
 
 @[simp]
 theorem Codiscrete.map_injVal (f : α → β) (x : α) :
-    map f (injVal (𝔸 := 𝔸) x) = injVal (f x) :=
+    map f (injVal (𝔸 := 𝔸) x) = injVal (f x) := by
   rfl
 
 @[simp]
 theorem Codiscrete.map_injSet (f : α → β) (s : Finset 𝔸) (hs : s ≠ ∅) :
-    map f (injSet (α := α) s hs) = injSet s hs :=
+    map f (injSet (α := α) s hs) = injSet s hs := by
   rfl
 
 def Codiscrete.lift [Infinite 𝔸] [Nominal 𝔸 α]
@@ -134,7 +138,7 @@ theorem Codiscrete.lift_apply [Infinite 𝔸] [Nominal 𝔸 α]
     lift f x =
       if h : supp (𝔸 := 𝔸) x = ∅
       then .injVal (f ⟨x, by rwa [equivariant_iff]⟩)
-      else .injSet (supp x) h :=
+      else .injSet (supp x) h := by
   rfl
 
 @[simp]
@@ -150,7 +154,7 @@ theorem Codiscrete.eqv_map_lift_apply [Infinite 𝔸] [Nominal 𝔸 α]
 theorem Codiscrete.lift_naturality [Infinite 𝔸] [Nominal 𝔸 α]
     (f : Eqv 𝔸 α → β) (g : β → γ) (x : α) :
     lift (g ∘ f) x = map g (lift f x) := by
-  dsimp only [lift_apply]
+  simp only [lift_apply]
   split_ifs <;> simp
 
 def Codiscrete.unwrap [Infinite 𝔸] : Eqv 𝔸 (Codiscrete 𝔸 α) → α

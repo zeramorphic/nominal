@@ -1,5 +1,9 @@
-import Mathlib.Data.Set.Finite.Lattice
-import Nominal.Basic.Finperm
+module
+
+public import Mathlib.Data.Set.Finite.Lattice
+public import Nominal.Basic.Finperm
+
+public section
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}
 

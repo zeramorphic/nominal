@@ -1,4 +1,8 @@
-import Nominal.Constructors.Discrete
+module
+
+public import Nominal.Constructors.Discrete
+
+public section
 
 /-!
 # Tensor product of nominal sets
@@ -29,10 +33,12 @@ theorem Tensor.perm_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x : α) (y : β) (h 
     π ⬝ (⟨x, y, h⟩ : α ⊗[𝔸] β) = ⟨π ⬝ x, π ⬝ y, h.perm π⟩ :=
   rfl
 
+@[expose]
 def Tensor.fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α ⊗[𝔸] β →ₑ[𝔸] α where
   toFun x := x.1
   map_perm' _ _ := rfl
 
+@[expose]
 def Tensor.snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α ⊗[𝔸] β →ₑ[𝔸] β where
   toFun x := x.2
   map_perm' _ _ := rfl
@@ -65,6 +71,7 @@ theorem Tensor.supports_of_supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] {s : Fin
   intro π hπ
   ext <;> simp [h₁ π hπ, h₂ π hπ]
 
+@[expose]
 def Tensor.support_of_supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α ⊗[𝔸] β}
     (s₁ : Support 𝔸 (fst x)) (s₂ : Support 𝔸 (snd x)) :
     Support 𝔸 x where
@@ -114,6 +121,7 @@ theorem Tensor.fresh_left_iff [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β
 -/
 
 /-- Functoriality of tensor product in the category of nominal sets and equivariant maps. -/
+@[expose]
 def Tensor.mapₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 γ δ] (f : F) (g : G) :
     α ⊗[𝔸] γ →ₑ[𝔸] β ⊗[𝔸] δ where
@@ -134,6 +142,7 @@ theorem Tensor.mapₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] 
     snd (mapₑ f g x) = g (snd x) :=
   rfl
 
+@[expose]
 def Tensor.firstₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) :
     α ⊗[𝔸] γ →ₑ[𝔸] β ⊗[𝔸] γ where
@@ -154,6 +163,7 @@ theorem Tensor.firstₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ
     snd (firstₑ f x) = snd x :=
   rfl
 
+@[expose]
 def Tensor.secondₑ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [EquivariantClass G 𝔸 γ δ] (g : G) :
     α ⊗[𝔸] γ →ₑ[𝔸] α ⊗[𝔸] δ where
@@ -175,6 +185,7 @@ theorem Tensor.secondₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 �
   rfl
 
 /-- Functoriality of tensor product in the category of nominal sets and linear maps. -/
+@[expose]
 def Tensor.mapₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G) :
     α ⊗[𝔸] γ →ₗ[𝔸] β ⊗[𝔸] δ where
@@ -204,6 +215,7 @@ theorem Tensor.mapₗ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [
     mapₗ f g ⟨x, y, h⟩ = ⟨f x, g y, (h.apply_left f).apply_right g⟩ :=
   rfl
 
+@[expose]
 def Tensor.firstₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F) :
     α ⊗[𝔸] γ →ₗ[𝔸] β ⊗[𝔸] γ where
@@ -232,6 +244,7 @@ theorem Tensor.firstₗ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     firstₗ f ⟨x, y, h⟩ = ⟨f x, y, h.apply_left f⟩ :=
   rfl
 
+@[expose]
 def Tensor.secondₗ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [LinearClass G 𝔸 γ δ] (g : G) :
     α ⊗[𝔸] γ →ₗ[𝔸] α ⊗[𝔸] δ where
@@ -264,6 +277,7 @@ theorem Tensor.secondₗ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ
 ## Monoidal structure
 -/
 
+@[expose]
 def Tensor.leftUnit [Nominal 𝔸 α] :
     PUnit.{u} ⊗[𝔸] α ≃[𝔸] α where
   toFun := snd
@@ -280,6 +294,7 @@ theorem Tensor.leftUnit_symm_snd [Nominal 𝔸 α] (x : α) :
     snd ((leftUnit (𝔸 := 𝔸)).symm x) = x :=
   rfl
 
+@[expose]
 def Tensor.rightUnit [Nominal 𝔸 α] :
     α ⊗[𝔸] PUnit.{u} ≃[𝔸] α where
   toFun := fst
@@ -296,6 +311,7 @@ theorem Tensor.rightUnit_symm_snd [Nominal 𝔸 α] (x : α) :
     snd ((rightUnit (𝔸 := 𝔸)).symm x) = .unit :=
   rfl
 
+@[expose]
 def Tensor.assoc [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] :
     (α ⊗[𝔸] β) ⊗[𝔸] γ ≃[𝔸] α ⊗[𝔸] (β ⊗[𝔸] γ) where
   toFun x := {
@@ -346,6 +362,7 @@ theorem Tensor.assoc_symm_snd [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β
     snd (assoc.symm x) = snd (snd x) :=
   rfl
 
+@[expose]
 def Tensor.symm [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
     α ⊗[𝔸] β ≃[𝔸] β ⊗[𝔸] α where
   toFun x := ⟨snd x, fst x, x.fresh.symm⟩

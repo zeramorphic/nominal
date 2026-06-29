@@ -1,4 +1,8 @@
-import Nominal.Basic.Support
+module
+
+public import Nominal.Basic.Support
+
+public section
 
 /-!
 # Pullbacks
@@ -23,6 +27,7 @@ instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
   one_perm := by simp
   mul_perm := by simp
 
+@[expose]
 def Pullback.fstₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
     {f : F} {g : G} :
@@ -37,6 +42,7 @@ theorem Pullback.fstₑ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     fstₑ (⟨x, y, h⟩ : Pullback f g) = x :=
   rfl
 
+@[expose]
 def Pullback.sndₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
     {f : F} {g : G} :
@@ -76,6 +82,7 @@ theorem Pullback.supportsₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 �
 
 /-- If `g` is linear, `fst` is linear.
 Note that it's `g` not `f` we're making the assumption on! -/
+@[expose]
 def Pullback.fstₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α γ] [LinearClass G 𝔸 β γ]
     {f : F} {g : G} :
@@ -88,6 +95,7 @@ def Pullback.fstₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     rw [x.prop'] at this
     exact supports_of_map_supports g _ s this
 
+@[expose]
 def Pullback.sndₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F G : Type*} [LinearClass F 𝔸 α γ] [EquivariantClass G 𝔸 β γ]
     {f : F} {g : G} :

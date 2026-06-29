@@ -1,5 +1,9 @@
-import Nominal.Basic.Equivariant
-import Nominal.Constructors.Tensor
+module
+
+public import Nominal.Basic.Equivariant
+public import Nominal.Constructors.Tensor
+
+public section
 
 /-!
 # Separated monoids
@@ -19,6 +23,7 @@ class SepUnit (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) [HasPerm 𝔸 α] w
   sepUnit' : α
   sepUnit'_equivariant : Equivariant 𝔸 sepUnit'
 
+@[expose]
 def sepUnit [MulPerm 𝔸 α] [SepUnit 𝔸 α] : PUnit →ₗ[𝔸] α where
   toFun _ := SepUnit.sepUnit' 𝔸
   map_perm' π x := (SepUnit.sepUnit'_equivariant π).symm

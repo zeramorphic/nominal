@@ -1,4 +1,8 @@
-import Nominal.Constructors.Cotensor
+module
+
+public import Nominal.Constructors.Cotensor
+
+public section
 
 /-!
 # Right adjoint to `A ⅋[𝔸] -`
@@ -18,6 +22,7 @@ structure CotensorMap (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
 
 notation:25 (name := CotensorMapNotation) α " →⅋[" 𝔸:25 "] " β:0 => CotensorMap 𝔸 α β
 
+@[expose]
 def CotensorMap.coe (f : α →⅋[𝔸] β) : α → β :=
   f.toFun
 
@@ -64,6 +69,7 @@ theorem CotensorMap.perm_apply (f : α →⅋[𝔸] β) (x : α) (π : Finperm �
     (π ⬝ f) x = π ⬝ f (π⁻¹ ⬝ x) :=
   rfl
 
+@[expose]
 def CotensorMap.supp'' : (α →⅋[𝔸] β) →ₗ[𝔸] Finset 𝔸 where
   toFun f := f.supp'
   map_perm' _ _ := rfl
@@ -109,6 +115,7 @@ theorem CotensorMap.supp_apply_eq (f : α →⅋[𝔸] β) (x : α) :
     supp (𝔸 := 𝔸) (f x) = supp f ∆ supp x :=
   f.map_supp' x
 
+@[expose]
 def CotensorMap.eval : α ⅋[𝔸] (α →⅋[𝔸] β) →ₗ[𝔸] β :=
   LinearMap.mkOfSuppEq {
     toFun := Cotensor.lift (λ x ↦ x.2 x.1)
@@ -126,6 +133,7 @@ theorem CotensorMap.eval_mk (x : α) (f : α →⅋[𝔸] β) :
     eval (Cotensor.mk 𝔸 x f) = f x :=
   rfl
 
+@[expose]
 def CotensorMap.curry {F : Type*} [LinearClass F 𝔸 (α ⅋[𝔸] γ) β] (f : F) :
     γ →ₗ[𝔸] α →⅋[𝔸] β :=
   LinearMap.mkOfSuppEq {
@@ -157,6 +165,7 @@ theorem CotensorMap.curry_apply {F : Type*} [LinearClass F 𝔸 (α ⅋[𝔸] γ
     curry f z x = f (Cotensor.mk 𝔸 x z) :=
   rfl
 
+@[expose]
 def CotensorMap.uncurry {F : Type*} [LinearClass F 𝔸 γ (α →⅋[𝔸] β)] (f : F) :
     (α ⅋[𝔸] γ) →ₗ[𝔸] β :=
   (Cotensor.second f).trans eval
@@ -173,6 +182,7 @@ theorem CotensorMap.curry_uncurry {F : Type*} [LinearClass F 𝔸 γ (α →⅋[
   · simp [_root_.supp_apply_eq]
   · simp [uncurry]
 
+@[expose]
 def CotensorMap.curryEquiv : (α ⅋[𝔸] γ →ₗ[𝔸] β) ≃ (γ →ₗ[𝔸] α →⅋[𝔸] β) where
   toFun := curry
   invFun := uncurry
@@ -193,10 +203,12 @@ theorem CotensorMap.curryEquiv_symm_apply (f : γ →ₗ[𝔸] α →⅋[𝔸] �
 ## Composition
 -/
 
+@[expose]
 def CotensorMap.precomp (f : α →ₗ[𝔸] β) :
     (β →⅋[𝔸] γ) →ₗ[𝔸] α →⅋[𝔸] γ :=
   curryEquiv ((Cotensor.first f).trans eval)
 
+@[expose]
 def CotensorMap.postcomp (f : β →ₗ[𝔸] γ) :
     (α →⅋[𝔸] β) →ₗ[𝔸] α →⅋[𝔸] γ :=
   curryEquiv (eval.trans f)

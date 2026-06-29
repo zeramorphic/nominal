@@ -1,4 +1,8 @@
-import Nominal.Basic.HasPerm
+module
+
+public import Nominal.Basic.HasPerm
+
+public section
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}
 
@@ -6,6 +10,7 @@ open Finperm
 
 /-- A finite set of names `s` *supports* `x` if `π ⬝ x = x` whenever
 `π a = a` for all `a ∈ s`. -/
+@[expose]
 def Supports {α : Sort*} [HasPerm 𝔸 α] (s : Finset 𝔸) (x : α) : Prop :=
   ∀ π : Finperm 𝔸, (∀ a ∈ s, π a = a) → π ⬝ x = x
 

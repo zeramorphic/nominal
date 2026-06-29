@@ -1,4 +1,8 @@
-import Nominal.Basic.Nominal
+module
+
+public import Nominal.Basic.Nominal
+
+public section
 
 /-!
 # Function types

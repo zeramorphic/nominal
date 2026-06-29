@@ -1,6 +1,10 @@
-import Mathlib.Data.Finset.Sort
-import Mathlib.Order.Extension.Linear
-import Nominal.Basic.Nominal
+module
+
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Order.Extension.Linear
+public import Nominal.Basic.Nominal
+
+public section
 
 /-!
 # Homogeneity
@@ -243,6 +247,7 @@ theorem Finperm.exists_combine {𝔸 : Type*} [DecidableEq 𝔸]
   haveI := (nonempty_linearOrder 𝔸).some
   refine ⟨combine h₁ h₂, combine_apply_of_mem₁, combine_apply_of_mem₂, ?_⟩
   convert combine_apply_of_notMem (h₁ := h₁) (h₂ := h₂)
+  simp
 
 /-!
 ## Freshening

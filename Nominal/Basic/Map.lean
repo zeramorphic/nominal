@@ -1,4 +1,8 @@
-import Nominal.Basic.Supports
+module
+
+public import Nominal.Basic.Supports
+
+public section
 
 /-!
 # Equivariant and linear maps
@@ -123,6 +127,7 @@ theorem LinearEquiv.mk_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     (⟨f, g, h₁, h₂⟩ : α ≃[𝔸] β) x = f x :=
   rfl
 
+@[expose]
 def LinearEquiv.symm [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) : β ≃[𝔸] α where
   toFun := e.invFun
   invFun := e.toFun
@@ -141,7 +146,7 @@ theorem LinearEquiv.toFun_eq_coe [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃
 omit [DecidableEq 𝔸] in
 @[simp]
 theorem LinearEquiv.invFun_eq_symm_coe [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) :
-    e.invFun = e.symm :=
+    e.invFun = e.symm := by
   rfl
 
 omit [DecidableEq 𝔸] in
@@ -161,6 +166,7 @@ instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : LinearClass (α ≃[𝔸] β) �
     have := hs.apply e.symm
     rwa [LinearEquiv.symm_apply_apply] at this
 
+@[expose]
 def LinearEquiv.toLinearMap [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) : α →ₗ[𝔸] β where
   toEquivariantMap := e.toEquivariantMap
   supports_of_map_supports' := supports_of_map_supports e
@@ -174,13 +180,14 @@ theorem LinearEquiv.toEquivariantMap_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (
 omit [DecidableEq 𝔸] in
 @[simp]
 theorem LinearEquiv.toLinearMap_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) (x : α) :
-    e.toLinearMap x = e x :=
+    e.toLinearMap x = e x := by
   rfl
 
 /-!
 ## Categorical structure
 -/
 
+@[expose]
 def EquivariantMap.refl (α : Sort*) [HasPerm 𝔸 α] : α →ₑ[𝔸] α where
   toFun := id
   map_perm' _ _ := rfl
@@ -188,9 +195,10 @@ def EquivariantMap.refl (α : Sort*) [HasPerm 𝔸 α] : α →ₑ[𝔸] α wher
 omit [DecidableEq 𝔸] in
 @[simp]
 theorem EquivariantMap.refl_apply [HasPerm 𝔸 α] (x : α) :
-    EquivariantMap.refl (𝔸 := 𝔸) α x = x :=
+    EquivariantMap.refl (𝔸 := 𝔸) α x = x := by
   rfl
 
+@[expose]
 def EquivariantClass.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 β γ]
     (f : F) (g : G) : α →ₑ[𝔸] γ where
@@ -202,9 +210,10 @@ omit [DecidableEq 𝔸] in
 theorem EquivariantClass.trans_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 β γ]
     (f : F) (g : G) (x : α) :
-    EquivariantClass.trans f g x = g (f x) :=
+    EquivariantClass.trans f g x = g (f x) := by
   rfl
 
+@[expose]
 def EquivariantMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     (f : α →ₑ[𝔸] β) (g : β →ₑ[𝔸] γ) : α →ₑ[𝔸] γ :=
   EquivariantClass.trans f g
@@ -213,9 +222,10 @@ omit [DecidableEq 𝔸] in
 @[simp]
 theorem EquivariantMap.trans_def [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     (f : α →ₑ[𝔸] β) (g : β →ₑ[𝔸] γ) :
-    f.trans g = EquivariantClass.trans f g :=
+    f.trans g = EquivariantClass.trans f g := by
   rfl
 
+@[expose]
 def LinearMap.refl (α : Sort*) [HasPerm 𝔸 α] : α →ₗ[𝔸] α where
   supports_of_map_supports' _ _ := id
   __ := EquivariantMap.refl α
@@ -223,9 +233,10 @@ def LinearMap.refl (α : Sort*) [HasPerm 𝔸 α] : α →ₗ[𝔸] α where
 omit [DecidableEq 𝔸] in
 @[simp]
 theorem LinearMap.refl_apply [HasPerm 𝔸 α] (x : α) :
-    LinearMap.refl (𝔸 := 𝔸) α x = x :=
+    LinearMap.refl (𝔸 := 𝔸) α x = x := by
   rfl
 
+@[expose]
 def LinearClass.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 β γ]
     (f : F) (g : G) : α →ₗ[𝔸] γ where
@@ -238,9 +249,10 @@ omit [DecidableEq 𝔸] in
 theorem LinearClass.trans_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 β γ]
     (f : F) (g : G) (x : α) :
-    LinearClass.trans f g x = g (f x) :=
+    LinearClass.trans f g x = g (f x) := by
   rfl
 
+@[expose]
 def LinearMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     (f : α →ₗ[𝔸] β) (g : β →ₗ[𝔸] γ) : α →ₗ[𝔸] γ :=
   LinearClass.trans f g
@@ -249,5 +261,5 @@ omit [DecidableEq 𝔸] in
 @[simp]
 theorem LinearMap.trans_def [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     (f : α →ₗ[𝔸] β) (g : β →ₗ[𝔸] γ) :
-    f.trans g = LinearClass.trans f g :=
+    f.trans g = LinearClass.trans f g := by
   rfl
