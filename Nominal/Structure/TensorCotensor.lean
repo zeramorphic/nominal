@@ -115,7 +115,7 @@ theorem linearDistrib'_aux [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*
       (Cotensor.rel_equivalence.symm _) (Cotensor.freshen_rel _ _)
     exact ⟨π, hπ, rfl⟩
 
-private def cast_apply_eq {p q : Prop} {α : Sort*}
+private theorem cast_apply_eq {p q : Prop} {α : Sort*}
     (f : p → α) (hpq : p = q) (hp : p) (hq : q) :
     cast (show (p → α) = (q → α) by rw [hpq]) f hq = f hp := by
   cases hpq
