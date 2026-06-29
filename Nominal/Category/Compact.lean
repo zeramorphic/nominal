@@ -6,7 +6,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.Tactic.CategoryTheory.CheckCompositions
-public import Nominal.Basic.Finperm
+public import Nominal.Basic.Nominal
 
 @[expose] public section
 
@@ -93,23 +93,36 @@ noncomputable def Supps : G 𝔸 C ⥤ FinIncl 𝔸 ⥤ C where
 noncomputable def compactify : G 𝔸 C ⥤ C :=
   Supps ⋙ colim
 
-attribute [local implicit_reducible] Functor.const Functor.comp colim Cocone.precompose in
-noncomputable def compactify.ι : compactify (𝔸 := 𝔸) (C := C) ⟶ G.forget where
-  app X := colimit.desc _ {
-    pt := X.obj (.star _)
-    ι := {
-      app s := SuppBy.ι X s.ofIncl
-      naturality {s t} f := by simp [Functor.const]
-    }
+@[simps]
+noncomputable def compactifyCone (X : G 𝔸 C) : Cocone (Supps.obj X) where
+  pt := X.obj (.star _)
+  ι := {
+    app s := SuppBy.ι X s.ofIncl
+    naturality {s t} f := by simp [Functor.const]
   }
+
+attribute [local implicit_reducible] Functor.const Functor.comp colim Cocone.precompose in
+@[simps]
+noncomputable def compactify.ι : compactify (𝔸 := 𝔸) (C := C) ⟶ G.forget where
+  app X := colimit.desc _ (compactifyCone X)
   naturality {X Y} f := by
     apply colimit.hom_ext
-    simp
+    simp [compactifyCone]
 
 variable (𝔸 C) in
 /-- A G-set `X` is called *G-compact* if the canonical morphism `Compactify X ⟶ X` is iso. -/
-def GCompact : ObjectProperty (G 𝔸 C) :=
+def IsCompact : ObjectProperty (G 𝔸 C) :=
   λ X ↦ IsIso (compactify.ι.app X)
+
+theorem isCompact_iff (X : G 𝔸 C) :
+    IsCompact 𝔸 C X ↔ Nonempty (IsColimit (compactifyCone X)) := by
+  rw [IsCompact, compactify.ι_app]
+  constructor
+  · intro h
+    constructor
+    exact (colimit.isColimit (Supps.obj X)).ofPointIso (i := h)
+  · rintro ⟨h⟩
+    exact (IsColimit.coconePointUniqueUpToIso h (colimit.isColimit (Supps.obj X))).isIso_inv
 
 omit [HasColimitsOfSize C] in
 theorem isLinear_square {X Y : G 𝔸 C} (f : X ⟶ Y) (s : Finset 𝔸) :
@@ -143,13 +156,13 @@ theorem isLinear_of_comp_isLinear {X Y Z : G 𝔸 C} (f : X ⟶ Y) (g : Y ⟶ Z)
 
 variable (𝔸 C) in
 /-- The full subcategory of the G-compact objects. -/
-abbrev Compact := (GCompact 𝔸 C).FullSubcategory
+abbrev Compact := (IsCompact 𝔸 C).FullSubcategory
 
 variable (𝔸 C) in
 /-- The full subcategory of the G-compact objects and the linear maps. -/
 structure Linear where
   obj : G 𝔸 C
-  property : GCompact 𝔸 C obj
+  property : IsCompact 𝔸 C obj
 
 @[ext]
 structure Linear.Hom (X Y : Linear 𝔸 C) : Type where
@@ -161,3 +174,42 @@ instance : Category (Linear 𝔸 C) where
   Hom := Linear.Hom
   id X := ⟨𝟙 X.obj, id_isLinear X.obj⟩
   comp f g := ⟨f.hom ≫ g.hom, comp_isLinear f.hom g.hom f.property g.property⟩
+
+@[simps!]
+noncomputable def Ψ₀ : G 𝔸 C :=
+  SingleObj.functor (X := ∐ (λ (_ : Finset 𝔸) ↦ ⊤_ C)) {
+    toFun π := Sigma.desc (λ (s : Finset 𝔸) ↦ Sigma.ι (λ (_ : Finset 𝔸) ↦ ⊤_ C) (π ⬝ s))
+    map_one' := by
+      apply Sigma.hom_ext
+      intro s
+      simp [Sigma.ι_desc]
+    map_mul' π₁ π₂ := by
+      apply Sigma.hom_ext
+      intro s
+      simp [Sigma.ι_desc, Sigma.ι_desc_assoc]
+  }
+
+/-- Informally, `s` is fixed under permutations that fix `s`. -/
+noncomputable def Ψ₀_ι (s : Finset 𝔸) : ⊤_ C ⟶ SuppBy Ψ₀ s :=
+  SuppBy.lift Ψ₀ s (Sigma.ι (λ (_ : Finset 𝔸) ↦ ⊤_ C) s)
+    (λ π h ↦ by
+      simp [Ψ₀, SingleObj.functor]
+      rw [Sigma.ι_desc]
+      congr
+      ext a
+      simp only [Finset.mem_perm, Finperm.perm_name_eq]
+      constructor
+      · intro ha
+        have h' := h _ ha
+        rw [Finperm.apply_inv_self] at h'
+        rwa [h']
+      · intro ha
+        rwa [← h _ ha, Finperm.inv_apply_self])
+
+noncomputable def Ψ₀_compactifyCone : IsColimit (compactifyCone (Ψ₀ (𝔸 := 𝔸) (C := C))) where
+  desc c := Sigma.desc (λ s ↦ Ψ₀_ι s ≫ c.ι.app (.toIncl s))
+  fac c s := sorry
+  uniq := sorry
+
+theorem Ψ₀_isCompact : IsCompact 𝔸 C Ψ₀ :=
+  (isCompact_iff _).mpr ⟨Ψ₀_compactifyCone⟩
