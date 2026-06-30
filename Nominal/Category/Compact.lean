@@ -1,12 +1,13 @@
 module
 
 public import Mathlib.CategoryTheory.SingleObj
+public import Mathlib.CategoryTheory.Limits.ColimitLimit
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.Tactic.CategoryTheory.CheckCompositions
-public import Nominal.Basic.Nominal
+public import Nominal.Basic.Support
 
 @[expose] public section
 
@@ -175,10 +176,9 @@ instance : Category (Linear 𝔸 C) where
   id X := ⟨𝟙 X.obj, id_isLinear X.obj⟩
   comp f g := ⟨f.hom ≫ g.hom, comp_isLinear f.hom g.hom f.property g.property⟩
 
-@[simps!]
-noncomputable def Ψ₀ : G 𝔸 C :=
-  SingleObj.functor (X := ∐ (λ (_ : Finset 𝔸) ↦ ⊤_ C)) {
-    toFun π := Sigma.desc (λ (s : Finset 𝔸) ↦ Sigma.ι (λ (_ : Finset 𝔸) ↦ ⊤_ C) (π ⬝ s))
+noncomputable def ΔObj (α : Type) [MulPerm 𝔸 α] : G 𝔸 C :=
+  SingleObj.functor (X := ∐ (λ (_ : α) ↦ ⊤_ C)) {
+    toFun π := Sigma.desc (λ (x : α) ↦ Sigma.ι (λ (_ : α) ↦ ⊤_ C) (π ⬝ x))
     map_one' := by
       apply Sigma.hom_ext
       intro s
@@ -189,27 +189,80 @@ noncomputable def Ψ₀ : G 𝔸 C :=
       simp [Sigma.ι_desc, Sigma.ι_desc_assoc]
   }
 
-/-- Informally, `s` is fixed under permutations that fix `s`. -/
-noncomputable def Ψ₀_ι (s : Finset 𝔸) : ⊤_ C ⟶ SuppBy Ψ₀ s :=
-  SuppBy.lift Ψ₀ s (Sigma.ι (λ (_ : Finset 𝔸) ↦ ⊤_ C) s)
-    (λ π h ↦ by
-      simp [Ψ₀, SingleObj.functor]
-      rw [Sigma.ι_desc]
-      congr
-      ext a
-      simp only [Finset.mem_perm, Finperm.perm_name_eq]
-      constructor
-      · intro ha
-        have h' := h _ ha
-        rw [Finperm.apply_inv_self] at h'
-        rwa [h']
-      · intro ha
-        rwa [← h _ ha, Finperm.inv_apply_self])
+/-- Each `x : α` is an element of each `SuppBy _ s` where `s` supports it. -/
+noncomputable def Δι {α : Type} [MulPerm 𝔸 α] (x : α) (s : Finset 𝔸)
+    (hs : Supports s x) :
+    ⊤_ C ⟶ SuppBy (ΔObj α) s :=
+  SuppBy.lift (ΔObj α) s (Sigma.ι (λ (_ : α) ↦ ⊤_ C) x)
+    (λ π h ↦ by simp [ΔObj, SingleObj.functor, Sigma.ι_desc, hs π h])
 
-noncomputable def Ψ₀_compactifyCone : IsColimit (compactifyCone (Ψ₀ (𝔸 := 𝔸) (C := C))) where
-  desc c := Sigma.desc (λ s ↦ Ψ₀_ι s ≫ c.ι.app (.toIncl s))
-  fac c s := sorry
+noncomputable def suppByFunctor (X : G 𝔸 C) :
+    WalkingParallelPair × FinIncl 𝔸 ⥤ C :=
+  Functor.uncurry.obj (Functor.flip {
+    obj s := parallelPair
+      (Pi.lift (λ (π : {π : Finperm 𝔸 // ∀ a ∈ s.ofIncl, π a = a}) ↦ X.map π))
+      (Pi.lift (λ _ ↦ 𝟙 (X.obj (.star _))))
+    map {s t} h := parallelPairHom _ _ _ _
+      (𝟙 _) (Pi.lift (λ π ↦ Pi.π _ ⟨π, λ a ha ↦ π.property a (h.down ha)⟩))
+      (by apply Pi.hom_ext; simp [Pi.lift_π]) (by apply Pi.hom_ext; simp [Pi.lift_π])
+    map_id s := by
+      ext t
+      cases t with
+      | zero => simp
+      | one => apply Pi.hom_ext; simp [Pi.lift_π]
+    map_comp h₁ h₂ := by
+      ext t
+      cases t with
+      | zero => simp
+      | one => apply Pi.hom_ext; simp [Pi.lift_π]
+  })
+
+
+
+def Δsuppι {α : Type} [MulPerm 𝔸 α] (s : Finset 𝔸) :
+    SuppBy (ΔObj α) s ⟶ ∐ (λ (_ : {x : α // Supports s x}) ↦ ⊤_ C) :=
+  sorry
+
+-- def ΔSuppBy {α : Type} [MulPerm 𝔸 α] (s : Finset 𝔸) :
+--     IsLimit (Fork.ofι
+--       (f := Pi.lift (λ (π : {π : Finperm 𝔸 // ∀ a ∈ s, π a = a}) ↦
+--         (ΔObj (𝔸 := 𝔸) (C := C) α).map π))
+--       (g := Pi.lift (λ _ ↦ 𝟙 ((ΔObj α).obj (.star _))))
+--       _ _) := sorry
+
+/-- The subobject of `ΔObj α` supported by `s` in the categorical sense is the discrete object
+containing those elements of `α` supported by `s` in the nominal sense. -/
+def Δ_suppBy_isColimit {α : Type} [MulPerm 𝔸 α] (s : Finset 𝔸) :
+    IsColimit (Cofan.mk (f := λ (_ : {x : α // Supports s x}) ↦ ⊤_ C)
+      (SuppBy (ΔObj (𝔸 := 𝔸) (C := C) α) s) (λ x ↦ Δι x.val s x.property)) where
+  desc c := by simp
+  fac := sorry
   uniq := sorry
+
+/-- Nominal sets give rise to compact objects. -/
+noncomputable def Δ_compactifyCone [Infinite 𝔸] (α : Type) [Nominal 𝔸 α] :
+    IsColimit (compactifyCone (ΔObj (𝔸 := 𝔸) (C := C) α)) where
+  desc c := Sigma.desc (λ x ↦ Δι x (supp x) (supp_supports x) ≫ c.ι.app (.toIncl (supp x)))
+  fac c s := by
+    simp only [Supps_obj_obj, compactifyCone]
+    rw [← isLinear_square]
+    have h : ∀ x : α,
+        Δι x (supp x) (supp_supports x) ≫ c.ι.app (.toIncl (supp x)) =
+        if h : supp x ⊆ s.ofIncl
+          then Δι x s.ofIncl ((supp_supports x).mono h) ≫ c.ι.app s
+          else Δι x (supp x) (supp_supports x) ≫ c.ι.app (.toIncl (supp x)) := by
+      sorry
+    conv =>
+      left; right; right
+      intro x
+      exact h x
+    simp [Functor.const]
+    -- have := @c.w (j := s)
+    -- have := SuppBy.condition (ΔObj (𝔸 := 𝔸) (C := C) α)
+  uniq := sorry
+
+@[simps!]
+noncomputable def Ψ₀ : G 𝔸 C := ΔObj (Finset 𝔸)
 
 theorem Ψ₀_isCompact : IsCompact 𝔸 C Ψ₀ :=
   (isCompact_iff _).mpr ⟨Ψ₀_compactifyCone⟩
