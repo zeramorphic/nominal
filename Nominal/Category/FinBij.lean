@@ -3,7 +3,7 @@ module
 public import Mathlib.CategoryTheory.Groupoid
 public import Nominal.Basic.Nominal
 
-public section
+@[expose] public section
 
 open CategoryTheory
 
