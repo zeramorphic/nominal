@@ -167,7 +167,7 @@ theorem Finset.biUnion_supp_name [Infinite 𝔸] (s : Finset 𝔸) :
   by ext; simp
 
 @[simp]
-protected theorem Finset.supp_name_eq {α : Type*} [Infinite 𝔸] [Nominal 𝔸 α] :
+protected theorem Finset.supp_name_eq [Infinite 𝔸] :
     supp (𝔸 := 𝔸) = .refl (Finset 𝔸) := by
   ext s : 1
   simp

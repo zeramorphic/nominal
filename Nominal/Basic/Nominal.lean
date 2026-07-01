@@ -313,7 +313,7 @@ def Finset.finsupp {α : Type*} [MulPerm 𝔸 α] [Infinite 𝔸]
     simp only [Set.mem_range, Set.iUnion_exists, Set.iUnion_iUnion_eq', Set.mem_iUnion, mem_coe]
     use b
     rwa [Finset.mem_perm, inv_perm_perm]
-  __ := (Finset.support s (λ x ↦ (hs x).toSupport))
+  __ := Finset.support s (λ x ↦ (hs x).toSupport)
 
 instance {α : Type*} [inst : Nominal 𝔸 α] [Infinite 𝔸] : Nominal 𝔸 (Finset α) where
   finsupp s := Finset.finsupp s (λ x ↦ inst.finsupp x)
