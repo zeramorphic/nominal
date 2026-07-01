@@ -1,5 +1,8 @@
 module
 
+public import Mathlib.Data.Part
+public import Mathlib.Data.Prod.Lex
+public import Mathlib.Data.Finset.Prod
 public import Nominal.Basic.Homogeneity
 public import Nominal.Constructors.List
 public import Nominal.Modal.Components
@@ -81,6 +84,14 @@ protected theorem DirichletProd.inductionOn {motive : α ⊠[𝔸] β → Prop}
     (h : (a : DirichletProd' 𝔸 α β) → motive (DirichletProd.mk a)) : motive q :=
   Quotient.inductionOn q h
 
+@[inline, elab_as_elim]
+protected def DirichletProd.rec.{v} {motive : DirichletProd 𝔸 α β → Sort v}
+    (f : (a : DirichletProd' 𝔸 α β) → motive (DirichletProd.mk a))
+    (h : (a b : DirichletProd' 𝔸 α β) → (p : a.Equiv b) →
+      Eq.ndrec (f a) (DirichletProd.sound p) = f b)
+    (q : α ⊠[𝔸] β) : motive q :=
+  Quotient.rec f (λ a b p ↦ p.elim (h a b)) q
+
 @[simps]
 def DirichletProd'.perm (π : Finperm 𝔸) (x : DirichletProd' 𝔸 α β) : DirichletProd' 𝔸 α β where
   fst := x.fst
@@ -119,6 +130,12 @@ protected def DirichletProd'.supp (x : DirichletProd' 𝔸 α β) : Finset 𝔸 
   (supp x.fst).attach.biUnion (λ a ↦ (supp x.snd).attach.image (x.map a))
 
 @[simp]
+theorem DirichletProd'.map_mem_supp (x : DirichletProd' 𝔸 α β)
+    (a : supp x.fst) (b : supp x.snd) :
+    x.map a b ∈ x.supp := by
+  rw [DirichletProd'.supp]
+  grind
+
 theorem DirichletProd'.mem_supp_iff (x : DirichletProd' 𝔸 α β) (a : 𝔸) :
     a ∈ x.supp ↔ ∃ b c, a = x.map b c := by
   rw [DirichletProd'.supp]
@@ -313,3 +330,167 @@ def DirichletProd.leftUnitInv [Inhabited 𝔸] [LinearOrder 𝔸] :
 def DirichletProd.leftUnit [Inhabited 𝔸] [LinearOrder 𝔸] :
     𝔸 ⊠[𝔸] α ≃[𝔸] α :=
   leftUnitInv.symm
+
+/-- This lives in an unnecessarily high universe - that's fine. -/
+structure DirichletProd3'.{u₀, u₁, u₂, u₃} (𝔸 : Type u₀) [DecidableEq 𝔸] [Infinite 𝔸]
+    (α : Sort u₁) (β : Sort u₂) (γ : Sort u₃) [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] :
+    Type (max u₀ u₁ u₂ u₃) where
+  fst : α
+  snd : β
+  thd : γ
+  map : supp (𝔸 := 𝔸) fst → supp (𝔸 := 𝔸) snd → supp (𝔸 := 𝔸) thd → 𝔸
+  map_nodup : ∀ a₁ a₂ b₁ b₂ c₁ c₂, map a₁ b₁ c₁ = map a₂ b₂ c₂ → a₁ = a₂ ∧ b₁ = b₂ ∧ c₁ = c₂
+
+structure DirichletProd3'.Equiv (x y : DirichletProd3' 𝔸 α β γ) where
+  π₁ : Finperm 𝔸
+  π₂ : Finperm 𝔸
+  π₃ : Finperm 𝔸
+  fst : y.fst = π₁ ⬝ x.fst
+  snd : y.snd = π₂ ⬝ x.snd
+  thd : y.thd = π₃ ⬝ x.thd
+  map : ∀ a b  c, y.map a b c = x.map
+    ⟨π₁⁻¹ a, by simpa [fst] using a.property⟩
+    ⟨π₂⁻¹ b, by simpa [snd] using b.property⟩
+    ⟨π₃⁻¹ c, by simpa [thd] using c.property⟩
+
+def DirichletProd3'.Equiv.refl (x : DirichletProd3' 𝔸 α β γ) : x.Equiv x :=
+  ⟨1, 1, 1, by simp, by simp, by simp, by simp⟩
+
+def DirichletProd3'.Equiv.symm {x y : DirichletProd3' 𝔸 α β γ} (h : x.Equiv y) : y.Equiv x :=
+  ⟨h.π₁⁻¹, h.π₂⁻¹, h.π₃⁻¹, by simp [h.fst], by simp [h.snd], by simp [h.thd], by simp [h.map]⟩
+
+def DirichletProd3'.Equiv.trans {x y z : DirichletProd3' 𝔸 α β γ}
+    (h₁ : x.Equiv y) (h₂ : y.Equiv z) : x.Equiv z :=
+  ⟨h₂.π₁ * h₁.π₁, h₂.π₂ * h₁.π₂, h₂.π₃ * h₁.π₃,
+    by simp [h₁.fst, h₂.fst], by simp [h₁.snd, h₂.snd], by simp [h₁.thd, h₂.thd],
+    by simp [h₁.map, h₂.map]⟩
+
+instance DirichletProd3'.instSetoid : Setoid (DirichletProd3' 𝔸 α β γ) where
+  r x y := Nonempty (x.Equiv y)
+  iseqv := ⟨λ x ↦ ⟨Equiv.refl x⟩, λ h ↦ h.map .symm,
+    λ h₁ h₂ ↦ h₁.elim (λ h₁' ↦ h₂.elim (λ h₂' ↦ ⟨h₁'.trans h₂'⟩))⟩
+
+/-- The Dirichlet triple product. -/
+def DirichletProd3 (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
+    (α β γ : Sort*) [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] :=
+  Quotient (DirichletProd3'.instSetoid (𝔸 := 𝔸) (α := α) (β := β) (γ := γ))
+
+def DirichletProd.assoc_aux (x : DirichletProd' 𝔸 (α ⊠[𝔸] β) γ)
+    (x₁ : DirichletProd' 𝔸 α β) :
+    Part (DirichletProd3 𝔸 α β γ) where
+  Dom := mk x₁ = x.fst
+  get hx :=
+    Quotient.mk' ⟨x₁.fst, x₁.snd, x.snd, λ a b c ↦ x.map ⟨x₁.map a b, by simp [← hx]⟩ c, by
+      intro a₁ a₂ b₁ b₂ c₁ c₂ h
+      obtain ⟨h₁, h₂⟩ := x.map_nodup _ _ _ _ h
+      have := x₁.map_nodup _ _ _ _ (Subtype.mk_eq_mk.mp h₁)
+      exact ⟨this.1, this.2, h₂⟩⟩
+
+def DirichletProd.assoc_aux₂ (x : DirichletProd' 𝔸 (α ⊠[𝔸] β) γ) :
+    Part (DirichletProd3 𝔸 α β γ) :=
+  DirichletProd.lift
+    (DirichletProd.assoc_aux x)
+    (by
+      intro y z h
+      apply Part.ext'
+      · simp [assoc_aux, DirichletProd.sound h]
+      intro h₁ h₂
+      simp only [assoc_aux]
+      apply Quotient.sound
+      refine ⟨h.π₁, h.π₂, 1, h.fst, h.snd, by simp, by simp [h.map]⟩)
+    x.fst
+
+theorem DirichletProd.assoc_aux₂_dom (x : DirichletProd' 𝔸 (α ⊠[𝔸] β) γ) :
+    (assoc_aux₂ x).Dom := by
+  obtain ⟨x, y, map, map_nodup⟩ := x
+  induction x using DirichletProd.inductionOn with | h x =>
+  simp [assoc_aux₂, assoc_aux]
+
+def DirichletProd.assoc_aux₃ : (α ⊠[𝔸] β) ⊠[𝔸] γ → DirichletProd3 𝔸 α β γ :=
+  DirichletProd.lift (λ x ↦ (assoc_aux₂ x).get (assoc_aux₂_dom x))
+    (by
+      rintro ⟨x₁, y₁, m₁, h₁⟩ ⟨x₂, y₂, m₂, h₂⟩ h
+      induction x₁ using DirichletProd.inductionOn with | h x₁ =>
+      induction x₂ using DirichletProd.inductionOn with | h x₂ =>
+      simp [assoc_aux₂, assoc_aux]
+      apply Quotient.sound
+      obtain ⟨π₁, π₂, fst, snd, map⟩ := h
+      obtain ⟨π₁', π₂', fst', snd', map'⟩ := Quotient.exact fst
+      simp only [perm_mk, supp_mk, Subtype.forall, DirichletProd'.perm_fst, DirichletProd'.perm_snd,
+        DirichletProd'.perm_map, Finperm.perm_name_eq] at fst snd map fst' snd' map'
+      refine ⟨π₁'⁻¹, π₂'⁻¹, π₂, by simp [fst'], by simp [snd'], snd, ?_⟩
+      simp only [inv_inv, Subtype.forall]
+      intro a ha b hb c hc
+      generalize_proofs pf₁ pf₂ pf₃ pf₄ pf₅
+      apply (map _ _ _ _).trans
+      congr 1
+      apply Subtype.ext
+      dsimp only
+      rw [← Finperm.perm_name_eq, inv_perm_eq_iff, Finperm.perm_name_eq]
+      refine Eq.trans ?_ (map' (π₁' a) pf₂ (π₂' b) pf₃).symm
+      simp)
+
+def CInfinite.inject {𝔸 α : Type*} [LinearOrder α] [LinearOrder 𝔸] [CInfinite 𝔸]
+    (s : Finset α) : s ↪ 𝔸 :=
+  (Finset.computeEquivFin s).toEmbedding.trans
+    ⟨λ n ↦ stream ∅ n, λ _ _ h ↦ Fin.eq_of_val_eq (stream_injective ∅ h)⟩
+
+def DirichletProd3'.assocSet (x : DirichletProd3' 𝔸 α β γ) : Finset (𝔸 × 𝔸) :=
+  (supp (𝔸 := 𝔸) x.fst).product (supp (𝔸 := 𝔸) x.snd)
+
+def DirichletProd3'.assocSetGet [LinearOrder 𝔸] [CInfinite 𝔸]
+    (x : DirichletProd3' 𝔸 α β γ) (a : 𝔸)
+    (ha : a ∈ Set.range (CInfinite.inject (x.assocSet.map toLex.toEmbedding))) :
+    Finset.map toLex.toEmbedding x.assocSet :=
+  (x.assocSet.map toLex.toEmbedding).attach.choose
+    (CInfinite.inject (𝔸 := 𝔸) (x.assocSet.map toLex.toEmbedding) · = a)
+    (by obtain ⟨y, rfl⟩ := ha; simp)
+
+theorem DirichletProd3'.assocSetGet_injective [LinearOrder 𝔸] [CInfinite 𝔸]
+    {x : DirichletProd3' 𝔸 α β γ} {a₁ a₂ : 𝔸}
+    {ha₁ : a₁ ∈ Set.range (CInfinite.inject (x.assocSet.map toLex.toEmbedding))}
+    {ha₂ : a₂ ∈ Set.range (CInfinite.inject (x.assocSet.map toLex.toEmbedding))}
+    (h : x.assocSetGet a₁ ha₁ = x.assocSetGet a₂ ha₂) : a₁ = a₂ := by
+  rw [assocSetGet, Finset.choose_eq_iff] at h
+  rw [← h.2]
+  exact (x.assocSet.map toLex.toEmbedding).attach.choose_property
+    (CInfinite.inject (𝔸 := 𝔸) (x.assocSet.map toLex.toEmbedding) · = a₂) _
+
+def DirichletProd.assoc'_aux [LinearOrder 𝔸] [CInfinite 𝔸] :
+    DirichletProd3 𝔸 α β γ → (α ⊠[𝔸] β) ⊠[𝔸] γ :=
+  Quotient.lift
+    (λ x ↦ mk ⟨
+      mk ⟨x.fst, x.snd, λ a b ↦
+        CInfinite.inject (𝔸 := 𝔸)
+          (x.assocSet.map toLex.toEmbedding)
+          ⟨toLex (a, b), by simp [DirichletProd3'.assocSet]⟩, by simp⟩,
+      x.thd,
+      λ a b ↦
+        let t := x.assocSetGet a (by
+          obtain ⟨a, ha⟩ := a
+          rw [supp_mk, DirichletProd'.mem_supp_iff] at ha
+          obtain ⟨c, d, rfl⟩ := ha
+          simp)
+        x.map
+          ⟨(ofLex t.val).fst,
+            by have := t.property; simp [DirichletProd3'.assocSet] at this; exact this.1⟩
+          ⟨(ofLex t.val).snd,
+            by have := t.property; simp [DirichletProd3'.assocSet] at this; exact this.2⟩ b,
+      by
+        rintro ⟨a₁, ha₁⟩ ⟨a₂, ha₂⟩ ⟨b₁, hb₁⟩ ⟨b₂, hb₂⟩ h
+        obtain ⟨h₁, h₂, h₃⟩ := x.map_nodup _ _ _ _ _ _ h
+        refine ⟨?_, h₃⟩
+        simp only [Subtype.mk.injEq] at h₁ h₂
+        have := Prod.ext h₁ h₂
+        simp only [EmbeddingLike.apply_eq_iff_eq, SetLike.coe_eq_coe] at this
+        cases x.assocSetGet_injective this
+        rfl⟩)
+    sorry
+
+def DirichletProd.assoc :
+    (α ⊠[𝔸] β) ⊠[𝔸] γ ≃[𝔸] α ⊠[𝔸] (β ⊠[𝔸] γ) where
+  toFun := sorry
+  invFun := sorry
+  left_inv := sorry
+  right_inv := sorry
+  map_perm' := sorry
