@@ -1,5 +1,6 @@
 module
 
+public import Nominal.Basic.Homogeneity
 public import Nominal.Constructors.List
 public import Nominal.Modal.Components
 
@@ -13,7 +14,8 @@ See, e.g., either [this nLab page](https://ncatlab.org/nlab/show/species) or
 [this other nLab page](https://ncatlab.org/johnbaez/show/Dirichlet+species+and+the+Hasse-Weil+zeta+function)
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {α β γ : Sort*} [Nominal 𝔸 α] [Nominal 𝔸 β]
+variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸]
+  {α β γ δ : Sort*} [Nominal 𝔸 α] [Nominal 𝔸 β]
 
 structure DirichletProd' (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     (α β : Sort*) [Nominal 𝔸 α] [Nominal 𝔸 β] where
@@ -46,7 +48,8 @@ instance DirichletProd'.instSetoid : Setoid (DirichletProd' 𝔸 α β) where
   iseqv := ⟨λ x ↦ ⟨Equiv.refl x⟩, λ h ↦ h.map .symm,
     λ h₁ h₂ ↦ h₁.elim (λ h₁' ↦ h₂.elim (λ h₂' ↦ ⟨h₁'.trans h₂'⟩))⟩
 
-/-- The *Dirichlet product* of nominal sets `α` and `β`. -/
+/-- The *Dirichlet product* of nominal sets `α` and `β`.
+The type `α ⊠ β` represents disjoint ownership of `α`-many equal copies of `β`. -/
 def DirichletProd (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     (α β : Sort*) [Nominal 𝔸 α] [Nominal 𝔸 β] :=
   Quotient (DirichletProd'.instSetoid (𝔸 := 𝔸) (α := α) (β := β))
@@ -154,3 +157,159 @@ protected def DirichletProd.supp : α ⊠[𝔸] β →ₗ[𝔸] Finset 𝔸 wher
 
 instance : Nominal 𝔸 (α ⊠[𝔸] β) where
   finsupp x := Finsupp.liftNominal DirichletProd.supp x.supp (by simp)
+
+@[simp]
+theorem DirichletProd.supp_mk (x : DirichletProd' 𝔸 α β) :
+    supp (mk x) = x.supp :=
+  rfl
+
+/-!
+## Functoriality
+-/
+
+variable [Nominal 𝔸 γ] [Nominal 𝔸 δ]
+
+@[simps]
+def DirichletProd'.mapₑ {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 γ δ]
+    (f : F) (g : G) (x : DirichletProd' 𝔸 α γ) :
+    DirichletProd' 𝔸 β δ where
+  fst := f x.fst
+  snd := g x.snd
+  map a b := x.map ⟨a, supp_apply_subset f x.fst a.property⟩
+    ⟨b, supp_apply_subset g x.snd b.property⟩
+  map_nodup _ _ _ _ h := by simpa using x.map_nodup _ _ _ _ h
+
+def DirichletProd'.mapₑ_equiv {F G : Type*}
+    [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 γ δ]
+    (f : F) (g : G) (x y : DirichletProd' 𝔸 α γ) (h : x.Equiv y) :
+    (mapₑ f g x).Equiv (mapₑ f g y) :=
+  ⟨h.π₁, h.π₂, by simp [h.fst], by simp [h.snd], by simp [h.map]⟩
+
+/-- Functoriality of Dirichlet product in the category of nominal sets and equivariant maps. -/
+def DirichletProd.mapₑ {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 γ δ]
+    (f : F) (g : G) :
+    α ⊠[𝔸] γ →ₑ[𝔸] β ⊠[𝔸] δ where
+  toFun := DirichletProd.lift (mk ∘ DirichletProd'.mapₑ f g)
+    (λ x y h ↦ DirichletProd.sound (DirichletProd'.mapₑ_equiv _ _ _ _ h))
+  map_perm' π x := by
+    induction x using DirichletProd.inductionOn with | h x =>
+    apply DirichletProd.sound
+    exact ⟨1, 1, by simp, by simp, by aesop⟩
+
+@[simp]
+theorem DirichletProd.mapₑ_mk
+    {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 γ δ]
+    (f : F) (g : G) (x : DirichletProd' 𝔸 α γ) :
+    mapₑ f g (mk x) = mk (x.mapₑ f g) :=
+  rfl
+
+/-- Functoriality of Dirichlet product in the category of nominal sets and linear maps. -/
+def DirichletProd.mapₗ {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ]
+    (f : F) (g : G) :
+    α ⊠[𝔸] γ →ₗ[𝔸] β ⊠[𝔸] δ :=
+  LinearMap.mkOfSuppEq (mapₑ f g) (by
+    intro x
+    induction x using DirichletProd.inductionOn with | h x =>
+    ext a
+    simp only [supp_mk, DirichletProd'.mem_supp_iff, Subtype.exists, mapₑ_mk,
+      DirichletProd'.mapₑ_map, DirichletProd'.mapₑ_snd, DirichletProd'.mapₑ_fst]
+    constructor
+    · rintro ⟨b, hb, c, hc, rfl⟩
+      exact ⟨b, by rwa [supp_apply_eq], c, by rwa [supp_apply_eq], rfl⟩
+    · rintro ⟨b, hb, c, hc, rfl⟩
+      exact ⟨b, by rwa [supp_apply_eq] at hb, c, by rwa [supp_apply_eq] at hc, rfl⟩)
+
+/-!
+# Monoidal structure
+-/
+
+@[simps]
+def DirichletProd'.symm (x : DirichletProd' 𝔸 α β) : DirichletProd' 𝔸 β α where
+  fst := x.snd
+  snd := x.fst
+  map a b := x.map b a
+  map_nodup a₁ a₂ b₁ b₂ h := (x.map_nodup b₁ b₂ a₁ a₂ h).symm
+
+def DirichletProd'.symm_of_equiv (x y : DirichletProd' 𝔸 α β) (h : x.Equiv y) :
+    x.symm.Equiv y.symm where
+  π₁ := h.π₂
+  π₂ := h.π₁
+  fst := h.snd
+  snd := h.fst
+  map a b := h.map b a
+
+def DirichletProd.symm' : DirichletProd 𝔸 α β → DirichletProd 𝔸 β α :=
+  DirichletProd.lift (mk ∘ DirichletProd'.symm)
+    (λ x y h ↦ DirichletProd.sound (DirichletProd'.symm_of_equiv x y h))
+
+def DirichletProd.symm : DirichletProd 𝔸 α β ≃[𝔸] DirichletProd 𝔸 β α where
+  toFun := DirichletProd.symm'
+  invFun := DirichletProd.symm'
+  left_inv x := by induction x using DirichletProd.inductionOn with | h x => rfl
+  right_inv x := by induction x using DirichletProd.inductionOn with | h x => rfl
+  map_perm' π x := by induction x using DirichletProd.inductionOn with | h x => rfl
+
+def DirichletProd'.evalπ [LinearOrder 𝔸] (x : DirichletProd' 𝔸 𝔸 α) : Finperm 𝔸 :=
+  Finperm.ofInj (𝔸 := 𝔸) (s := supp x.snd) (t := x.supp)
+    ⟨λ a ↦ ⟨x.map ⟨x.fst, by simp⟩ a, by aesop⟩,
+      λ a₁ a₂ h ↦ (x.map_nodup _ _ _ _ (congr_arg Subtype.val h)).2⟩
+
+def DirichletProd'.eval [LinearOrder 𝔸] (x : DirichletProd' 𝔸 𝔸 α) : α :=
+  x.evalπ ⬝ x.snd
+
+theorem DirichletProd'.eval_of_equiv [LinearOrder 𝔸]
+    (x y : DirichletProd' 𝔸 𝔸 α) (h : x.Equiv y) :
+    x.eval = y.eval := by
+  rw [eval, eval]
+  conv_rhs => right; rw [h.snd]
+  rw [← mul_perm]
+  apply (supp_supports x.snd).perm_eq_perm
+  intro a ha
+  rw [Finperm.coe_mul, Function.comp_apply, DirichletProd'.evalπ,
+    Finperm.ofInj_apply_of_mem _ _ ha, DirichletProd'.evalπ, Finperm.ofInj_apply_of_mem]
+  · simp [h.map, h.fst]
+  · rw [h.snd]
+    simp only [map_perm, Finset.mem_perm, Finperm.perm_name_eq, Finperm.inv_apply_self]
+    exact ha
+
+def DirichletProd.leftUnitInv [Inhabited 𝔸] [LinearOrder 𝔸] :
+    α ≃[𝔸] 𝔸 ⊠[𝔸] α where
+  toFun x := mk ⟨default, x, λ _ a ↦ a, by
+    intros a₁ a₂ b₁ b₂ h
+    have ha₁ := a₁.property
+    have ha₂ := a₂.property
+    simp only [supp_name_eq, Finset.mem_singleton] at ha₁ ha₂
+    grind⟩
+  invFun := DirichletProd.lift DirichletProd'.eval DirichletProd'.eval_of_equiv
+  left_inv := by
+    intro x
+    simp only [supp_name_eq, lift_mk, DirichletProd'.eval]
+    apply supp_supports x
+    intro a ha
+    rw [DirichletProd'.evalπ, Finperm.ofInj_apply_of_mem _ _ ha]
+    rfl
+  right_inv := by
+    intro x
+    induction x using DirichletProd.inductionOn with | h x =>
+    apply DirichletProd.sound
+    simp only [lift_mk, supp_name_eq]
+    apply DirichletProd'.Equiv.symm
+    refine ⟨Finperm.swap default x.fst, x.evalπ, by simp, by simp [DirichletProd'.eval], ?_⟩
+    rintro ⟨a, ha⟩ ⟨b, hb⟩
+    simp only [supp_name_eq, Finset.mem_singleton] at ha
+    cases ha
+    simp only [supp_name_eq, Finperm.swap_inv, Finperm.swap_apply_left]
+    simp only [DirichletProd'.eval, map_perm, Finset.mem_perm, Finperm.perm_name_eq] at hb
+    have := Finperm.ofInj_apply_of_mem (𝔸 := 𝔸) (s := supp x.snd) (t := x.supp)
+      ⟨λ a ↦ ⟨x.map ⟨x.fst, by simp⟩ a, by aesop⟩,
+        λ a₁ a₂ h ↦ (x.map_nodup _ _ _ _ (congr_arg Subtype.val h)).2⟩ _ hb
+    unfold DirichletProd'.evalπ at this
+    simp only [supp_name_eq, Finperm.apply_inv_self, Function.Embedding.coeFn_mk] at this
+    exact this
+  map_perm' π x := by
+    apply DirichletProd.sound
+    exact ⟨1, π⁻¹, by simp, by simp, by simp⟩
+
+def DirichletProd.leftUnit [Inhabited 𝔸] [LinearOrder 𝔸] :
+    𝔸 ⊠[𝔸] α ≃[𝔸] α :=
+  leftUnitInv.symm
