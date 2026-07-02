@@ -1,14 +1,14 @@
 module
 
-public import Nominal.Basic.Support
+public import Nominal.Constructors.Discrete
 
-public section
+@[expose] public section
 
 /-!
 # Connected components
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*} [MulPerm 𝔸 α]
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*} [MulPerm 𝔸 α] [MulPerm 𝔸 β]
 
 structure Components' (𝔸 : Type*) (α : Sort*) where
   val : α
@@ -40,3 +40,20 @@ protected def Components.lift (f : α → β)
 protected theorem Components.inductionOn {motive : Components 𝔸 α → Prop}
     (q : Components 𝔸 α) (h : (a : α) → motive (Components.mk a)) : motive q :=
   Quotient.inductionOn q (λ a ↦ h a.val)
+
+def Components.suppSize [Infinite 𝔸] {α : Sort*} [Nominal 𝔸 α] : Components 𝔸 α → ℕ :=
+  Components.lift (λ x ↦ (supp (𝔸 := 𝔸) x).card)
+    (by rintro a b ⟨π, rfl⟩; rw [map_perm, Finset.perm_card])
+
+instance : Nominal 𝔸 (Components 𝔸 α) := discreteNominal 𝔸 _
+instance : IsDiscrete 𝔸 (Components 𝔸 α) := discreteNominal_isDiscrete
+
+def Components.map {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) :
+    Components 𝔸 α →ₗ[𝔸] Components 𝔸 β where
+  toFun := Components.lift (mk ∘ f) (by
+    rintro a b ⟨π, rfl⟩
+    simp only [Function.comp_apply, map_perm]
+    apply Components.sound
+    use π)
+  map_perm' := by simp
+  supports_of_map_supports' := by simp

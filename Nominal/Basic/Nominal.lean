@@ -273,6 +273,20 @@ theorem Finset.mem_perm {α : Type*} [MulPerm 𝔸 α] (s : Finset α) (π : Fin
   change x ∈ s.map _ ↔ _
   aesop
 
+@[simp]
+theorem Finset.perm_card {α : Type*} [MulPerm 𝔸 α] (s : Finset α) (π : Finperm 𝔸) :
+    (π ⬝ s).card = s.card := by
+  apply Finset.card_eq_of_equiv
+  refine ⟨λ a ↦ ⟨π⁻¹ ⬝ a, ?_⟩, λ a ↦ ⟨π ⬝ a, ?_⟩, ?_, ?_⟩
+  · have := a.property
+    rwa [mem_perm] at this
+  · rw [mem_perm, inv_perm_perm]
+    exact a.property
+  · intro a
+    simp
+  · intro a
+    simp
+
 @[expose, simps]
 def Finset.support {α : Type*} [MulPerm 𝔸 α] (s : Finset α) (hs : ∀ x : s, Support 𝔸 (x : α)) :
     Support 𝔸 s where

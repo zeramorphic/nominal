@@ -485,7 +485,20 @@ def DirichletProd.assoc'_aux [LinearOrder 𝔸] [CInfinite 𝔸] :
         simp only [EmbeddingLike.apply_eq_iff_eq, SetLike.coe_eq_coe] at this
         cases x.assocSetGet_injective this
         rfl⟩)
-    sorry
+    (by
+      rintro x y ⟨h⟩
+      apply DirichletProd.sound
+      refine ⟨1, 1, ?_, ?_, ?_⟩
+      · apply DirichletProd.sound
+        refine ⟨h.π₁⁻¹, h.π₂⁻¹, ?_, ?_, ?_⟩
+        · simp [h.fst]
+        · simp [h.snd]
+        · rintro ⟨a, ha⟩ ⟨b, hb⟩
+          simp
+          sorry
+      · sorry
+      · sorry
+      )
 
 def DirichletProd.assoc :
     (α ⊠[𝔸] β) ⊠[𝔸] γ ≃[𝔸] α ⊠[𝔸] (β ⊠[𝔸] γ) where

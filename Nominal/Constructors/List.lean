@@ -15,6 +15,10 @@ instance {α : Type*} [MulPerm 𝔸 α] : MulPerm 𝔸 (List α) where
   one_perm l := by simp
   mul_perm π₁ π₂ l := by simp
 
+theorem List.perm_def {α : Type*} [MulPerm 𝔸 α] (xs : List α) (π : Finperm 𝔸) :
+    π ⬝ xs = xs.map (π ⬝ ·) :=
+  rfl
+
 @[simp]
 theorem List.perm_nil' {α : Type*} [MulPerm 𝔸 α] (π : Finperm 𝔸) :
     π ⬝ ([] : List α) = [] :=
@@ -83,7 +87,7 @@ protected theorem List.supp_eq {α : Type*} [Infinite 𝔸] [Nominal 𝔸 α] (l
   rfl
 
 @[simp]
-protected theorem List.supp_name_eq {α : Type*} [Infinite 𝔸] [Nominal 𝔸 α] (l : List 𝔸) :
+protected theorem List.supp_name_eq [Infinite 𝔸] (l : List 𝔸) :
     supp (𝔸 := 𝔸) l = l.toFinset := by
   ext s : 1
   simp [List.supp_eq]
@@ -130,4 +134,9 @@ def List.toFinsetₗ [Infinite 𝔸] {α : Type*} [DecidableEq α] [Nominal 𝔸
 
 theorem List.perm_eq_iff {α : Type*} [MulPerm 𝔸 α] (l : List α) (π : Finperm 𝔸) :
     π ⬝ l = l ↔ ∀ x ∈ l, π ⬝ x = x := by
+  induction l <;> aesop
+
+@[simp]
+theorem List.perm_length {α : Type*} [MulPerm 𝔸 α] (l : List α) (π : Finperm 𝔸) :
+    (π ⬝ l).length = l.length := by
   induction l <;> aesop
