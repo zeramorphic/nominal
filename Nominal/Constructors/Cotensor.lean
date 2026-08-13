@@ -499,3 +499,24 @@ theorem Cotensor.rightUnit_mk (x : α) (y : PUnit) :
 theorem Cotensor.rightUnit_symm (x : α) :
     rightUnit.symm x = mk 𝔸 x .unit :=
   rfl
+
+theorem Cotensor.pentagon [CInfinite 𝔸] [LinearOrder 𝔸] (x : ((α ⅋[𝔸] β) ⅋[𝔸] γ) ⅋[𝔸] δ) :
+    assoc (assoc x) = second assoc (assoc (first assoc x)) := by
+  induction x with | h x w =>
+  induction x using inductionFresh (supp (𝔸 := 𝔸) w) with | h x z h₁ =>
+  induction x using inductionFresh (supp (𝔸 := 𝔸) z ∪ supp w) with | h x y h₂ =>
+  rw [supp_mk] at h₁
+  simp only [Finset.disjoint_iff_inter_eq_empty, Finset.eq_empty_iff_forall_notMem,
+    Finset.mem_inter, Finset.mem_symmDiff, not_and, Finset.mem_union] at h₁ h₂
+  rw [assoc_mk, assoc_mk, first_mk, assoc_mk, assoc_mk, second_mk, assoc_mk]
+  · grind
+  · grind [supp_mk, Finset.mem_symmDiff]
+  · grind
+  · grind [supp_mk, Finset.mem_symmDiff]
+  · grind [supp_mk, Finset.mem_symmDiff]
+
+theorem Cotensor.triangle [CInfinite 𝔸] [LinearOrder 𝔸] (x : (α ⅋[𝔸] PUnit) ⅋[𝔸] β) :
+    second leftUnit (assoc x) = first rightUnit x := by
+  induction x with | h x z =>
+  induction x with | h x y =>
+  simp [assoc_mk]
