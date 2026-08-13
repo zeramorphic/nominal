@@ -18,23 +18,6 @@ open symmDiff
 variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸]
     {α β γ δ : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] [Nominal 𝔸 δ]
 
-omit [Infinite 𝔸] in
-theorem Finset.perm_inter (s t : Finset 𝔸) (π : Finperm 𝔸) :
-    π ⬝ (s ∩ t) = (π ⬝ s) ∩ (π ⬝ t) :=
-  by ext; simp
-
-omit [Infinite 𝔸] in
-theorem Finset.perm_symmDiff (s t : Finset 𝔸) (π : Finperm 𝔸) :
-    π ⬝ (s ∆ t) = (π ⬝ s) ∆ (π ⬝ t) := by
-  ext
-  simp [Finset.mem_symmDiff]
-
-omit [Infinite 𝔸] in
-@[simp]
-theorem Finset.mem_symmDiff_perm (a : 𝔸) (s t : Finset 𝔸) (π : Finperm 𝔸) :
-    a ∈ (π ⬝ s) ∆ (π ⬝ t) ↔ π⁻¹ a ∈ s ∆ t := by
-  rw [← Finset.perm_symmDiff, mem_perm, Finperm.perm_name_eq]
-
 @[expose]
 def Cotensor.Rel (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] (x y : α × β) : Prop :=

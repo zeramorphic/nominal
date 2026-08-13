@@ -331,3 +331,19 @@ def Finset.finsupp {α : Type*} [MulPerm 𝔸 α] [Infinite 𝔸]
 
 instance {α : Type*} [inst : Nominal 𝔸 α] [Infinite 𝔸] : Nominal 𝔸 (Finset α) where
   finsupp s := Finset.finsupp s (λ x ↦ inst.finsupp x)
+
+theorem Finset.perm_inter (s t : Finset 𝔸) (π : Finperm 𝔸) :
+    π ⬝ (s ∩ t) = (π ⬝ s) ∩ (π ⬝ t) :=
+  by ext; simp
+
+open symmDiff in
+theorem Finset.perm_symmDiff (s t : Finset 𝔸) (π : Finperm 𝔸) :
+    π ⬝ (s ∆ t) = (π ⬝ s) ∆ (π ⬝ t) := by
+  ext
+  simp [Finset.mem_symmDiff]
+
+open symmDiff in
+@[simp]
+theorem Finset.mem_symmDiff_perm (a : 𝔸) (s t : Finset 𝔸) (π : Finperm 𝔸) :
+    a ∈ (π ⬝ s) ∆ (π ⬝ t) ↔ π⁻¹ a ∈ s ∆ t := by
+  rw [← Finset.perm_symmDiff, mem_perm, Finperm.perm_name_eq]

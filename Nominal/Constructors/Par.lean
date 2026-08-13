@@ -17,16 +17,6 @@ open symmDiff
 variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸]
     {α β γ δ : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] [Nominal 𝔸 δ]
 
-omit [Infinite 𝔸] in
-theorem Finset.perm_inter (s t : Finset 𝔸) (π : Finperm 𝔸) :
-    π ⬝ (s ∩ t) = (π ⬝ s) ∩ (π ⬝ t) :=
-  by ext; simp
-
-omit [Infinite 𝔸] in
-theorem Finset.perm_symmDiff (s t : Finset 𝔸) (π : Finperm 𝔸) :
-    π ⬝ (s ∆ t) = (π ⬝ s) ∆ (π ⬝ t) := by
-  ext
-  simp [Finset.mem_symmDiff]
 
 @[expose]
 def Par.Rel (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
