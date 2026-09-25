@@ -90,12 +90,12 @@ def Finperm.ofEquiv {s t : Finset 𝔸} (e : s ≃ t) : Finperm 𝔸 where
 theorem Finperm.ofEquiv_apply_of_mem {s t : Finset 𝔸} (e : s ≃ t)
     (a : 𝔸) (ha : a ∈ s) :
     ofEquiv e a = e ⟨a, ha⟩ := by
-  rw [ofEquiv, mk_apply, Equiv.coe_fn_mk, ofEquivMap, dif_pos ha]
+  rw [ofEquiv, mk_apply, Equiv.coe_fn_mk, ofEquivMap, dite_eq_left ha]
 
 theorem Finperm.ofEquiv_apply_of_not_mem {s t : Finset 𝔸} (e : s ≃ t)
     (a : 𝔸) (has : a ∉ s) (hat : a ∉ t) :
     ofEquiv e a = a := by
-  rw [ofEquiv, mk_apply, Equiv.coe_fn_mk, ofEquivMap, dif_neg has, dif_neg hat]
+  rw [ofEquiv, mk_apply, Equiv.coe_fn_mk, ofEquivMap, dite_eq_right has, dite_eq_right hat]
 
 @[simp]
 theorem Finperm.ofEquiv_inv {s t : Finset 𝔸} (e : s ≃ t) :
@@ -183,13 +183,15 @@ theorem Finperm.combine_apply_of_mem₁ {π₁ π₂ : Finperm 𝔸} {s₁ s₂ 
     {h₂ : ∀ a ∈ s₁, ∀ b ∈ s₂, π₁ a = π₂ b → a = b}
     (a : 𝔸) (ha : a ∈ s₁) : combine h₁ h₂ a = π₁ a := by
   simp [combine, ofInj_apply_of_mem, ha]
+  conv_lhs => rhs; exact Embedding.mk_apply _ _ _
+  simp [ha]
 
 theorem Finperm.combine_apply_of_mem₂ {π₁ π₂ : Finperm 𝔸} {s₁ s₂ : Finset 𝔸}
     {h₁ : ∀ a, a ∈ s₁ → a ∈ s₂ → π₁ a = π₂ a}
     {h₂ : ∀ a ∈ s₁, ∀ b ∈ s₂, π₁ a = π₂ b → a = b}
     (a : 𝔸) (ha : a ∈ s₂) : combine h₁ h₂ a = π₂ a := by
-  simp only [combine, Finset.mem_union, ha, or_true, ofInj_apply_of_mem,
-    Function.Embedding.coeFn_mk]
+  rw [combine, ofInj_apply_of_mem _ _ (Finset.mem_union_right _ ha)]
+  conv_lhs => rhs; exact Embedding.mk_apply _ _ _
   split_ifs with ha'
   · exact h₁ a ha' ha
   · rfl
@@ -205,8 +207,8 @@ theorem Finperm.combine_apply_of_notMem {π₁ π₂ : Finperm 𝔸} {s₁ s₂ 
 -/
 
 theorem nonempty_linearOrder (𝔸 : Type*) : Nonempty (LinearOrder 𝔸) := by
-  haveI : Std.Antisymm (α := 𝔸) (· = ·) := ⟨λ _ _ h _ ↦ h⟩
-  haveI : IsPartialOrder 𝔸 (· = ·) := ⟨⟩
+  have : Std.Antisymm (α := 𝔸) (· = ·) := ⟨λ _ _ h _ ↦ h⟩
+  have : IsPartialOrder 𝔸 (· = ·) := ⟨⟩
   obtain ⟨s, hs, -⟩ := extend_partialOrder (α := 𝔸) (· = ·)
   constructor
   exact {
@@ -223,7 +225,7 @@ theorem Finperm.exists_of_equiv {s t : Finset 𝔸} (e : s ≃ t) :
     ∃ π : Finperm 𝔸,
     (∀ (a : 𝔸) (ha : a ∈ s), π a = e ⟨a, ha⟩) ∧
     (∀ a, a ∉ s → a ∉ t → π a = a) := by
-  haveI := (nonempty_linearOrder 𝔸).some
+  have := (nonempty_linearOrder 𝔸).some
   exact ⟨ofEquiv e, ofEquiv_apply_of_mem e, ofEquiv_apply_of_not_mem e⟩
 
 omit [LinearOrder 𝔸] in
@@ -231,7 +233,7 @@ theorem Finperm.exists_of_inj {s t : Finset 𝔸} (f : s ↪ t) :
     ∃ π : Finperm 𝔸,
     (∀ (a : 𝔸) (ha : a ∈ s), π a = f ⟨a, ha⟩) ∧
     (∀ a, a ∉ s → a ∉ t → π a = a) := by
-  haveI := (nonempty_linearOrder 𝔸).some
+  have := (nonempty_linearOrder 𝔸).some
   exact ⟨ofInj f, ofInj_apply_of_mem f, ofInj_apply_of_not_mem f⟩
 
 -- `omit [LinearOrder 𝔸]` doesn't actually work here because `LinearOrder` provides
@@ -244,7 +246,7 @@ theorem Finperm.exists_combine {𝔸 : Type*} [DecidableEq 𝔸]
     (∀ a ∈ s₁, π a = π₁ a) ∧
     (∀ a ∈ s₂, π a = π₂ a) ∧
     (∀ a ∉ s₁ ∪ s₂ ∪ π₁ ⬝ s₁ ∪ π₂ ⬝ s₂, π a = a) := by
-  haveI := (nonempty_linearOrder 𝔸).some
+  have := (nonempty_linearOrder 𝔸).some
   refine ⟨combine h₁ h₂, combine_apply_of_mem₁, combine_apply_of_mem₂, ?_⟩
   convert combine_apply_of_notMem (h₁ := h₁) (h₂ := h₂)
   simp

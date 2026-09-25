@@ -144,8 +144,8 @@ def Cotensor.liftFresh [LinearOrder 𝔸] [CInfinite 𝔸] {γ : Sort*} (f : α 
 theorem Cotensor.inductionFresh {motive : α ⅋[𝔸] β → Prop} (s : Finset 𝔸)
     (q : α ⅋[𝔸] β) (h : (x : α) → (y : β) → Disjoint s (supp x ∩ supp y) →
       motive (Cotensor.mk 𝔸 x y)) : motive q := by
-  haveI := (nonempty_cInfinite 𝔸).some
-  haveI := (nonempty_linearOrder 𝔸).some
+  have := (nonempty_cInfinite 𝔸).some
+  have := (nonempty_linearOrder 𝔸).some
   induction q with | h x y =>
   have := h (freshen (x, y) s).1 (freshen (x, y) s).2 (freshen_fresh _ _)
   rwa [Cotensor.eq_of_rel (freshen_rel (x, y) s)]
@@ -380,7 +380,7 @@ def Cotensor.assoc' [CInfinite 𝔸] [LinearOrder 𝔸] :
       rintro ⟨x, z⟩ _ ⟨π, hπ, rfl⟩
       induction x using inductionFresh (𝔸 := 𝔸) (supp z ∪ π⁻¹ ⬝ supp z) with | h x y hz =>
       dsimp only [supp_mk, lift_mk, Prod.perm_mk, mk_perm] at *
-      rw [liftFresh_mk, liftFresh_mk]
+      erw [liftFresh_mk, liftFresh_mk]
       · simp only [← mk_perm]
         symm
         apply supp_supports

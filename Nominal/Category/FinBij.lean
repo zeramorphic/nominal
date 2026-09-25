@@ -38,7 +38,7 @@ theorem FinpermBij.apply_mem {s t : Finset 𝔸} (e : FinpermBij s t) (a : 𝔸)
     e.apply a ha ∈ t := by
   induction e using Quotient.inductionOn with
   | h e =>
-  rw [apply, Quotient.lift_mk, ← Finset.ext_iff.mp e.hπ,
+  simp only [apply, Quotient.lift_mk, ← Finset.ext_iff.mp e.hπ,
     Finset.mem_perm, Finperm.perm_name_eq, Finperm.inv_apply_self]
   exact ha
 

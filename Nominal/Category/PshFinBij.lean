@@ -63,7 +63,9 @@ theorem SuppEq.map_trans {α : Type*} [Nominal 𝔸 α] {s t u : Finset 𝔸} (x
   induction f using Quotient.inductionOn with | h f =>
   induction g using Quotient.inductionOn with | h g =>
   ext
-  simp only [map, FinpermBij.trans, Quotient.lift_mk, mul_perm]
+  simp only [map, FinpermBij.trans, Quotient.lift_mk]
+  conv_lhs => rhs; apply Quotient.lift_mk
+  simp only [mul_perm]
 
 @[simps]
 def SuppEq.comap {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] {s : Finset 𝔸} (x : SuppEq α s)
@@ -160,12 +162,12 @@ instance (P : FinBij 𝔸 ⥤ Type _) : Nominal 𝔸 (PshToLinear P) where
       intro π hπ
       have : (π ⬝ x).supp = x.supp := by apply supp_supports (𝔸 := 𝔸) x.supp π; simpa
       apply PshToLinear.ext this
-      rw [PshToLinear.perm_val, ← types_comp_apply (P.map _) (P.map _), ← P.map_comp]
+      erw [PshToLinear.perm_val, ← types_comp_apply (P.map _) (P.map _), ← P.map_comp]
       conv_rhs => rw [← types_id_apply (P.obj _) x.val, ← P.map_id]
       apply congr_arg (P.map · x.val)
       apply FinpermBij.ext
       intro a ha
-      simp only [FinpermBij.comp_eq_trans, FinpermBij.trans_apply, FinpermBij.eqToHom_apply]
+      erw [FinpermBij.comp_eq_trans, FinpermBij.trans_apply, FinpermBij.eqToHom_apply]
       exact hπ a ha
     isBot t := by
       have := (t.supports.apply (PshToLinear.supp' (𝔸 := 𝔸)))
@@ -244,13 +246,10 @@ def PshToLinear.counitIso (P : FinBij 𝔸 ⥤ Type (max u u₀)) :
       intro α β f
       induction f using Quotient.inductionOn with | h f =>
       ext x
-      dsimp [linearToPsh, pshToLinear] at x
-      simp only [linearToPsh_obj_map, TypeCat.Fun.toFun_apply, comp_apply,
-        Equiv.toIso_hom_hom_apply, Equiv.coe_fn_mk]
-      erw [SuppEq.map_mk' f x]
-      rw [← types_comp_apply (P.map _) (P.map _), ← P.map_comp]
-      erw [← types_comp_apply (P.map _) (P.map _), ← P.map_comp]
-      apply congr_arg (P.map · x.val.val)
+      simp only [TypeCat.Fun.toFun_apply, comp_apply, Equiv.toIso_hom_hom_apply]
+      change (P.map _ ≫ P.map _) _ = (P.map _ ≫ P.map _) _
+      erw [← Functor.map_comp, ← Functor.map_comp]
+      congr 3
       apply FinpermBij.ext
       intro a ha
       erw [FinpermBij.comp_eq_trans, FinpermBij.comp_eq_trans,
@@ -278,14 +277,15 @@ def linearEquiv : LinearCat.{max u u₀} 𝔸 ≌ (FinBij 𝔸 ⥤ Type (max u u
     obtain ⟨x, hx⟩ := x
     cases hx
     unfold PshToLinear.counitIso
-    simp [eqToHom_map, eqToHom_hom]
+    simp only [Functor.id_obj, Functor.comp_obj, Functor.comp_map, pshToLinear_map, eqToHom_map,
+      NatTrans.comp_app, NatIso.ofComponents_hom_app, Functor.id_map]
     rfl)
   functor_unitIso_comp α := by
     ext s x
     apply SuppEq.ext
-    simp only [NatIso.ofComponents_hom_app, Functor.id_obj, LinearCat.unitIso, LinearCat.mkIso_hom,
-      PshToLinear.counitIso, linearToPsh_obj_map, NatTrans.comp_app, linearToPsh_map_app,
-      ConcreteCategory.hom_ofHom, TypeCat.Fun.toFun_apply, comp_apply, Equiv.toIso_hom_hom_apply,
-      Equiv.coe_fn_mk, NatTrans.id_app, id_apply]
+    simp only [NatIso.ofComponents_hom_app, Functor.id_obj, Functor.comp_obj, LinearCat.unitIso,
+      LinearCat.mkIso_hom, PshToLinear.counitIso, linearToPsh_obj_map, NatTrans.comp_app,
+      linearToPsh_map_app, ConcreteCategory.hom_ofHom, TypeCat.Fun.toFun_apply, NatTrans.id_app,
+      id_apply]
     erw [SuppEq.map_eqToHom]
     rfl

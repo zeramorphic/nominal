@@ -129,9 +129,16 @@ def InternalPi.unit [MulPerm 𝔸 α]
     toFun b hb := ⟨b, z, hb⟩
     toFun_prop _ _ := rfl
   }
-  map_perm' π x := by ext <;> simp
+  map_perm' π x := by
+    ext
+    · change u (π ⬝ x) = π ⬝ (u x)
+      simp
+    · simp
+    · simp
+      rfl
   supports_of_map_supports' z s hs := by
-    simpa only [val_mk, Supports.apply_iff] using hs.apply val
+    have : Supports s (u z) := hs.apply val
+    rwa [Supports.apply_iff] at this
 
 def InternalPi.counit [MulPerm 𝔸 α]
     [LinearClass G 𝔸 β α] (g : G)
@@ -143,7 +150,7 @@ def InternalPi.counit [MulPerm 𝔸 α]
     have h₁ : Supports s (Pullback.fstₗ x) := by
       intro π hπ
       rw [← (Pullback.sndₗ x).prop (Pullback.fstₗ x), ← map_perm, hs π hπ]
-    have h₂ : Supports s (Pullback.sndₗ x) := by rwa [Supports.apply_iff] at h₁ ⊢
+    have h₂ : Supports s (Pullback.sndₗ x) := by rw [Supports.apply_iff] at h₁ ⊢; assumption
     intro π hπ
     ext : 1
     · exact h₁ π hπ

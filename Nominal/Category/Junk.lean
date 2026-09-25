@@ -55,14 +55,25 @@ def junkAdj : linForget (𝔸 := 𝔸) ⊣ junk where
     apply Junk.ext
     · rfl
     · simp
-      erw [LinearCat.hom_ofHom, LinearCat.hom_ofHom, NominalCat.hom_ofHom, Junk.map_junk,
-        Junk.unit_val x, Junk.unit_junk x, Finset.union_empty, Junk.supp_eq]
-      have := x.fresh
-      simp only [Nominal.fresh_iff, Finset.supp_eq, Finset.biUnion_supp_name,
-        Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, not_and] at this
+      change Junk.junk (Junk.map Junk.val (Junk.unit x)) = Junk.junk x
+      -- erw [LinearCat.hom_ofHom, LinearCat.hom_ofHom, NominalCat.hom_ofHom, Junk.map_junk,
+      --   Junk.unit_val x, Junk.unit_junk x, Finset.union_empty, Junk.supp_eq]
+      -- have := x.fresh
+      -- simp only [Nominal.fresh_iff, Finset.supp_eq, Finset.biUnion_supp_name,
+      --   Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, not_and] at this
       ext a
-      simp only [Finset.mem_sdiff, Finset.mem_union]
-      tauto
+      erw [Junk.map_junk]
+      simp only [Junk.unit_val, Junk.unit_junk, Finset.union_empty, Finset.mem_sdiff]
+      erw [Junk.supp_eq]
+      rw [Finset.mem_union]
+      constructor
+      · tauto
+      · intro ha
+        refine ⟨Or.inr ha, ?_⟩
+        intro ha'
+        have := x.fresh
+        rw [Nominal.fresh_iff, ← Finset.disjoint_iff_inter_eq_empty, Finset.disjoint_iff_ne] at this
+        exact this a ha' a (by simpa using ha) rfl
 
 instance : (junk (𝔸 := 𝔸)).LaxMonoidal :=
   junkAdj.rightAdjointLaxMonoidal

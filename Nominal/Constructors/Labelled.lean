@@ -162,10 +162,11 @@ def Labelled.mapₑ [MulPerm 𝔸 α] [Nominal 𝔸 β] {F : Type*} [Equivariant
   map_perm' π x := by
     ext : 1
     · simp
+      rfl
     classical
     simp only [map_perm, Finset.mem_perm, Finperm.perm_name_eq, atoms_mk]
     conv_rhs => rw [List.perm_def]
-    rw [List.map_filter]
+    erw [List.map_filter]
     · congr 1
       aesop
     · intro
@@ -185,7 +186,7 @@ def Labelled.mapₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] {F : Type*} [LinearClass
       simp only [List.mem_toFinset, Support.mem_supp] at this
       exact this ha
   }
-  map_perm' π x := by ext : 1 <;> simp
+  map_perm' π x := by ext : 1 <;> simp <;> rfl
   supports_of_map_supports' x s hs := by
     apply supports_of_map_supports val
     apply supports_of_map_supports f

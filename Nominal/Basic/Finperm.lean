@@ -422,19 +422,30 @@ theorem swaps_swaps [DecidableEq α] {s t : Finset α} (hst : Disjoint s t) (π 
 theorem swaps_eq_of_mem₁ [DecidableEq α] {s t : Finset α} {hst : Disjoint s t} {π : s ≃ t}
     (a : α) (ha : a ∈ s) :
     swaps hst π a = π ⟨a, ha⟩ := by
-  simp only [swaps, mk_apply, coe_fn_mk, swapsFun, ha, ↓reduceDIte]
+  change swapsFun _ _ = _
+  simp [swapsFun, ha]
 
 theorem swaps_eq_of_mem₂ [DecidableEq α] {s t : Finset α} {hst : Disjoint s t} {π : s ≃ t}
     (a : α) (ha : a ∈ t) :
     swaps hst π a = π.symm ⟨a, ha⟩ := by
   rw [Finset.disjoint_iff_ne] at hst
-  simp only [swaps, mk_apply, coe_fn_mk, swapsFun, ha, ↓reduceDIte, dite_eq_right_iff]
-  intro ha'
-  cases hst a ha' a ha rfl
+  change swapsFun _ _ = _
+  simp [swapsFun, ha, show a ∉ s from λ ht ↦ hst a ht a ha rfl]
 
 theorem swaps_eq_of_notMem [DecidableEq α] {s t : Finset α} {hst : Disjoint s t} {π : s ≃ t}
     (a : α) (has : a ∉ s) (hat : a ∉ t) :
     swaps hst π a = a := by
-  simp only [swaps, mk_apply, coe_fn_mk, swapsFun, has, ↓reduceDIte, hat]
+  change swapsFun _ _ = _
+  simp [swapsFun, has, hat]
+
+@[simp]
+theorem Embedding.mk_apply {s t : Type*} (f : s → t) (h x) :
+    Function.Embedding.mk f h x = f x :=
+  rfl
+
+@[simp]
+theorem Equiv.mk_apply {s t : Type*} (f : s → t) (g : t → s) (h₁ h₂ x) :
+    Equiv.mk f g h₁ h₂ x = f x :=
+  rfl
 
 end Finperm

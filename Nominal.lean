@@ -21,7 +21,6 @@ import Nominal.Constructors.AddProd
 import Nominal.Constructors.ArbitraryProd
 import Nominal.Constructors.Cotensor
 import Nominal.Constructors.CotensorMap
-import Nominal.Constructors.DirichletProd
 import Nominal.Constructors.Discrete
 import Nominal.Constructors.Function
 import Nominal.Constructors.InternalLinearMap
@@ -30,7 +29,6 @@ import Nominal.Constructors.Junk
 import Nominal.Constructors.Labelled
 import Nominal.Constructors.List
 import Nominal.Constructors.Option
-import Nominal.Constructors.Par
 import Nominal.Constructors.Pullback
 import Nominal.Constructors.Tensor
 import Nominal.Modal.Codiscrete

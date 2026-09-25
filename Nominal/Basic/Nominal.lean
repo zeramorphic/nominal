@@ -16,7 +16,7 @@ structure Support (𝔸 : Type*) [DecidableEq 𝔸] {α : Sort*} [HasPerm 𝔸 �
 instance [HasPerm 𝔸 α] {x : α} : PartialOrder (Support 𝔸 x) where
   le s t := s.supp ⊆ t.supp
   le_refl s := subset_rfl
-  le_trans s t u := Finset.instIsTransSubset.trans _ _ _
+  le_trans s t u := Finset.Subset.trans
   le_antisymm s t h₁ h₂ := Support.ext (subset_antisymm (α := Finset 𝔸) h₁ h₂)
 
 instance [HasPerm 𝔸 α] {x : α} : SemilatticeSup (Support 𝔸 x) where
@@ -124,8 +124,8 @@ theorem Support.exists_finsupp [MulPerm 𝔸 α] [Infinite 𝔸] {x : α} (s : S
     · obtain ⟨u, hu⟩ := h; use u; intro; exact hu
     · exact ⟨s, λ h' ↦ h.elim h'⟩
   choose t ht using this
-  haveI := commInter (Support 𝔸 x)
-  haveI := commInter (Finset 𝔸)
+  have := commInter (Support 𝔸 x)
+  have := commInter (Finset 𝔸)
   -- Take the intersection of these (finitely many) supports.
   use Finset.fold (· ⊓ ·) s (λ (a : s) ↦ t a a.prop) s.supp.attach
   -- Prove that the intersection is minimal.
@@ -134,8 +134,7 @@ theorem Support.exists_finsupp [MulPerm 𝔸 α] [Infinite 𝔸] {x : α} (s : S
     ← Finset.singleton_subset_iff] at ha
   change ({a} : Finset 𝔸) ≤ _ at ha
   rw [Finset.le_fold_inter] at ha
-  simp only [Finset.le_eq_subset, Finset.singleton_subset_iff, Support.mem_supp,
-    Subtype.forall] at ha
+  simp only [Finset.singleton_subset_iff, Support.mem_supp, Subtype.forall] at ha
   by_contra ha'
   exact ht a ha.1 ⟨u, ha'⟩ (ha.2 a ha.1 (Finset.mem_attach _ _))
 
@@ -171,7 +170,7 @@ theorem Finsupp.mem_supp_iff_names_infinite [Infinite 𝔸] {α : Sort*} [MulPer
       aesop
     · rw [Finperm.supports_iff]
       intro b c hb hc hbc
-      rw [ht, Set.mem_setOf_eq, not_not] at hb hc
+      rw [ht, Set.mem_ofPred_eq, not_not] at hb hc
       by_cases hac : c = a
       · subst hac
         rw [swap_comm, hb]

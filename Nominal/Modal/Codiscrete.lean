@@ -147,7 +147,7 @@ theorem Codiscrete.eqv_map_lift_apply [Infinite 𝔸] [Nominal 𝔸 α]
     Eqv.map (lift f) x = ⟨.injVal (f x), λ _ ↦ rfl⟩ := by
   apply Eqv.ext
   simp only [Eqv.map, lift_apply, Eqv.supp_val, ↓reduceDIte, LinearMap.mk_map,
-    EquivariantMap.mk_map, Eqv.val_mk, injVal.injEq]
+    EquivariantMap.mk_map, Eqv.val_mk]
   rfl
 
 @[simp]
@@ -169,7 +169,7 @@ def Codiscrete.unlift [Infinite 𝔸] [HasPerm 𝔸 α]
 theorem Codiscrete.unlift_lift [Infinite 𝔸] [Nominal 𝔸 α]
     (f : Eqv 𝔸 α → β) (x : Eqv 𝔸 α) :
     unlift (lift f) x = f x := by
-  rw [unlift, eqv_map_lift_apply, unwrap]
+  rw [unlift, eqv_map_lift_apply, unwrap.eq_def]
 
 /-- Note: this only works when `f` is linear!
 For this reason, the codiscrete adjunction is only valid for the category of nominal sets
@@ -292,4 +292,4 @@ theorem Codiscrete.right_triangle_components [Infinite 𝔸] [Nominal 𝔸 α]
     map (Eqv.map (counit.toLinearMap.trans Eqv.val)) (lift Eqv.dup x) = x := by
   cases x with
   | injVal x => rfl
-  | injSet s hs => simp [lift_apply, dif_neg hs]
+  | injSet s hs => simp [lift_apply, map, hs]

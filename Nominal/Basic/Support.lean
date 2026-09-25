@@ -78,7 +78,7 @@ def Finsupp.perm [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (π : Finperm �
   isBot := by
     intro t a ha
     simp only [Support.mem_supp, Support.mem_perm, mem_toSupport] at ha
-    have := s.isBot t.unperm (a := π⁻¹ a) ha
+    have := s.isBot t.unperm ha
     simpa [Support.unperm] using this
   __ := s.toSupport.perm π
 
