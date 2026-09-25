@@ -6,6 +6,7 @@ import Nominal.Basic.Homogeneity
 import Nominal.Basic.Map
 import Nominal.Basic.Nominal
 import Nominal.Basic.Resource
+import Nominal.Basic.Restrict
 import Nominal.Basic.Support
 import Nominal.Basic.Supports
 import Nominal.Category.CartesianMonoidal
@@ -15,6 +16,7 @@ import Nominal.Category.Monoidal
 import Nominal.Category.Nominal
 import Nominal.Category.PshFinBij
 import Nominal.Category.Resource
+import Nominal.Category.Restrict
 import Nominal.Category.Synonyms
 import Nominal.Constructors.AddMap
 import Nominal.Constructors.AddProd

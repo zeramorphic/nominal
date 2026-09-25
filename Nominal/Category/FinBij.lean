@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.CategoryTheory.Groupoid
-public import Nominal.Basic.Nominal
+public import Nominal.Basic.Support
 
 @[expose] public section
 
@@ -108,6 +108,30 @@ theorem FinpermBij.trans_apply {s t u : Finset 𝔸}
   induction e using Quotient.inductionOn with | h e =>
   induction f using Quotient.inductionOn with | h f =>
   apply Finperm.mul_apply
+
+def FinpermBij.map [Infinite 𝔸] {s t : Finset 𝔸} {α : Type*} [Nominal 𝔸 α]
+    (x : α) (hx : supp (𝔸 := 𝔸) x ⊆ s) :
+    FinpermBij s t → α :=
+  Quotient.lift (λ e ↦ e.π ⬝ x)
+    (by
+      intro e f h
+      apply (supp_supports x).perm_eq_perm
+      intro a ha
+      exact h a (hx ha))
+
+@[simp]
+theorem FinpermBij.map_mk [Infinite 𝔸] {s t : Finset 𝔸} {α : Type*} [Nominal 𝔸 α]
+    (x : α) (hx : supp (𝔸 := 𝔸) x ⊆ s) (e : FinpermBij' s t) :
+    (FinpermBij.mk e).map x hx = e.π ⬝ x :=
+  rfl
+
+theorem FinpermBij.supp_map [Infinite 𝔸] {s t : Finset 𝔸} {α : Type*} [Nominal 𝔸 α]
+    (x : α) (hx : supp (𝔸 := 𝔸) x = s) (e : FinpermBij s t) :
+    supp (e.map x (subset_of_eq hx)) = t := by
+  induction e using Quotient.inductionOn with | h e =>
+  change supp (e.π ⬝ x) = t
+  rw [map_perm, hx]
+  exact e.hπ
 
 @[ext]
 structure FinBij (𝔸 : Type*) where
