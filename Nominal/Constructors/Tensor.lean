@@ -244,6 +244,19 @@ theorem Tensor.firstₗ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     firstₗ f ⟨x, y, h⟩ = ⟨f x, y, h.apply_left f⟩ :=
   rfl
 
+@[simp]
+theorem Tensor.firstₗ_refl [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
+    firstₗ (LinearMap.refl α) = LinearMap.refl (α ⊗[𝔸] β) :=
+  rfl
+
+@[simp]
+theorem Tensor.firstₗ_trans {F G : Type*}
+    [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    [LinearClass F 𝔸 α γ] [LinearClass G 𝔸 γ δ]
+    (f : F) (g : G) (x : α ⊗[𝔸] β) :
+    firstₗ g (firstₗ f x) = firstₗ (LinearClass.trans f g) x :=
+  rfl
+
 @[expose]
 def Tensor.secondₗ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [LinearClass G 𝔸 γ δ] (g : G) :
@@ -271,6 +284,19 @@ theorem Tensor.secondₗ_mk [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ
     {G : Type*} [LinearClass G 𝔸 γ δ] (g : G)
     (x : α) (y : γ) (h : x #[𝔸] y) :
     secondₗ g ⟨x, y, h⟩ = ⟨x, g y, h.apply_right g⟩ :=
+  rfl
+
+@[simp]
+theorem Tensor.secondₗ_refl [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
+    secondₗ (LinearMap.refl β) = LinearMap.refl (α ⊗[𝔸] β) :=
+  rfl
+
+@[simp]
+theorem Tensor.secondₗ_trans {F G : Type*}
+    [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    [LinearClass F 𝔸 β γ] [LinearClass G 𝔸 γ δ]
+    (f : F) (g : G) (x : α ⊗[𝔸] β) :
+    secondₗ g (secondₗ f x) = secondₗ (LinearClass.trans f g) x :=
   rfl
 
 /-!

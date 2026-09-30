@@ -252,6 +252,20 @@ theorem LinearClass.trans_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm �
     LinearClass.trans f g x = g (f x) := by
   rfl
 
+omit [DecidableEq 𝔸] in
+@[simp]
+theorem LinearClass.trans_symm [HasPerm 𝔸 α] [HasPerm 𝔸 β]
+    (f : LinearEquiv 𝔸 α β) :
+    LinearClass.trans f f.symm = LinearMap.refl α := by
+  ext; simp
+
+omit [DecidableEq 𝔸] in
+@[simp]
+theorem LinearClass.symm_trans [HasPerm 𝔸 α] [HasPerm 𝔸 β]
+    (f : LinearEquiv 𝔸 α β) :
+    LinearClass.trans f.symm f = LinearMap.refl β := by
+  ext; simp
+
 @[expose]
 def LinearMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     (f : α →ₗ[𝔸] β) (g : β →ₗ[𝔸] γ) : α →ₗ[𝔸] γ :=

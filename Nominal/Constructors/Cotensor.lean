@@ -304,6 +304,17 @@ theorem Cotensor.first_mk {F : Type*} [LinearClass F 𝔸 α γ] (f : F)
     first f (mk 𝔸 x y) = mk 𝔸 (f x) y :=
   rfl
 
+@[simp]
+theorem Cotensor.first_refl :
+    first (LinearMap.refl α) = LinearMap.refl (α ⅋[𝔸] β) := by
+  ext x; induction x; rfl
+
+@[simp]
+theorem Cotensor.first_trans {F G : Type*} [LinearClass F 𝔸 α γ] [LinearClass G 𝔸 γ δ]
+    (f : F) (g : G) (x : α ⅋[𝔸] β) :
+    first g (first f x) = first (LinearClass.trans f g) x := by
+  induction x; rfl
+
 @[expose]
 def Cotensor.second {G : Type*} [LinearClass G 𝔸 β δ] (g : G) :
     α ⅋[𝔸] β →ₗ[𝔸] α ⅋[𝔸] δ :=
@@ -314,6 +325,17 @@ theorem Cotensor.second_mk {G : Type*} [LinearClass G 𝔸 β δ] (g : G)
     (x : α) (y : β) :
     second g (mk 𝔸 x y) = mk 𝔸 x (g y) :=
   rfl
+
+@[simp]
+theorem Cotensor.second_refl :
+    second (LinearMap.refl β) = LinearMap.refl (α ⅋[𝔸] β) := by
+  ext x; induction x; rfl
+
+@[simp]
+theorem Cotensor.second_trans {F G : Type*} [LinearClass F 𝔸 β γ] [LinearClass G 𝔸 γ δ]
+    (f : F) (g : G) (x : α ⅋[𝔸] β) :
+    second g (second f x) = second (LinearClass.trans f g) x := by
+  induction x; rfl
 
 /-!
 ## Monoidal structure

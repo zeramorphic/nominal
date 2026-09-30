@@ -294,3 +294,17 @@ def mixor [CInfinite 𝔸] [LinearOrder 𝔸] {α β : Type*}
     [Nominal 𝔸 α] [Nominal 𝔸 β] : α ⊗[𝔸] β →ₗ[𝔸] α ⅋[𝔸] β :=
   LinearMap.trans (Tensor.secondₗ Cotensor.leftUnit.symm)
     (LinearMap.trans linearDistrib (Cotensor.first Tensor.rightUnit.{1}))
+
+theorem mixor_injective [CInfinite 𝔸] [LinearOrder 𝔸] {α β : Type*}
+    [Nominal 𝔸 α] [Nominal 𝔸 β] :
+    Function.Injective (mixor (𝔸 := 𝔸) (α := α) (β := β)) := by
+  intro a b h
+  simp only [mixor, LinearMap.trans_def, LinearClass.trans_apply] at h
+  apply congr_arg (Cotensor.first (𝔸 := 𝔸) Tensor.rightUnit.{1}.symm ·) at h
+  simp only [Cotensor.first_trans, LinearClass.trans_symm, Cotensor.first_refl,
+    LinearMap.refl_apply] at h
+  apply linearDistrib_injective at h
+  apply congr_arg (Tensor.secondₗ (𝔸 := 𝔸) Cotensor.leftUnit ·) at h
+  simp only [Tensor.secondₗ_trans, LinearClass.symm_trans, Tensor.secondₗ_refl,
+    LinearMap.refl_apply] at h
+  exact h
