@@ -567,3 +567,19 @@ theorem Cotensor.triangle [CInfinite 𝔸] [LinearOrder 𝔸] (x : (α ⅋[𝔸]
   induction x with | h x z =>
   induction x with | h x y =>
   simp [assoc_mk]
+
+def Cotensor.leftSuppSize : α ⅋[𝔸] β → ℕ :=
+  Cotensor.lift (λ x ↦ (supp (𝔸 := 𝔸) x.1).card) (by rintro ⟨x, y⟩ _ ⟨π, h, rfl⟩; simp)
+
+@[simp]
+theorem Cotensor.leftSuppSize_def (x : α) (y : β) :
+    leftSuppSize (mk 𝔸 x y) = (supp (𝔸 := 𝔸) x).card := by
+  rfl
+
+def Cotensor.rightSuppSize : α ⅋[𝔸] β → ℕ :=
+  Cotensor.lift (λ x ↦ (supp (𝔸 := 𝔸) x.2).card) (by rintro ⟨x, y⟩ _ ⟨π, h, rfl⟩; simp)
+
+@[simp]
+theorem Cotensor.rightSuppSize_def (x : α) (y : β) :
+    rightSuppSize (mk 𝔸 x y) = (supp (𝔸 := 𝔸) y).card := by
+  rfl
