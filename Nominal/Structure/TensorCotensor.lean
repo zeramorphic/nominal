@@ -197,10 +197,94 @@ def linearDistrib [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
     intro a ha ha'
     have := λ h ↦ h₃ a ha a h ha' rfl
     have := (iff_of_eq (congr_arg (a ∈ ·) h₂)).mpr (by simp [Finset.mem_symmDiff]; aesop)
-    simp only [Nominal.fresh_iff, Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, not_and] at h
+    simp only [Nominal.fresh_iff, Finset.eq_empty_iff_forall_notMem,
+      Finset.mem_inter, not_and] at h
     have := h a ha
     rw [Cotensor.supp_mk] at this
     contradiction)
+
+theorem linearDistrib_def [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
+    [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
+    (a : α) (b : β) (c : γ) (h : a #[𝔸] Cotensor.mk 𝔸 b c) :
+    linearDistrib (𝔸 := 𝔸) ⟨a, Cotensor.mk 𝔸 b c, h⟩ =
+      Cotensor.mk 𝔸 ⟨a, (Cotensor.freshen (𝔸 := 𝔸) (b, c) (supp a)).fst,
+        linearDistrib''_aux h
+          (Cotensor.freshen_fresh (𝔸 := 𝔸) (b, c) (supp a))
+          (Cotensor.freshen_rel (𝔸 := 𝔸) (b, c) (supp a))⟩
+        (Cotensor.freshen (𝔸 := 𝔸) (b, c) (supp a)).snd := by
+  rfl
+
+theorem linearDistrib_injective [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
+    [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] :
+    Function.Injective (linearDistrib (𝔸 := 𝔸) (α := α) (β := β) (γ := γ)) := by
+  rintro ⟨a₁, x₁, hx₁⟩ ⟨a₂, x₂, hx₂⟩ h
+  induction x₁ using Cotensor.inductionFresh (supp (𝔸 := 𝔸) a₁) with | h b₁ c₁ h₁ =>
+  induction x₂ using Cotensor.inductionFresh (supp (𝔸 := 𝔸) a₂) with | h b₂ c₂ h₂ =>
+  -- Improve our knowledge of h₁ and h₂.
+  open symmDiff in
+  have h₁' : supp (𝔸 := 𝔸) a₁ ∩ (supp b₁ ∪ supp c₁) = ∅ := by
+    rw [← Finset.sup_eq_union, ← symmDiff_sup_inf, Finset.inf_eq_inter', Finset.sup_eq_union',
+      Finset.inter_union_distrib_left, Finset.union_eq_empty]
+    rw [Nominal.fresh_iff, Cotensor.supp_mk] at hx₁
+    rw [Finset.disjoint_iff_inter_eq_empty] at h₁
+    exact ⟨hx₁, h₁⟩
+  have h₂' : supp (𝔸 := 𝔸) a₂ ∩ (supp b₂ ∪ supp c₂) = ∅ := by
+    rw [← Finset.sup_eq_union, ← symmDiff_sup_inf, Finset.inf_eq_inter', Finset.sup_eq_union',
+      Finset.inter_union_distrib_left, Finset.union_eq_empty]
+    rw [Nominal.fresh_iff, Cotensor.supp_mk] at hx₂
+    rw [Finset.disjoint_iff_inter_eq_empty] at h₂
+    exact ⟨hx₂, h₂⟩
+  clear h₁ h₂
+  rw [Tensor.mk.injEq]
+  rw [linearDistrib_def, linearDistrib_def] at h
+  apply Cotensor.exact at h
+  obtain ⟨π, hπ₁, hπ₂⟩ := h
+  -- Improve our knowledge about hπ₁.
+  have hπ₁' : ∀ a : 𝔸, (a ∈ supp a₁ ∨ (a ∈ supp b₁ ∆ supp c₁)) → π a = a := by
+    intro a ha
+    apply hπ₁ a
+    simp only [Tensor.supp_eq, Tensor.fst_mk, Tensor.snd_mk, Finset.mem_symmDiff,
+      Finset.mem_union, not_or]
+    by_cases ha₁ : a ∈ supp a₁
+    · simp [ha₁]
+      intro ha₂
+      have : a ∉ _ := λ h ↦ Finset.disjoint_iff_ne.mp
+        (Cotensor.freshen_fresh (b₁, c₁) (supp (𝔸 := 𝔸) a₁)) a ha₁ a
+        (Finset.mem_inter_of_mem h ha₂) rfl
+      have : a ∈ supp (𝔸 := 𝔸) (Cotensor.freshen (b₁, c₁) (supp (𝔸 := 𝔸) a₁)).1 ∆
+          supp (Cotensor.freshen (b₁, c₁) (supp (𝔸 := 𝔸) a₁)).2 :=
+        by simp [Finset.mem_symmDiff, ha₂, this]
+      rw [Cotensor.supp_freshen] at this
+      rw [← Finset.disjoint_iff_inter_eq_empty, Finset.disjoint_iff_ne] at h₁'
+      exact h₁' a ha₁ a (Finset.symmDiff_subset_union this) rfl
+    · simp only [ha₁, false_or, not_false_eq_true, true_and]
+      rw [← Finset.mem_symmDiff, Cotensor.supp_freshen]
+      simp only [ha₁, false_or] at ha
+      exact ha
+  clear hπ₁
+  simp only [Prod.perm_mk, Tensor.perm_mk, Prod.mk.injEq, Tensor.mk.injEq] at hπ₂
+  obtain ⟨⟨hπa, hπb⟩, hπc⟩ := hπ₂
+  constructor
+  · rw [← hπa]
+    symm
+    apply supp_supports
+    intro a ha
+    exact hπ₁' _ (Or.inl ha)
+  · have hπ :
+        π ⬝ (Cotensor.freshen (b₁, c₁) (supp (𝔸 := 𝔸) a₁)) =
+        Cotensor.freshen (b₂, c₂) (supp (𝔸 := 𝔸) a₂) :=
+      by ext <;> assumption
+    have hπ' : Cotensor.Rel 𝔸
+        (Cotensor.freshen (b₁, c₁) (supp (𝔸 := 𝔸) a₁))
+        (Cotensor.freshen (b₂, c₂) (supp (𝔸 := 𝔸) a₂)) := by
+      refine ⟨π, ?_, hπ⟩
+      simp [Cotensor.supp_freshen]
+      aesop
+    have := Cotensor.rel_equivalence.trans
+      (Cotensor.freshen_rel _ _)
+      (Cotensor.rel_equivalence.trans hπ'
+        (Cotensor.rel_equivalence.symm (Cotensor.freshen_rel _ _)))
+    exact Cotensor.eq_of_rel this
 
 /-- The canonical "mixor" map `α ⊗ β → α ⅋ β`,
 c.f. [the nLab](https://ncatlab.org/nlab/show/linearly+distributive+category).

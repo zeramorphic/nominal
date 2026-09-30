@@ -107,8 +107,28 @@ def Cotensor.rec {motive : α ⅋[𝔸] β → Sort*}
     (q : α ⅋[𝔸] β) : motive q :=
   Quotient.rec f h q
 
+@[simp]
+theorem Cotensor.rec_mk {motive : α ⅋[𝔸] β → Sort*}
+    (f : (x : α × β) → motive (mk 𝔸 x.1 x.2))
+    (h : (x y : α × β) → (p : Cotensor.Rel 𝔸 x y) → Eq.ndrec (f x) (eq_of_rel p) = f y)
+    (x : α) (y : β) :
+    Cotensor.rec f h (.mk 𝔸 x y) = f (x, y) :=
+  rfl
+
+@[expose]
 def Cotensor.freshen [LinearOrder 𝔸] [CInfinite 𝔸] (x : α × β) (s : Finset 𝔸) : α × β :=
     Finperm.freshen (supp x.1 ∩ supp x.2) (supp x.1 ∪ supp x.2 ∪ s) ⬝ x
+
+theorem Cotensor.freshen_eq [LinearOrder 𝔸] [CInfinite 𝔸] (x : α × β) (s : Finset 𝔸)
+    (h : x.1 #[𝔸] x.2) :
+    freshen x s = x := by
+  apply supp_supports
+  intro a ha
+  rw [Finperm.freshen_apply_of_not_mem]
+  · rw [Nominal.fresh_iff, Finset.eq_empty_iff_forall_notMem] at h
+    exact h a
+  · rw [Prod.supp_eq] at ha
+    exact Finset.mem_union_left s ha
 
 theorem Cotensor.freshen_fresh [LinearOrder 𝔸] [CInfinite 𝔸] (x : α × β) (s : Finset 𝔸) :
     Disjoint s (supp (freshen x s).1 ∩ supp (freshen x s).2) := by
@@ -242,6 +262,11 @@ instance : Nominal 𝔸 (α ⅋[𝔸] β) where
 theorem Cotensor.supp_mk (x : α) (y : β) :
     supp (𝔸 := 𝔸) (Cotensor.mk 𝔸 x y) = supp x ∆ supp y :=
   rfl
+
+theorem Cotensor.supp_freshen [LinearOrder 𝔸] [CInfinite 𝔸] (x : α × β) (s : Finset 𝔸) :
+    supp (𝔸 := 𝔸) (freshen x s).1 ∆ supp (freshen x s).2 =
+    supp (𝔸 := 𝔸) x.1 ∆ supp x.2 :=
+  (congr_arg (supp (𝔸 := 𝔸)) (eq_of_rel (freshen_rel x s))).symm
 
 /-!
 ## Functoriality

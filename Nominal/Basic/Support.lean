@@ -137,6 +137,12 @@ def LinearMap.mkOfSuppEq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f 
     rw [hf]
     exact supp_subset (f x) hs
 
+@[simp]
+theorem LinearMap.mkOfSuppEq_map [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    (f : α →ₑ[𝔸] β) (hf : ∀ x, supp (𝔸 := 𝔸) x = supp (f x)) (x : α) :
+    (mkOfSuppEq f hf) x = f x :=
+  rfl
+
 theorem supp_apply_subset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F) (x : α) :
     supp (𝔸 := 𝔸) (f x) ⊆ supp x :=
