@@ -49,7 +49,7 @@ theorem Finsupp.ext [HasPerm 𝔸 α] {x : α} (s₁ s₂ : Finsupp 𝔸 x) : s�
 
 instance [HasPerm 𝔸 α] {x : α} : SetLike (Support 𝔸 x) 𝔸 where
   coe s := s.supp
-  coe_injective _ _ h := Support.ext (Finset.ext (Eq.to_iff ∘' congrFun h))
+  coe_injective _ _ h := Support.ext (by simp_all)
 
 @[simp]
 theorem Support.mem_mk [HasPerm 𝔸 α] {x : α} (s : Finset 𝔸) (hs : Supports s x) (a : 𝔸) :

@@ -223,13 +223,13 @@ theorem linearDistrib_injective [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : 
   -- Improve our knowledge of h₁ and h₂.
   open symmDiff in
   have h₁' : supp (𝔸 := 𝔸) a₁ ∩ (supp b₁ ∪ supp c₁) = ∅ := by
-    rw [← Finset.sup_eq_union, ← symmDiff_sup_inf, Finset.inf_eq_inter', Finset.sup_eq_union',
+    rw [← symmDiff_sup_inf,
       Finset.inter_union_distrib_left, Finset.union_eq_empty]
     rw [Nominal.fresh_iff, Cotensor.supp_mk] at hx₁
     rw [Finset.disjoint_iff_inter_eq_empty] at h₁
     exact ⟨hx₁, h₁⟩
   have h₂' : supp (𝔸 := 𝔸) a₂ ∩ (supp b₂ ∪ supp c₂) = ∅ := by
-    rw [← Finset.sup_eq_union, ← symmDiff_sup_inf, Finset.inf_eq_inter', Finset.sup_eq_union',
+    rw [← symmDiff_sup_inf,
       Finset.inter_union_distrib_left, Finset.union_eq_empty]
     rw [Nominal.fresh_iff, Cotensor.supp_mk] at hx₂
     rw [Finset.disjoint_iff_inter_eq_empty] at h₂

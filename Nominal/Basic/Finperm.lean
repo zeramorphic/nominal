@@ -250,7 +250,7 @@ def remove [DecidableEq α] (π : Finperm α) (a : α) : Finperm α :=
     intro b hb
     simp [swap_apply_def] at hb
     rw [mem_support_iff]
-    contrapose! hb
+    contrapose hb
     split_ifs with h₁ h₂
     · aesop
     · rw [← hb, ← hb, h₂, apply_inv_self]

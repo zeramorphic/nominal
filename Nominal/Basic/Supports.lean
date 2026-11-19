@@ -20,7 +20,7 @@ theorem Supports.perm_eq_perm {α : Sort*} [MulPerm 𝔸 α] {s : Finset 𝔸} {
   have := h (π₂⁻¹ * π₁) ?_
   · rwa [mul_perm, inv_perm_eq_iff] at this
   · intro a ha
-    rw [mul_apply, inv_apply_eq_iff_eq]
+    rw [Finperm.mul_apply, inv_apply_eq_iff_eq]
     exact hs a ha
 
 omit [DecidableEq 𝔸] in
