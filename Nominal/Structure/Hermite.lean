@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Fin.Tuple.Basic
 public import Nominal.Constructors.Tensor
 public import Nominal.Constructors.Cotensor
 public import Nominal.Constructors.Sigma
@@ -174,10 +175,108 @@ def ParPower.equiv : (n : ℕ) → 𝔸 ^⊗[𝔸] n ≃[𝔸] Fin n ↪ 𝔸
         cases i using Fin.cases <;> rfl
     }
 
+def ParPower.succCoreForward (n : ℕ) :
+    (Fin (n + 2) ↪ 𝔸) ⊕ (_ : Fin (n + 1)) × (Fin n ↪ 𝔸) →
+    (Fin (n + 1) ↪ 𝔸) ⅋[𝔸] 𝔸 :=
+  Sum.elim
+    (λ f ↦ Cotensor.mk 𝔸
+      (Function.Embedding.trans ⟨Fin.succ, Fin.succ_injective _⟩ f)
+      (f 0))
+    (λ x ↦ Cotensor.mk 𝔸 ⟨
+      Fin.insertNth x.1 (CInfinite.getNotMem (supp x.2)) x.2,
+      by
+        intro i j h
+        induction i using Fin.succAboveCases x.1 with
+        | x =>
+          induction j using Fin.succAboveCases x.1 with
+          | x => rfl
+          | p j =>
+            have := CInfinite.getNotMem_notMem (supp (𝔸 := 𝔸) x.snd)
+            simp only [finfunSupp_def, Finset.mem_map, Finset.mem_univ, true_and,
+              not_exists] at this
+            simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove] at h
+            cases this j h.symm
+        | p i =>
+          induction j using Fin.succAboveCases x.1 with
+          | x =>
+            have := CInfinite.getNotMem_notMem (supp (𝔸 := 𝔸) x.snd)
+            simp only [finfunSupp_def, Finset.mem_map, Finset.mem_univ, true_and,
+              not_exists] at this
+            simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove] at h
+            cases this i h
+          | p j => simp at h; cases h; rfl
+    ⟩ (CInfinite.getNotMem (supp x.2)))
+
+def ParPower.succCoreBackward (n : ℕ) :
+    (Fin (n + 1) ↪ 𝔸) ⅋[𝔸] 𝔸 →
+    (Fin (n + 2) ↪ 𝔸) ⊕ (_ : Fin (n + 1)) × (Fin n ↪ 𝔸) :=
+  Cotensor.lift
+    (λ x ↦ if h : ∃ i, x.1 i = x.2 then
+        Sum.inr ⟨Fin.find _ h, ⟨Fin.removeNth (Fin.find _ h) x.1, by
+          obtain ⟨i, hi⟩ := h
+          intro j k hjk
+          simp [Fin.removeNth_apply] at hjk
+          exact hjk⟩⟩
+      else
+        Sum.inl ⟨Fin.cons x.2 x.1, by
+          intro i j hij
+          cases i using Fin.cases <;> cases j using Fin.cases <;> aesop⟩)
+    (by
+      rintro ⟨f, x⟩ _ ⟨π, h, rfl⟩
+      dsimp only [Prod.perm_mk, Finperm.perm_name_eq, finfun_perm, EmbeddingLike.apply_eq_iff_eq] at h ⊢
+      split_ifs with h₁ h₂ h₂
+      · simp only [EmbeddingLike.apply_eq_iff_eq, Sum.inr.injEq, Sigma.mk.injEq, heq_eq_eq,
+        Function.Embedding.mk.injEq, true_and]
+        ext i
+        obtain ⟨j, hj⟩ := h₁
+        cases hj
+        simp only [Fin.removeNth, EmbeddingLike.apply_eq_iff_eq, finfun_perm, Finperm.perm_name_eq]
+        symm
+        generalize_proofs pf
+        apply h
+        simp only [finfunSupp_def, supp_name_eq, Finset.symmDiff_def, sdiff_le_iff,
+          Finset.singleton_union, Finset.subset_insert, sup_of_le_left, Finset.singleton_subset_iff,
+          Finset.mem_map', Finset.mem_univ, Finset.mem_sdiff, Finset.mem_singleton,
+          EmbeddingLike.apply_eq_iff_eq, true_and]
+        intro hj
+        have := Fin.succAbove_ne (Fin.find (fun k ↦ k = j) pf) i
+        rw [hj] at this
+        exact this (Fin.find_spec pf).symm
+      · obtain ⟨i, rfl⟩ := h₁
+        simp at h₂
+      · obtain ⟨i, h⟩ := h₂
+        simp at h
+        cases h
+        simp at h₁
+      · simp only [Sum.inl.injEq, Function.Embedding.mk.injEq, Fin.cons_inj, DFunLike.coe_fn_eq]
+        rw [Finset.symmDiff_eq_union] at h
+        · constructor
+          · rw [h]
+            simp
+          · symm
+            apply supp_supports
+            intro a ha
+            apply h
+            grind
+        · rw [Finset.disjoint_iff_ne]
+          intro a ha b hb
+          simp only [supp_name_eq, Finset.mem_singleton] at hb
+          cases hb
+          simp only [finfunSupp_def, Finset.mem_map, Finset.mem_univ, true_and] at ha
+          obtain ⟨i, rfl⟩ := ha
+          intro h
+          exact h₁ ⟨i, h⟩)
+
 def ParPower.succCore (n : ℕ) :
     (Fin (n + 1) ↪ 𝔸) ⅋[𝔸] 𝔸 ≃[𝔸]
     (Fin (n + 2) ↪ 𝔸) ⊕ (_ : Fin (n + 1)) × (Fin n ↪ 𝔸) :=
-  sorry
+  LinearEquiv.symm {
+    toFun := ParPower.succCoreForward n
+    invFun := ParPower.succCoreBackward n
+    left_inv := sorry
+    right_inv := sorry
+    map_perm' := sorry
+  }
 
 def ParPower.succ (n : ℕ) :
     𝔸 ^⊗[𝔸] (n + 1) ⅋[𝔸] 𝔸 ≃[𝔸]
