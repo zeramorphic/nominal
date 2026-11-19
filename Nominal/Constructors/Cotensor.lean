@@ -294,6 +294,20 @@ theorem Cotensor.map_mk {F G : Type*} [LinearClass F 𝔸 α γ] [LinearClass G 
   rfl
 
 @[expose]
+def Cotensor.mapEquiv (f : α ≃[𝔸] γ) (g : β ≃[𝔸] δ) :
+    α ⅋[𝔸] β ≃[𝔸] γ ⅋[𝔸] δ where
+  toFun := Cotensor.map f g
+  invFun := Cotensor.map f.symm g.symm
+  left_inv x := by induction x; simp
+  right_inv x := by induction x; simp
+  map_perm' := by simp
+
+@[simp]
+theorem Cotensor.mapEquiv_mk (f : α ≃[𝔸] γ) (g : β ≃[𝔸] δ) (x : α) (y : β) :
+    mapEquiv f g (mk 𝔸 x y) = mk 𝔸 (f x) (g y) :=
+  rfl
+
+@[expose]
 def Cotensor.first {F : Type*} [LinearClass F 𝔸 α γ] (f : F) :
     α ⅋[𝔸] β →ₗ[𝔸] γ ⅋[𝔸] β :=
   map f (LinearMap.refl β)

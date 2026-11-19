@@ -120,6 +120,20 @@ instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : EquivLike (α ≃[𝔸] β) α β
 instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : EquivariantClass (α ≃[𝔸] β) 𝔸 α β where
   map_perm f := EquivariantMap.map_perm' f.toEquivariantMap
 
+variable (α) in
+@[expose]
+def LinearEquiv.refl [HasPerm 𝔸 α] : α ≃[𝔸] α := {
+    toFun := id
+    invFun := id
+    map_perm' π x := by simp
+  }
+
+omit [DecidableEq 𝔸] in
+@[simp]
+theorem LinearEquiv.refl_apply [HasPerm 𝔸 α] (x : α) :
+    LinearEquiv.refl (𝔸 := 𝔸) α x = x :=
+  rfl
+
 omit [DecidableEq 𝔸] in
 @[simp]
 theorem LinearEquiv.mk_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β]
@@ -136,6 +150,12 @@ def LinearEquiv.symm [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) :
   map_perm' π x := by
     rw [← EquivLike.apply_eq_iff_eq e, map_perm]
     erw [EquivLike.apply_inv_apply, EquivLike.apply_inv_apply]
+
+omit [DecidableEq 𝔸] in
+@[simp]
+theorem LinearEquiv.refl_symm [HasPerm 𝔸 α] :
+    (LinearEquiv.refl (𝔸 := 𝔸) α).symm = LinearEquiv.refl α :=
+  rfl
 
 omit [DecidableEq 𝔸] in
 @[simp]
@@ -160,6 +180,15 @@ omit [DecidableEq 𝔸] in
 theorem LinearEquiv.apply_symm_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) (y : β) :
     e (e.symm y) = y :=
   e.right_inv y
+
+@[expose]
+def LinearEquiv.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
+    (e : α ≃[𝔸] β) (f : β ≃[𝔸] γ) : α ≃[𝔸] γ where
+  toFun := f ∘ e
+  invFun := e.symm ∘ f.symm
+  left_inv x := by simp
+  right_inv x := by simp
+  map_perm' π x := by simp
 
 instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : LinearClass (α ≃[𝔸] β) 𝔸 α β where
   supports_of_map_supports e x s hs := by

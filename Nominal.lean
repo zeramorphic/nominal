@@ -32,11 +32,13 @@ import Nominal.Constructors.Labelled
 import Nominal.Constructors.List
 import Nominal.Constructors.Option
 import Nominal.Constructors.Pullback
+import Nominal.Constructors.Sigma
 import Nominal.Constructors.Tensor
 import Nominal.Modal.Codiscrete
 import Nominal.Modal.Components
 import Nominal.Modal.Discrete
 import Nominal.Modal.Equivariant
 import Nominal.Structure.AddProdCotensor
+import Nominal.Structure.Hermite
 import Nominal.Structure.SepMonoid
 import Nominal.Structure.TensorCotensor
