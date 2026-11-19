@@ -71,7 +71,7 @@ def hermiteZero : PUnit ≃[𝔸] ParAtoms 𝔸 0 where
   map_perm' := by aesop
 
 def ParAtoms.succ {n : ℕ} : ParAtoms 𝔸 n ⅋[𝔸] 𝔸 ≃[𝔸] ParAtoms 𝔸 (n + 1) :=
-  sorry
+  Cotensor.commutesSigma.trans _
 
 def hermiteSucc {n : ℕ} (f : 𝔸 ^⅋[𝔸] n ≃[𝔸] ParAtoms 𝔸 n) :
     (𝔸 ^⅋[𝔸] n) ⅋[𝔸] 𝔸 ≃[𝔸] ParAtoms 𝔸 (n + 1) :=

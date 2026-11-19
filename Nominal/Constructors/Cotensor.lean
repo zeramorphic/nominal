@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.Finset.SymmDiff
 public import Nominal.Basic.Homogeneity
 public import Nominal.Constructors.ArbitraryProd
+public import Nominal.Constructors.Sigma
 
 public section
 
@@ -597,3 +598,33 @@ def Cotensor.rightSuppSize : α ⅋[𝔸] β → ℕ :=
 theorem Cotensor.rightSuppSize_def (x : α) (y : β) :
     rightSuppSize (mk 𝔸 x y) = (supp (𝔸 := 𝔸) y).card := by
   rfl
+
+/-- Cotensor commutes with coproducts. -/
+def Cotensor.commutesSigma {γ : Type*} {δ : γ → Type*}
+    [(c : γ) → Nominal 𝔸 (δ c)] :
+    ((c : γ) × δ c) ⅋[𝔸] α ≃[𝔸] (c : γ) × (δ c ⅋[𝔸] α) where
+  toFun := Cotensor.lift (λ z ↦ ⟨z.1.1, Cotensor.mk 𝔸 z.1.2 z.2⟩)
+    (by
+      rintro x _ ⟨π, h, rfl⟩
+      ext; rfl
+      simp only [Prod.perm_fst, Sigma.perm_fst, Sigma.perm_snd, Prod.perm_snd]
+      apply heq_of_eq
+      apply Cotensor.sound π _ rfl rfl
+      aesop)
+  invFun x := Cotensor.lift (λ z ↦ Cotensor.mk 𝔸 ⟨x.1, z.1⟩ z.2)
+    (by
+      rintro z _ ⟨π, h, rfl⟩
+      simp only [Prod.perm_fst, Prod.perm_snd]
+      apply Cotensor.sound π _ rfl rfl
+      aesop)
+    x.2
+  left_inv x := by
+    induction x
+    rfl
+  right_inv := by
+    rintro ⟨x, y⟩
+    induction y
+    rfl
+  map_perm' π x := by
+    induction x
+    rfl
