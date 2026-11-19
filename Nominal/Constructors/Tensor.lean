@@ -299,6 +299,15 @@ theorem Tensor.secondₗ_trans {F G : Type*}
     secondₗ g (secondₗ f x) = secondₗ (LinearClass.trans f g) x :=
   rfl
 
+def Tensor.mapEquiv  [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+    (e : α ≃[𝔸] γ) (f : β ≃[𝔸] δ) :
+    α ⊗[𝔸] β ≃[𝔸] γ ⊗[𝔸] δ where
+  toFun := mapₗ e f
+  invFun := mapₗ e.symm f.symm
+  left_inv x := by ext <;> simp
+  right_inv x := by ext <;> simp
+  map_perm' := by simp
+
 /-!
 ## Monoidal structure
 -/

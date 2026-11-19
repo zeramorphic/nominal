@@ -4,9 +4,10 @@ public import Nominal.Constructors.Tensor
 public import Nominal.Constructors.Cotensor
 public import Nominal.Constructors.Sigma
 
+@[expose]
 public section
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {α β : Type*} [Nominal 𝔸 α]
+variable {𝔸 : Type*} [DecidableEq 𝔸] [CInfinite 𝔸] {α β : Type*} [Nominal 𝔸 α]
 
 def TensorPower'.{u} (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸] (α : Type u) [Nominal 𝔸 α] :
     ℕ → (β : Type u) × Nominal 𝔸 β
@@ -57,6 +58,26 @@ structure HermiteIndex (n : ℕ) : Type _ where
   k : Fin (n + 1)
   i : Fin (h n k)
 
+def HermiteIndex.equiv (n : ℕ) :
+    HermiteIndex n ≃ Fin (h n 0) ⊕ ((k : Fin n) × Fin (h n (k + 1))) where
+  toFun x := Fin.cases Sum.inl (λ i t ↦ Sum.inr ⟨i, t⟩) x.k x.i
+  invFun
+    | .inl x => ⟨0, x⟩
+    | .inr x => ⟨x.1.succ, x.2⟩
+  left_inv := by
+    rintro ⟨k, i⟩
+    cases k using Fin.cases <;> aesop
+  right_inv := by
+    rintro (x | x) <;> aesop
+
+theorem HermiteIndex.equiv_symm_inl (n : ℕ) (x : Fin (h n 0)) :
+    (equiv n).symm (.inl x) = ⟨0, x⟩ :=
+  rfl
+
+theorem HermiteIndex.equiv_symm_inr (n : ℕ) (x : (k : Fin n) × Fin (h n (k + 1))) :
+    (equiv n).symm (.inr x) = ⟨x.1.succ, x.2⟩ :=
+  rfl
+
 variable (𝔸) in
 abbrev ParAtoms (n : ℕ) := (t : HermiteIndex n) × 𝔸 ^⊗[𝔸] t.k
 
@@ -70,8 +91,121 @@ def hermiteZero : PUnit ≃[𝔸] ParAtoms 𝔸 0 where
     rfl
   map_perm' := by aesop
 
+def ParPower.zero : 𝔸 ^⊗[𝔸] 0 ⅋[𝔸] 𝔸 ≃[𝔸] 𝔸 :=
+  Cotensor.leftUnit
+
+instance (n : ℕ) : MulPerm 𝔸 (Fin n ↪ 𝔸) where
+  perm π f := ⟨λ i ↦ π ⬝ f i, λ i j h ↦ by simpa using h⟩
+  one_perm := by simp
+  mul_perm := by simp
+
+omit [CInfinite 𝔸] in
+@[simp]
+theorem finfun_perm {n : ℕ} (π : Finperm 𝔸) (f : Fin n ↪ 𝔸) (i : Fin n) :
+    (π ⬝ f) i = π ⬝ f i :=
+  rfl
+
+def finfunSupp (n : ℕ) : (Fin n ↪ 𝔸) →ₗ[𝔸] Finset 𝔸 where
+  toFun f := Finset.map f Finset.univ
+  map_perm' π f := by
+    ext a
+    simp only [Finset.mem_map, Finset.mem_univ, finfun_perm, Finperm.perm_name_eq, true_and,
+      Finset.mem_perm, ← Finperm.inv_apply_eq_iff_eq, inv_inv]
+  supports_of_map_supports' f s hs π hπ := by
+    ext i
+    have := supp_subset _ hs
+    simp only [Finset.supp_name_eq, LinearMap.refl_apply, Finset.subset_iff, Finset.mem_map,
+      Finset.mem_univ, true_and, forall_exists_index, forall_apply_eq_imp_iff] at this
+    exact hπ _ (this i)
+
+instance (n : ℕ) : Nominal 𝔸 (Fin n ↪ 𝔸) where
+  finsupp f := Finsupp.liftNominal (finfunSupp n) (finfunSupp n f) (by simp)
+
+theorem finfunSupp_def (n : ℕ) (f : Fin n ↪ 𝔸) :
+    supp f = Finset.map f Finset.univ :=
+  rfl
+
+def ParPower.equiv : (n : ℕ) → 𝔸 ^⊗[𝔸] n ≃[𝔸] Fin n ↪ 𝔸
+  | 0 => {
+      toFun _ := Function.Embedding.ofIsEmpty
+      invFun _ := PUnit.unit
+      right_inv x := by
+        ext y
+        exact IsEmpty.elim inferInstance y
+      map_perm' π x := by
+        ext y
+        exact IsEmpty.elim inferInstance y
+    }
+  | n + 1 => (Tensor.mapEquiv (ParPower.equiv n) (LinearEquiv.refl _)).trans {
+      toFun x := ⟨Fin.cons x.2 x.1, λ i j h ↦ by
+        induction i using Fin.cases with
+        | zero =>
+          induction j using Fin.cases with
+          | zero => rfl
+          | succ j =>
+            have := x.fresh
+            simp only [Fin.cons_zero, Fin.cons_succ] at h
+            simp only [Nominal.fresh_iff, finfunSupp_def, supp_name_eq, Finset.inter_singleton,
+              Finset.mem_map, Finset.mem_univ, true_and, ite_eq_right_iff,
+              Finset.singleton_nonempty, Finset.Nonempty.ne_empty, imp_false, not_exists] at this
+            cases this j h.symm
+        | succ i =>
+          induction j using Fin.cases with
+          | zero =>
+            have := x.fresh
+            simp only [Fin.cons_zero, Fin.cons_succ] at h
+            simp only [Nominal.fresh_iff, finfunSupp_def, supp_name_eq, Finset.inter_singleton,
+              Finset.mem_map, Finset.mem_univ, true_and, ite_eq_right_iff,
+              Finset.singleton_nonempty, Finset.Nonempty.ne_empty, imp_false, not_exists] at this
+            cases this i h
+          | succ j => simp_all⟩
+      invFun x := {
+        fst' := Function.Embedding.trans ⟨Fin.succ, Fin.succ_injective n⟩ x,
+        snd' := x 0,
+        fresh' := by simp [Nominal.fresh_iff, finfunSupp_def]
+      }
+      left_inv := by rintro ⟨f, x, h⟩; ext <;> rfl
+      right_inv := by
+        intro f
+        ext i
+        cases i using Fin.cases <;> rfl
+      map_perm' π x := by
+        ext i
+        cases i using Fin.cases <;> rfl
+    }
+
+def ParPower.succCore (n : ℕ) :
+    (Fin (n + 1) ↪ 𝔸) ⅋[𝔸] 𝔸 ≃[𝔸]
+    (Fin (n + 2) ↪ 𝔸) ⊕ (_ : Fin (n + 1)) × (Fin n ↪ 𝔸) :=
+  sorry
+
+def ParPower.succ (n : ℕ) :
+    𝔸 ^⊗[𝔸] (n + 1) ⅋[𝔸] 𝔸 ≃[𝔸]
+    𝔸 ^⊗[𝔸] (n + 2) ⊕ (_ : Fin (n + 1)) × 𝔸 ^⊗[𝔸] n :=
+  (Cotensor.mapEquiv (ParPower.equiv (n + 1)) (LinearEquiv.refl 𝔸)).trans
+    ((ParPower.succCore n).trans
+      (Sum.mapEquiv
+        (ParPower.equiv (n + 2)).symm
+        (Sigma.mapEquiv (λ _ ↦ (ParPower.equiv (𝔸 := 𝔸) n).symm))))
+
 def ParAtoms.succ {n : ℕ} : ParAtoms 𝔸 n ⅋[𝔸] 𝔸 ≃[𝔸] ParAtoms 𝔸 (n + 1) :=
-  Cotensor.commutesSigma.trans _
+  Cotensor.commutesSigma.trans
+    ((Sigma.linearEquiv (HermiteIndex.equiv n).symm).symm.trans
+      (Sigma.commutesSumLeft.trans
+        ((Sum.mapEquiv
+            (Sigma.mapEquiv (𝔸 := 𝔸) (α := Fin (h n 0))
+              (β := λ x ↦ 𝔸 ^⊗[𝔸] 0 ⅋[𝔸] 𝔸)
+              (γ := λ x ↦ 𝔸)
+              (λ _ ↦ ParPower.zero)
+            )
+            (
+              let t := (Sigma.mapEquiv (𝔸 := 𝔸) (α := (k : Fin n) × Fin (h n (↑k + 1)))
+                (β := λ x ↦ 𝔸 ^⊗[𝔸] (x.1 + 1) ⅋[𝔸] 𝔸)
+                (γ := λ x ↦ 𝔸 ^⊗[𝔸] (x.1 + 2) ⊕ (_ : Fin (x.1 + 1)) × 𝔸 ^⊗[𝔸] x.1)
+                (λ x ↦ ParPower.succ x.1)).trans Sigma.commutesSumRight
+              t
+            )).trans
+          (by dsimp [ParAtoms]; sorry))))
 
 def hermiteSucc {n : ℕ} (f : 𝔸 ^⅋[𝔸] n ≃[𝔸] ParAtoms 𝔸 n) :
     (𝔸 ^⅋[𝔸] n) ⅋[𝔸] 𝔸 ≃[𝔸] ParAtoms 𝔸 (n + 1) :=

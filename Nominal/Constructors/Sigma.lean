@@ -1,6 +1,7 @@
 module
 
 public import Nominal.Basic.Support
+public import Nominal.Constructors.Sum
 
 public section
 
@@ -49,3 +50,51 @@ theorem Sigma.supp_eq [Infinite 𝔸] [(x : α) → Nominal 𝔸 (β x)]
     (z : (x : α) × β x) :
     supp (𝔸 := 𝔸) z = supp z.snd :=
   rfl
+
+def Sigma.linearEquiv [Infinite 𝔸] {α' : Type*}
+    [(x : α) → Nominal 𝔸 (β x)] (e : α' ≃ α) :
+    (x' : α') × β (e x') ≃[𝔸] (x : α) × β x where
+  toFun z := ⟨e z.1, z.2⟩
+  invFun z := ⟨e.symm z.1, cast (by rw [Equiv.apply_symm_apply]) z.2⟩
+  left_inv z := by ext <;> simp
+  right_inv z := by ext <;> simp
+  map_perm' π z := rfl
+
+def Sigma.mapEquiv [Infinite 𝔸] {γ : α → Type*}
+    [(x : α) → Nominal 𝔸 (β x)] [(x : α) → Nominal 𝔸 (γ x)]
+    (e : (x : α) → β x ≃[𝔸] γ x) :
+    (x : α) × β x ≃[𝔸] (x : α) × γ x where
+  toFun x := ⟨x.1, e x.1 x.2⟩
+  invFun x := ⟨x.1, (e x.1).symm x.2⟩
+  left_inv x := by ext <;> simp
+  right_inv x := by ext <;> simp
+  map_perm' π x := by
+    ext; rfl
+    simp only [perm_fst, perm_snd, heq_eq_eq]
+    exact (e x.fst).map_perm' π x.2
+
+def Sigma.commutesSumLeft [Infinite 𝔸] {α α' : Type*} {β : α ⊕ α' → Type*}
+    [(x : _) → Nominal 𝔸 (β x)] :
+    (x : α ⊕ α') × β x ≃[𝔸] (x : α) × β (.inl x) ⊕ (x : α') × β (.inr x) where
+  toFun
+    | ⟨.inl x, y⟩ => .inl ⟨x, y⟩
+    | ⟨.inr x, y⟩ => .inr ⟨x, y⟩
+  invFun
+    | .inl ⟨x, y⟩ => ⟨.inl x, y⟩
+    | .inr ⟨x, y⟩ => ⟨.inr x, y⟩
+  left_inv := by rintro ⟨x | x, y⟩ <;> rfl
+  right_inv := by rintro (⟨x, y⟩ | ⟨x, y⟩) <;> rfl
+  map_perm' := by aesop
+
+def Sigma.commutesSumRight [Infinite 𝔸] {γ : α → Type*}
+    [(x : α) → Nominal 𝔸 (β x)] [(x : α) → Nominal 𝔸 (γ x)] :
+    (x : α) × (β x ⊕ γ x) ≃[𝔸] (x : α) × β x ⊕ (x : α) × γ x where
+  toFun
+    | ⟨x, .inl y⟩ => .inl ⟨x, y⟩
+    | ⟨x, .inr y⟩ => .inr ⟨x, y⟩
+  invFun
+    | .inl ⟨x, y⟩ => ⟨x, .inl y⟩
+    | .inr ⟨x, y⟩ => ⟨x, .inr y⟩
+  left_inv := by rintro ⟨x, y | y⟩ <;> rfl
+  right_inv := by rintro (⟨x, y⟩ | ⟨x, y⟩) <;> rfl
+  map_perm' := by aesop
