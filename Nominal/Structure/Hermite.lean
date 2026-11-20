@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Logic.Equiv.Fin.Basic
 public import Nominal.Constructors.Tensor
 public import Nominal.Constructors.Cotensor
 public import Nominal.Constructors.Sigma
@@ -56,18 +57,20 @@ def h : ℕ → ℕ → ℕ
   | n + 1, k + 1 => h n k + (k + 2) * h n (k + 2)
 
 structure HermiteIndex (n : ℕ) : Type _ where
-  k : Fin (n + 1)
+  k : ℕ
   i : Fin (h n k)
 
 def HermiteIndex.equiv (n : ℕ) :
-    HermiteIndex n ≃ Fin (h n 0) ⊕ ((k : Fin n) × Fin (h n (k + 1))) where
-  toFun x := Fin.cases Sum.inl (λ i t ↦ Sum.inr ⟨i, t⟩) x.k x.i
+    HermiteIndex n ≃ Fin (h n 0) ⊕ ((k : ℕ) × Fin (h n (k + 1))) where
+  toFun
+    | ⟨0, i⟩ => Sum.inl i
+    | ⟨k + 1, i⟩ => Sum.inr ⟨k, i⟩
   invFun
     | .inl x => ⟨0, x⟩
     | .inr x => ⟨x.1.succ, x.2⟩
   left_inv := by
     rintro ⟨k, i⟩
-    cases k using Fin.cases <;> aesop
+    cases k <;> aesop
   right_inv := by
     rintro (x | x) <;> aesop
 
@@ -75,7 +78,7 @@ theorem HermiteIndex.equiv_symm_inl (n : ℕ) (x : Fin (h n 0)) :
     (equiv n).symm (.inl x) = ⟨0, x⟩ :=
   rfl
 
-theorem HermiteIndex.equiv_symm_inr (n : ℕ) (x : (k : Fin n) × Fin (h n (k + 1))) :
+theorem HermiteIndex.equiv_symm_inr (n : ℕ) (x : (k : ℕ) × Fin (h n (k + 1))) :
     (equiv n).symm (.inr x) = ⟨x.1.succ, x.2⟩ :=
   rfl
 
@@ -87,9 +90,9 @@ def hermiteZero : PUnit ≃[𝔸] ParAtoms 𝔸 0 where
   invFun _ := PUnit.unit
   right_inv := by
     rintro ⟨⟨k, i⟩, a⟩
-    cases Fin.eq_zero k
-    cases Fin.eq_zero i
-    rfl
+    cases k with
+    | zero => cases Fin.eq_zero i; rfl
+    | succ k => exact Fin.elim0 i
   map_perm' := by aesop
 
 def ParPower.zero : 𝔸 ^⊗[𝔸] 0 ⅋[𝔸] 𝔸 ≃[𝔸] 𝔸 :=
@@ -390,24 +393,162 @@ def ParPower.succ (n : ℕ) :
         (ParPower.equiv (n + 2)).symm
         (Sigma.mapEquiv (λ _ ↦ (ParPower.equiv (𝔸 := 𝔸) n).symm))))
 
+variable (𝔸) in
+abbrev Polynomial (α : Type*) [Nominal 𝔸 α] (f : ℕ → ℕ) :=
+  (x : (k : ℕ) × Fin (f k)) × α ^⊗[𝔸] x.fst
+
+def Polynomial.sum {α : Type*} [Nominal 𝔸 α] {f g : ℕ → ℕ} :
+    Polynomial 𝔸 α f ⊕ Polynomial 𝔸 α g ≃[𝔸] Polynomial 𝔸 α (f + g) where
+  toFun
+    | .inl ⟨⟨k, i⟩, x⟩ => ⟨⟨k, finSumFinEquiv (.inl i)⟩, x⟩
+    | .inr ⟨⟨k, i⟩, x⟩ => ⟨⟨k, finSumFinEquiv (.inr i)⟩, x⟩
+  invFun
+    | ⟨⟨k, i⟩, x⟩ => match finSumFinEquiv.symm i with
+      | .inl j => .inl ⟨⟨k, j⟩, x⟩
+      | .inr j => .inr ⟨⟨k, j⟩, x⟩
+  left_inv := by
+    rintro (⟨⟨k, i⟩, x⟩ | ⟨⟨k, i⟩, x⟩) <;> simp
+  right_inv := by
+    rintro ⟨⟨k, i⟩, x⟩
+    simp only [Pi.add_apply, finSumFinEquiv_apply_left, finSumFinEquiv_apply_right]
+    set j := finSumFinEquiv.symm i with hj
+    clear_value j
+    rw [Equiv.eq_symm_apply] at hj
+    cases hj
+    cases j <;> simp
+  map_perm' π x := by cases x <;> aesop
+
+def Polynomial.ext {α : Type*} [Nominal 𝔸 α] {f g : ℕ → ℕ} (h : ∀ n, f n = g n) :
+    Polynomial 𝔸 α f ≃[𝔸] Polynomial 𝔸 α g :=
+  (Sigma.linearEquiv (Equiv.sigmaCongrRight (λ n ↦ finCongr (h n))).symm).symm
+
+def Polynomial.succ (α : Type*) [Nominal 𝔸 α] (f : ℕ → ℕ) :
+    (x : (k : ℕ) × Fin (f k)) × α ^⊗[𝔸] (x.fst + 1) ≃[𝔸]
+    (x : (k : ℕ) × Fin (k.rec 0 (λ k _ ↦ f k))) × α ^⊗[𝔸] x.fst where
+  toFun x := ⟨⟨x.1.1 + 1, x.1.2⟩, x.2⟩
+  invFun
+    | ⟨⟨0, i⟩, x⟩ => i.elim0
+    | ⟨⟨k + 1, i⟩, x⟩ => ⟨⟨k, i⟩, x⟩
+  right_inv := by
+    rintro ⟨⟨_ | k, i⟩, x⟩
+    · exact i.elim0
+    · rfl
+  map_perm' := by aesop
+
+def Polynomial.succ2 (α : Type*) [Nominal 𝔸 α] (f : ℕ → ℕ) :
+    (x : (k : ℕ) × Fin (f k)) × α ^⊗[𝔸] (x.fst + 2) ≃[𝔸]
+    (x : (k : ℕ) × Fin (match k with | 0 | 1 => 0 | k + 2 => f k)) × α ^⊗[𝔸] x.fst where
+  toFun x := ⟨⟨x.1.1 + 2, x.1.2⟩, x.2⟩
+  invFun
+    | ⟨⟨0, i⟩, x⟩ => i.elim0
+    | ⟨⟨1, i⟩, x⟩ => i.elim0
+    | ⟨⟨k + 2, i⟩, x⟩ => ⟨⟨k, i⟩, x⟩
+  right_inv := by
+    rintro ⟨⟨_ | _ | k, i⟩, x⟩
+    · exact i.elim0
+    · exact i.elim0
+    · rfl
+  map_perm' := by aesop
+
+def ParAtoms.oneHot (n : ℕ) (j : ℕ) :
+    Fin n ≃ (k : ℕ) × Fin (if k = j then n else 0) where
+  toFun i := ⟨j, Fin.cast (by simp) i⟩
+  invFun i := Fin.cast (by
+    have := Fin.neZero i.2
+    simp [neZero_iff] at this
+    simp [this.1]) i.2
+  right_inv := by
+    rintro ⟨i, k⟩
+    by_cases h : i = j
+    · cases h
+      simp
+    · simp only [h, ↓reduceIte] at k
+      have := k.neZero
+      simp at this
+
+def ParAtoms.reassocLhs₁ {n : ℕ} :
+    (_ : Fin (h n 0)) × 𝔸 ≃[𝔸]
+    Polynomial 𝔸 𝔸 (λ i ↦ if i = 1 then h n 0 else 0) :=
+  (Sigma.mapEquiv (λ _ ↦ Tensor.leftUnit.symm)).trans
+    (Sigma.linearEquiv (α' := Fin (h n 0)) (oneHot _ _))
+
+def ParAtoms.reassocLhs₂ {n : ℕ} :
+    (x : (k : ℕ) × Fin (h n (k + 1))) × 𝔸 ^⊗[𝔸] (↑x.fst + 2) ≃[𝔸]
+    Polynomial 𝔸 𝔸 (λ
+      | 0 | 1 => 0
+      | k + 2 => h n (k + 1)) :=
+  Polynomial.succ2 _ _
+
+def ParAtoms.reassocLhs₃ {n : ℕ} :
+    (x : (k : ℕ) × Fin (h n (k + 1))) × (_ : Fin (x.fst + 1)) × 𝔸 ^⊗[𝔸] x.fst ≃[𝔸]
+    Polynomial 𝔸 𝔸 (λ k ↦ h n (k + 1) * (k + 1)) :=
+  Sigma.sigmaSigma.trans
+    ((Sigma.linearEquiv (Equiv.sigmaAssoc (λ k _ ↦ Fin (k + 1))).symm).symm.trans
+      ((Sigma.linearEquiv (Equiv.sigmaCongrRight
+          (λ _ ↦ finProdFinEquiv.symm.trans (Equiv.sigmaEquivProd _ _).symm))).symm))
+
+def ParAtoms.reassocRhs₁ {n : ℕ} :
+    (_ : Fin (h (n + 1) 0)) × PUnit ≃[𝔸]
+    Polynomial 𝔸 𝔸 (λ i ↦ if i = 0 then h (n + 1) 0 else 0) :=
+  ((Sigma.linearEquiv (α := (k : ℕ) × Fin (if k = 0 then h (n + 1) 0 else 0))
+    (α' := Fin (h (n + 1) 0)) (oneHot (h (n + 1) 0) 0)).symm.trans
+      (Sigma.mapEquiv
+        (λ i ↦ show 𝔸 ^⊗[𝔸] ((oneHot (h (n + 1) 0) 0) i).fst ≃[𝔸] PUnit
+          from LinearEquiv.refl _))).symm
+
+def ParAtoms.reassocRhs₂ {n : ℕ} :
+    (x : (k : ℕ) × Fin (h (n + 1) (k + 1))) × 𝔸 ^⊗[𝔸] (x.fst + 1) ≃[𝔸]
+    Polynomial 𝔸 𝔸 (Nat.rec 0 (fun k _ ↦ h (n + 1) (k + 1))) :=
+  Polynomial.succ (𝔸 := 𝔸) 𝔸 (λ k ↦ h (n + 1) (k + 1))
+
+theorem ParAtoms.reassocPoly {n : ℕ} (i : ℕ) :
+    ((if · = 1 then h n 0 else 0) +
+      ((λ
+        | 0 => 0
+        | 1 => 0
+        | k + 2 => h n (k + 1)) +
+        λ k ↦ h n (k + 1) * (k + 1))) i =
+    ((if · = (0 : ℕ) then h (n + 1) 0 else 0) +
+      Nat.rec 0 (λ k _ ↦ h (n + 1) (k + 1))) i := by
+  cases i with
+  | zero => simp [h]
+  | succ i =>
+  cases i with
+  | zero => simp [h, mul_comm]
+  | succ i => simp [h, mul_comm]
+
+def ParAtoms.reassoc {n : ℕ} :
+    (_ : Fin (h n 0)) × 𝔸 ⊕
+      (x : (k : ℕ) × Fin (h n (k + 1))) × 𝔸 ^⊗[𝔸] (x.fst + 2) ⊕
+        (x : (k : ℕ) × Fin (h n (k + 1))) × (_ : Fin (x.fst + 1)) × 𝔸 ^⊗[𝔸] x.fst ≃[𝔸]
+    (_ : Fin (h (n + 1) 0)) × PUnit ⊕
+      (x : (k : ℕ) × Fin (h (n + 1) (k + 1))) × 𝔸 ^⊗[𝔸] (x.fst + 1) :=
+  (Sum.mapEquiv reassocLhs₁
+    ((Sum.mapEquiv (𝔸 := 𝔸) reassocLhs₂ reassocLhs₃).trans Polynomial.sum)).trans
+    ((Polynomial.sum.trans ((Polynomial.ext ParAtoms.reassocPoly).trans
+      Polynomial.sum.symm)).trans (Sum.mapEquiv reassocRhs₁ reassocRhs₂).symm)
+
 def ParAtoms.succ {n : ℕ} : ParAtoms 𝔸 n ⅋[𝔸] 𝔸 ≃[𝔸] ParAtoms 𝔸 (n + 1) :=
   Cotensor.commutesSigma.trans
     ((Sigma.linearEquiv (HermiteIndex.equiv n).symm).symm.trans
       (Sigma.commutesSumLeft.trans
         ((Sum.mapEquiv
             (Sigma.mapEquiv (𝔸 := 𝔸) (α := Fin (h n 0))
-              (β := λ x ↦ 𝔸 ^⊗[𝔸] 0 ⅋[𝔸] 𝔸)
-              (γ := λ x ↦ 𝔸)
+              (β := λ _ ↦ 𝔸 ^⊗[𝔸] 0 ⅋[𝔸] 𝔸)
+              (γ := λ _ ↦ 𝔸)
               (λ _ ↦ ParPower.zero)
             )
             (
-              let t := (Sigma.mapEquiv (𝔸 := 𝔸) (α := (k : Fin n) × Fin (h n (↑k + 1)))
+              (Sigma.mapEquiv (𝔸 := 𝔸) (α := (k : ℕ) × Fin (h n (↑k + 1)))
                 (β := λ x ↦ 𝔸 ^⊗[𝔸] (x.1 + 1) ⅋[𝔸] 𝔸)
                 (γ := λ x ↦ 𝔸 ^⊗[𝔸] (x.1 + 2) ⊕ (_ : Fin (x.1 + 1)) × 𝔸 ^⊗[𝔸] x.1)
                 (λ x ↦ ParPower.succ x.1)).trans Sigma.commutesSumRight
-              t
             )).trans
-          (by dsimp [ParAtoms]; sorry))))
+          -- The `symm`s here are to help with the order of type inference.
+          -- The definition of `reassoc` uses expanded definitions
+          -- that we want to infer last.
+          ((Sigma.linearEquiv (HermiteIndex.equiv (n + 1)).symm).symm.trans
+              (Sigma.commutesSumLeft.trans ParAtoms.reassoc.symm)).symm)))
 
 def hermiteSucc {n : ℕ} (f : 𝔸 ^⅋[𝔸] n ≃[𝔸] ParAtoms 𝔸 n) :
     (𝔸 ^⅋[𝔸] n) ⅋[𝔸] 𝔸 ≃[𝔸] ParAtoms 𝔸 (n + 1) :=

@@ -60,6 +60,14 @@ def Sigma.linearEquiv [Infinite 𝔸] {α' : Type*}
   right_inv z := by ext <;> simp
   map_perm' π z := rfl
 
+def Sigma.equiv {γ : α → Type*}
+    (e : (x : α) → β x ≃ γ x) :
+    (x : α) × β x ≃ (x : α) × γ x where
+  toFun x := ⟨x.1, e x.1 x.2⟩
+  invFun x := ⟨x.1, (e x.1).symm x.2⟩
+  left_inv x := by ext <;> simp
+  right_inv x := by ext <;> simp
+
 def Sigma.mapEquiv [Infinite 𝔸] {γ : α → Type*}
     [(x : α) → Nominal 𝔸 (β x)] [(x : α) → Nominal 𝔸 (γ x)]
     (e : (x : α) → β x ≃[𝔸] γ x) :
@@ -97,4 +105,12 @@ def Sigma.commutesSumRight [Infinite 𝔸] {γ : α → Type*}
     | .inr ⟨x, y⟩ => ⟨x, .inr y⟩
   left_inv := by rintro ⟨x, y | y⟩ <;> rfl
   right_inv := by rintro (⟨x, y⟩ | ⟨x, y⟩) <;> rfl
+  map_perm' := by aesop
+
+def Sigma.sigmaSigma {α : Type*} {β : α → Type*} {γ : (x : α) → β x → Type*}
+    [(x : α) → (y : β x) → Nominal 𝔸 (γ x y)] :
+    (x : α) × (y : β x) × γ x y ≃[𝔸]
+    (x : (x : α) × β x) × γ x.1 x.2 where
+  toFun x := ⟨⟨x.1, x.2.1⟩, x.2.2⟩
+  invFun x := ⟨x.1.1, x.1.2, x.2⟩
   map_perm' := by aesop
