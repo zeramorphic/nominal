@@ -175,6 +175,87 @@ def ParPower.equiv : (n : ℕ) → 𝔸 ^⊗[𝔸] n ≃[𝔸] Fin n ↪ 𝔸
         cases i using Fin.cases <;> rfl
     }
 
+def ParPower.succCoreForwardAux (n : ℕ) (x : (_ : Fin (n + 1)) × (Fin n ↪ 𝔸)) :
+    Fin (n + 1) ↪ 𝔸 where
+  toFun := Fin.insertNth x.1 (CInfinite.getNotMem (supp x.2)) x.2
+  inj' := by
+    intro i j h
+    induction i using Fin.succAboveCases x.1 with
+    | x =>
+      induction j using Fin.succAboveCases x.1 with
+      | x => rfl
+      | p j =>
+        have := CInfinite.getNotMem_notMem (supp (𝔸 := 𝔸) x.snd)
+        simp only [finfunSupp_def, Finset.mem_map, Finset.mem_univ, true_and,
+          not_exists] at this
+        simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove] at h
+        cases this j h.symm
+    | p i =>
+      induction j using Fin.succAboveCases x.1 with
+      | x =>
+        have := CInfinite.getNotMem_notMem (supp (𝔸 := 𝔸) x.snd)
+        simp only [finfunSupp_def, Finset.mem_map, Finset.mem_univ, true_and,
+          not_exists] at this
+        simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove] at h
+        cases this i h
+      | p j => simp at h; cases h; rfl
+
+theorem ParPower.succCoreForwardAux_spec (n : ℕ) (x : (_ : Fin (n + 1)) × (Fin n ↪ 𝔸)) :
+    succCoreForwardAux n x x.1 = CInfinite.getNotMem (supp x.2) := by
+  simp [succCoreForwardAux]
+
+theorem ParPower.succCoreForwardAux_spec' (n : ℕ) (x : (_ : Fin (n + 1)) × (Fin n ↪ 𝔸))
+    (i : Fin n) {pf} :
+    succCoreForwardAux n x
+      ((Fin.find (fun i ↦ (succCoreForwardAux n x) i =
+        CInfinite.getNotMem (supp x.2)) pf).succAbove i) =
+    x.2 i := by
+  have := (succCoreForwardAux n x).injective
+    ((Fin.find_spec pf).trans (succCoreForwardAux_spec n x).symm)
+  rw [this]
+  simp only [succCoreForwardAux, Finperm.Embedding.mk_apply, Fin.insertNth_apply_succAbove]
+
+theorem ParPower.succCoreForwardAux_spec'' (n : ℕ)
+    (i : Fin (n + 1)) (f : Fin (n + 1) ↪ 𝔸) {pf} :
+    Cotensor.mk 𝔸 (succCoreForwardAux n ⟨i, ⟨i.removeNth f, pf⟩⟩)
+      (CInfinite.getNotMem (supp (⟨i.removeNth f, pf⟩ : Fin n ↪ 𝔸))) =
+    Cotensor.mk 𝔸 f (f i) := by
+  symm
+  apply Cotensor.sound (Finperm.swap (f i)
+    (CInfinite.getNotMem (supp (⟨i.removeNth f, pf⟩ : Fin n ↪ 𝔸))))
+  · intro a ha
+    have : symmDiff (supp (𝔸 := 𝔸) f) (supp (f i)) = supp f \ supp (f i) := by
+      simp only [supp_name_eq, Finset.symmDiff_def, sup_eq_left, sdiff_le_iff,
+        Finset.singleton_union, Finset.subset_insert, sup_of_le_left, Finset.singleton_subset_iff]
+      simp [finfunSupp_def]
+    rw [this, Finset.mem_sdiff, supp_name_eq, Finset.mem_singleton] at ha
+    apply Finperm.swap_apply_of_ne_of_ne ha.2
+    intro ha'
+    have := CInfinite.getNotMem_notMem (supp (𝔸 := 𝔸) (⟨i.removeNth f, pf⟩ : Fin n ↪ 𝔸))
+    rw [← ha'] at this
+    simp only [finfunSupp_def, Finset.mem_map, Finset.mem_univ, Finperm.Embedding.mk_apply,
+      true_and, not_exists, Fin.removeNth_apply] at this
+    simp only [finfunSupp_def, Finset.mem_map, Finset.mem_univ, true_and] at ha
+    obtain ⟨⟨j, hj₁⟩, hj₂⟩ := ha
+    have hj := ne_of_apply_ne _ (hj₁.trans_ne hj₂)
+    obtain ⟨k, rfl⟩ := Fin.exists_succAbove_eq hj
+    exact this k hj₁
+  · ext j
+    simp only [finfun_perm, Finperm.perm_name_eq, succCoreForwardAux, Function.Embedding.coeFn_mk,
+      Fin.insertNth_removeNth, Finperm.Embedding.mk_apply]
+    by_cases hji : j = i
+    · cases hji
+      simp
+    rw [Function.update_of_ne hji, Finperm.swap_apply_of_ne_of_ne (by simp [hji])]
+    intro hj
+    have := CInfinite.getNotMem_notMem (supp (𝔸 := 𝔸) (⟨i.removeNth f, pf⟩ : Fin n ↪ 𝔸))
+    rw [← hj] at this
+    simp only [finfunSupp_def, Finset.mem_map, Finset.mem_univ, Finperm.Embedding.mk_apply,
+      true_and, not_exists, Fin.removeNth_apply] at this
+    obtain ⟨k, rfl⟩ := Fin.exists_succAbove_eq hji
+    exact this k rfl
+  · simp only [Finperm.perm_name_eq, Finperm.swap_apply_left]
+
 def ParPower.succCoreForward (n : ℕ) :
     (Fin (n + 2) ↪ 𝔸) ⊕ (_ : Fin (n + 1)) × (Fin n ↪ 𝔸) →
     (Fin (n + 1) ↪ 𝔸) ⅋[𝔸] 𝔸 :=
@@ -182,30 +263,9 @@ def ParPower.succCoreForward (n : ℕ) :
     (λ f ↦ Cotensor.mk 𝔸
       (Function.Embedding.trans ⟨Fin.succ, Fin.succ_injective _⟩ f)
       (f 0))
-    (λ x ↦ Cotensor.mk 𝔸 ⟨
-      Fin.insertNth x.1 (CInfinite.getNotMem (supp x.2)) x.2,
-      by
-        intro i j h
-        induction i using Fin.succAboveCases x.1 with
-        | x =>
-          induction j using Fin.succAboveCases x.1 with
-          | x => rfl
-          | p j =>
-            have := CInfinite.getNotMem_notMem (supp (𝔸 := 𝔸) x.snd)
-            simp only [finfunSupp_def, Finset.mem_map, Finset.mem_univ, true_and,
-              not_exists] at this
-            simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove] at h
-            cases this j h.symm
-        | p i =>
-          induction j using Fin.succAboveCases x.1 with
-          | x =>
-            have := CInfinite.getNotMem_notMem (supp (𝔸 := 𝔸) x.snd)
-            simp only [finfunSupp_def, Finset.mem_map, Finset.mem_univ, true_and,
-              not_exists] at this
-            simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove] at h
-            cases this i h
-          | p j => simp at h; cases h; rfl
-    ⟩ (CInfinite.getNotMem (supp x.2)))
+    (λ x ↦ Cotensor.mk 𝔸
+      (succCoreForwardAux n x)
+      (CInfinite.getNotMem (supp x.2)))
 
 def ParPower.succCoreBackward (n : ℕ) :
     (Fin (n + 1) ↪ 𝔸) ⅋[𝔸] 𝔸 →
@@ -269,14 +329,57 @@ def ParPower.succCoreBackward (n : ℕ) :
 
 def ParPower.succCore (n : ℕ) :
     (Fin (n + 1) ↪ 𝔸) ⅋[𝔸] 𝔸 ≃[𝔸]
-    (Fin (n + 2) ↪ 𝔸) ⊕ (_ : Fin (n + 1)) × (Fin n ↪ 𝔸) :=
-  LinearEquiv.symm {
-    toFun := ParPower.succCoreForward n
-    invFun := ParPower.succCoreBackward n
-    left_inv := sorry
-    right_inv := sorry
-    map_perm' := sorry
-  }
+    (Fin (n + 2) ↪ 𝔸) ⊕ (_ : Fin (n + 1)) × (Fin n ↪ 𝔸) where
+  toFun := ParPower.succCoreBackward n
+  invFun := ParPower.succCoreForward n
+  left_inv x := by
+    induction x with | h f x =>
+    simp only [succCoreBackward, Cotensor.lift_mk]
+    split_ifs with h
+    swap; simp [succCoreForward]
+    have := Fin.find_spec h
+    obtain ⟨i, rfl⟩ := h
+    rw [EmbeddingLike.apply_eq_iff_eq] at this
+    simp only [this]
+    generalize_proofs pf₁ pf₂
+    simp only [succCoreForward, Sum.elim_inr]
+    apply succCoreForwardAux_spec''
+  right_inv x := by
+    cases x with
+    | inl x =>
+      simp only [succCoreBackward, succCoreForward, Sum.elim_inl, Cotensor.lift_mk,
+        Function.Embedding.trans_apply, Finperm.Embedding.mk_apply, EmbeddingLike.apply_eq_iff_eq,
+        Fin.succ_ne_zero, exists_const, ↓reduceDIte, Function.Embedding.coe_trans,
+        Function.Embedding.coeFn_mk, Sum.inl.injEq]
+      ext i
+      cases i using Fin.cases <;> simp
+    | inr x =>
+      simp [succCoreBackward, succCoreForward]
+      rw [dite_eq_left (by use x.fst; simp [succCoreForwardAux])]
+      simp only [Sum.inr.injEq]
+      ext
+      · simp
+        generalize_proofs pf₁ pf₂
+        obtain ⟨h₁, h₂⟩ := Nat.find_spec pf₂
+        conv_rhs at h₂ => rw [← succCoreForwardAux_spec n x]
+        have := congr_arg Fin.val ((succCoreForwardAux n x).injective h₂)
+        rw [← this]
+      · rw [heq_eq_eq]
+        ext i
+        simp [Fin.removeNth_apply, succCoreForwardAux_spec']
+  map_perm' π x := by
+    induction x with | h f x =>
+    simp only [succCoreBackward, Cotensor.mk_perm, Finperm.perm_name_eq, Cotensor.lift_mk,
+      finfun_perm, EmbeddingLike.apply_eq_iff_eq]
+    split_ifs with h
+    · simp only [Sum.perm_inr, Sum.inr.injEq, Sigma.ext_iff, Sigma.perm_fst, Sigma.perm_snd,
+      heq_eq_eq, true_and]
+      ext j
+      simp only [Finperm.Embedding.mk_apply, Fin.removeNth_apply,
+        finfun_perm, Finperm.perm_name_eq]
+    · simp only [Sum.perm_inl, Sum.inl.injEq]
+      ext j
+      cases j using Fin.cases <;> simp
 
 def ParPower.succ (n : ℕ) :
     𝔸 ^⊗[𝔸] (n + 1) ⅋[𝔸] 𝔸 ≃[𝔸]
