@@ -188,6 +188,12 @@ protected theorem Finset.supp_name_eq [Infinite 𝔸] :
   ext s : 1
   simp
 
+/-- `Finset 𝔸` is terminal in `Nom_=`. -/
+theorem eq_supp {α : Sort*} [Infinite 𝔸] [Nominal 𝔸 α] (f : α →ₗ[𝔸] Finset 𝔸) :
+    f = supp := by
+  ext x : 1
+  rw [← supp_apply_eq (𝔸 := 𝔸) f x, Finset.supp_name_eq, LinearMap.refl_apply]
+
 @[simp]
 theorem supports_name_iff [Infinite 𝔸] (t : Finset 𝔸) (a : 𝔸) :
     Supports t a ↔ a ∈ t := by

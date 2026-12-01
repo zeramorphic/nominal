@@ -1127,49 +1127,53 @@
         "Nominal/Basic/Support.lean",
         184
     ],
-    "supports_name_iff": [
+    "eq_supp": [
         "Nominal/Basic/Support.lean",
         190
     ],
+    "supports_name_iff": [
+        "Nominal/Basic/Support.lean",
+        196
+    ],
     "Finset.supports_iff": [
         "Nominal/Basic/Support.lean",
-        195
+        201
     ],
     "Support.apply": [
         "Nominal/Basic/Support.lean",
-        205
+        211
     ],
     "Support.mem_apply_iff": [
         "Nominal/Basic/Support.lean",
-        211
+        217
     ],
     "Supports.lift": [
         "Nominal/Basic/Support.lean",
-        219
+        225
     ],
     "Supports.apply_iff": [
         "Nominal/Basic/Support.lean",
-        225
+        231
     ],
     "Support.lift": [
         "Nominal/Basic/Support.lean",
-        231
+        237
     ],
     "Support.mem_lift": [
         "Nominal/Basic/Support.lean",
-        238
+        244
     ],
     "Finsupp.apply": [
         "Nominal/Basic/Support.lean",
-        244
+        250
     ],
     "Finsupp.lift": [
         "Nominal/Basic/Support.lean",
-        251
+        257
     ],
     "Finsupp.liftNominal": [
         "Nominal/Basic/Support.lean",
-        258
+        264
     ],
     "Supports": [
         "Nominal/Basic/Supports.lean",
@@ -3101,67 +3105,67 @@
     ],
     "Pullback": [
         "Nominal/Constructors/Pullback.lean",
-        15
+        17
     ],
     "instMulPermPullback": [
         "Nominal/Constructors/Pullback.lean",
-        21
+        23
     ],
     "Pullback.fst\u2091": [
         "Nominal/Constructors/Pullback.lean",
-        29
+        31
     ],
     "Pullback.fst\u2091_mk": [
         "Nominal/Constructors/Pullback.lean",
-        37
+        39
     ],
     "Pullback.snd\u2091": [
         "Nominal/Constructors/Pullback.lean",
-        44
+        46
     ],
     "Pullback.snd\u2091_mk": [
         "Nominal/Constructors/Pullback.lean",
-        52
+        54
     ],
     "Pullback.prop\u2091": [
         "Nominal/Constructors/Pullback.lean",
-        59
+        61
     ],
     "Pullback.ext\u2091": [
         "Nominal/Constructors/Pullback.lean",
-        65
+        67
     ],
     "Pullback.supports\u2091": [
         "Nominal/Constructors/Pullback.lean",
-        72
+        74
     ],
     "Pullback.fst\u2097": [
         "Nominal/Constructors/Pullback.lean",
-        82
+        84
     ],
     "Pullback.snd\u2097": [
         "Nominal/Constructors/Pullback.lean",
-        97
+        99
     ],
     "Pullback.fst\u2097_mk": [
         "Nominal/Constructors/Pullback.lean",
-        110
+        112
     ],
     "Pullback.snd\u2097_mk": [
         "Nominal/Constructors/Pullback.lean",
-        117
+        119
     ],
     "Pullback.prop\u2097": [
         "Nominal/Constructors/Pullback.lean",
-        124
+        126
     ],
     "Pullback.ext\u2097": [
         "Nominal/Constructors/Pullback.lean",
-        130
+        132
     ],
     "instNominalPullbackOfInfinite": [
         "Nominal/Constructors/Pullback.lean",
-        137
+        139
     ],
     "instMulPermSigma": [
         "Nominal/Constructors/Sigma.lean",
