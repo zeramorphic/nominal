@@ -1,0 +1,3970 @@
+{
+    "Equivariant": [
+        "Nominal/Basic/Equivariant.lean",
+        12
+    ],
+    "Equivariant.finsupp": [
+        "Nominal/Basic/Equivariant.lean",
+        17
+    ],
+    "Equivariant.apply": [
+        "Nominal/Basic/Equivariant.lean",
+        24
+    ],
+    "Equivariant.supports": [
+        "Nominal/Basic/Equivariant.lean",
+        31
+    ],
+    "Equivariant.supp_eq_empty": [
+        "Nominal/Basic/Equivariant.lean",
+        36
+    ],
+    "Equivariant.of_supp_eq_empty": [
+        "Nominal/Basic/Equivariant.lean",
+        43
+    ],
+    "equivariant_iff": [
+        "Nominal/Basic/Equivariant.lean",
+        51
+    ],
+    "Finperm": [
+        "Nominal/Basic/Finperm.lean",
+        11
+    ],
+    "Finperm.ext'": [
+        "Nominal/Basic/Finperm.lean",
+        19
+    ],
+    "Finperm.instEquivLike": [
+        "Nominal/Basic/Finperm.lean",
+        28
+    ],
+    "Finperm.mem_support_iff": [
+        "Nominal/Basic/Finperm.lean",
+        35
+    ],
+    "Finperm.ext": [
+        "Nominal/Basic/Finperm.lean",
+        38
+    ],
+    "Finperm.toEquiv_apply": [
+        "Nominal/Basic/Finperm.lean",
+        42
+    ],
+    "Finperm.toEquiv_symm": [
+        "Nominal/Basic/Finperm.lean",
+        47
+    ],
+    "Finperm.ofSubset": [
+        "Nominal/Basic/Finperm.lean",
+        52
+    ],
+    "Finperm.ofSubset_support_subset": [
+        "Nominal/Basic/Finperm.lean",
+        58
+    ],
+    "Finperm.refl": [
+        "Nominal/Basic/Finperm.lean",
+        63
+    ],
+    "Finperm.symm": [
+        "Nominal/Basic/Finperm.lean",
+        69
+    ],
+    "Finperm.trans": [
+        "Nominal/Basic/Finperm.lean",
+        77
+    ],
+    "Finperm.instGroupOfDecidableEq": [
+        "Nominal/Basic/Finperm.lean",
+        86
+    ],
+    "Finperm.one_apply": [
+        "Nominal/Basic/Finperm.lean",
+        98
+    ],
+    "Finperm.mul_apply": [
+        "Nominal/Basic/Finperm.lean",
+        102
+    ],
+    "Finperm.coe_one": [
+        "Nominal/Basic/Finperm.lean",
+        106
+    ],
+    "Finperm.coe_mul": [
+        "Nominal/Basic/Finperm.lean",
+        111
+    ],
+    "Finperm.one_support": [
+        "Nominal/Basic/Finperm.lean",
+        116
+    ],
+    "Finperm.mul_support_subset": [
+        "Nominal/Basic/Finperm.lean",
+        121
+    ],
+    "Finperm.inv_apply_self": [
+        "Nominal/Basic/Finperm.lean",
+        130
+    ],
+    "Finperm.apply_inv_self": [
+        "Nominal/Basic/Finperm.lean",
+        135
+    ],
+    "Finperm.inv_apply_eq_iff_eq": [
+        "Nominal/Basic/Finperm.lean",
+        140
+    ],
+    "Finperm.inv_support": [
+        "Nominal/Basic/Finperm.lean",
+        144
+    ],
+    "Finperm.mk_apply": [
+        "Nominal/Basic/Finperm.lean",
+        149
+    ],
+    "Finperm.mk_inv_apply": [
+        "Nominal/Basic/Finperm.lean",
+        154
+    ],
+    "Finperm.copy": [
+        "Nominal/Basic/Finperm.lean",
+        160
+    ],
+    "Finperm.coe_copy": [
+        "Nominal/Basic/Finperm.lean",
+        171
+    ],
+    "Finperm.swap": [
+        "Nominal/Basic/Finperm.lean",
+        177
+    ],
+    "Finperm.swap_apply_def": [
+        "Nominal/Basic/Finperm.lean",
+        182
+    ],
+    "Finperm.swap_apply_left": [
+        "Nominal/Basic/Finperm.lean",
+        186
+    ],
+    "Finperm.swap_apply_right": [
+        "Nominal/Basic/Finperm.lean",
+        191
+    ],
+    "Finperm.swap_apply_of_ne_of_ne": [
+        "Nominal/Basic/Finperm.lean",
+        196
+    ],
+    "Finperm.swap_self": [
+        "Nominal/Basic/Finperm.lean",
+        201
+    ],
+    "Finperm.swap_comm": [
+        "Nominal/Basic/Finperm.lean",
+        208
+    ],
+    "Finperm.swap_swap": [
+        "Nominal/Basic/Finperm.lean",
+        214
+    ],
+    "Finperm.swap_swap_apply": [
+        "Nominal/Basic/Finperm.lean",
+        221
+    ],
+    "Finperm.swap_inv": [
+        "Nominal/Basic/Finperm.lean",
+        226
+    ],
+    "Finperm.swap_triple": [
+        "Nominal/Basic/Finperm.lean",
+        231
+    ],
+    "Finperm.swap_triple'": [
+        "Nominal/Basic/Finperm.lean",
+        237
+    ],
+    "Finperm.swap_pair": [
+        "Nominal/Basic/Finperm.lean",
+        243
+    ],
+    "Finperm.remove": [
+        "Nominal/Basic/Finperm.lean",
+        247
+    ],
+    "Finperm.remove_apply": [
+        "Nominal/Basic/Finperm.lean",
+        258
+    ],
+    "Finperm.remove_mul_eq": [
+        "Nominal/Basic/Finperm.lean",
+        262
+    ],
+    "Finperm.remove_support_subset": [
+        "Nominal/Basic/Finperm.lean",
+        267
+    ],
+    "Finperm.notMem_remove_support": [
+        "Nominal/Basic/Finperm.lean",
+        271
+    ],
+    "Finperm.remove_support_ssubset": [
+        "Nominal/Basic/Finperm.lean",
+        276
+    ],
+    "Finperm.swap_induction_right": [
+        "Nominal/Basic/Finperm.lean",
+        284
+    ],
+    "Finperm.swap_induction_left": [
+        "Nominal/Basic/Finperm.lean",
+        308
+    ],
+    "Finperm.mul_swap": [
+        "Nominal/Basic/Finperm.lean",
+        319
+    ],
+    "Finperm.swap_mul": [
+        "Nominal/Basic/Finperm.lean",
+        335
+    ],
+    "Finperm.toPerm": [
+        "Nominal/Basic/Finperm.lean",
+        339
+    ],
+    "Finperm.toPerm_apply": [
+        "Nominal/Basic/Finperm.lean",
+        350
+    ],
+    "Finperm.swapsFun": [
+        "Nominal/Basic/Finperm.lean",
+        360
+    ],
+    "Finperm.swapsFun_involutive": [
+        "Nominal/Basic/Finperm.lean",
+        368
+    ],
+    "Finperm.swaps": [
+        "Nominal/Basic/Finperm.lean",
+        382
+    ],
+    "Finperm.swaps_inv": [
+        "Nominal/Basic/Finperm.lean",
+        405
+    ],
+    "Finperm.swaps_support": [
+        "Nominal/Basic/Finperm.lean",
+        410
+    ],
+    "Finperm.swaps_swaps": [
+        "Nominal/Basic/Finperm.lean",
+        415
+    ],
+    "Finperm.swaps_eq_of_mem\u2081": [
+        "Nominal/Basic/Finperm.lean",
+        421
+    ],
+    "Finperm.swaps_eq_of_mem\u2082": [
+        "Nominal/Basic/Finperm.lean",
+        427
+    ],
+    "Finperm.swaps_eq_of_notMem": [
+        "Nominal/Basic/Finperm.lean",
+        434
+    ],
+    "Finperm.Embedding.mk_apply": [
+        "Nominal/Basic/Finperm.lean",
+        440
+    ],
+    "Finperm.Equiv.mk_apply": [
+        "Nominal/Basic/Finperm.lean",
+        445
+    ],
+    "Fresh": [
+        "Nominal/Basic/Fresh.lean",
+        12
+    ],
+    "\u00abterm_#[_]_\u00bb": [
+        "Nominal/Basic/Fresh.lean",
+        20
+    ],
+    "fresh_def": [
+        "Nominal/Basic/Fresh.lean",
+        24
+    ],
+    "Nominal.fresh_iff": [
+        "Nominal/Basic/Fresh.lean",
+        28
+    ],
+    "Fresh.perm": [
+        "Nominal/Basic/Fresh.lean",
+        39
+    ],
+    "Fresh.of_perm": [
+        "Nominal/Basic/Fresh.lean",
+        47
+    ],
+    "Fresh.perm_iff": [
+        "Nominal/Basic/Fresh.lean",
+        51
+    ],
+    "Fresh.perm_left_iff": [
+        "Nominal/Basic/Fresh.lean",
+        55
+    ],
+    "Fresh.perm_right_iff": [
+        "Nominal/Basic/Fresh.lean",
+        59
+    ],
+    "Fresh.apply_left": [
+        "Nominal/Basic/Fresh.lean",
+        63
+    ],
+    "Fresh.apply_right": [
+        "Nominal/Basic/Fresh.lean",
+        71
+    ],
+    "Fresh.lift_left": [
+        "Nominal/Basic/Fresh.lean",
+        79
+    ],
+    "Fresh.lift_right": [
+        "Nominal/Basic/Fresh.lean",
+        87
+    ],
+    "Fresh.symm": [
+        "Nominal/Basic/Fresh.lean",
+        95
+    ],
+    "Fresh.symm_iff": [
+        "Nominal/Basic/Fresh.lean",
+        101
+    ],
+    "Finset.empty_fresh": [
+        "Nominal/Basic/Fresh.lean",
+        105
+    ],
+    "Finset.fresh_empty": [
+        "Nominal/Basic/Fresh.lean",
+        112
+    ],
+    "HasPerm": [
+        "Nominal/Basic/HasPerm.lean",
+        11
+    ],
+    "\u00abterm_\u2b1d_\u00bb": [
+        "Nominal/Basic/HasPerm.lean",
+        18
+    ],
+    "\u00ab_aux_Nominal_Basic_HasPerm___macroRules_term_\u2b1d__2\u00bb": [
+        "Nominal/Basic/HasPerm.lean",
+        23
+    ],
+    "MulPerm": [
+        "Nominal/Basic/HasPerm.lean",
+        25
+    ],
+    "MulPerm.injective": [
+        "Nominal/Basic/HasPerm.lean",
+        35
+    ],
+    "perm_left_cancel_iff": [
+        "Nominal/Basic/HasPerm.lean",
+        42
+    ],
+    "inv_perm_perm": [
+        "Nominal/Basic/HasPerm.lean",
+        47
+    ],
+    "perm_inv_perm": [
+        "Nominal/Basic/HasPerm.lean",
+        54
+    ],
+    "perm_eq_iff_eq_inv_perm": [
+        "Nominal/Basic/HasPerm.lean",
+        61
+    ],
+    "inv_perm_eq_iff": [
+        "Nominal/Basic/HasPerm.lean",
+        65
+    ],
+    "Finset.computeEquivFin": [
+        "Nominal/Basic/Homogeneity.lean",
+        23
+    ],
+    "Finset.sdiff_card_eq_sdiff_card": [
+        "Nominal/Basic/Homogeneity.lean",
+        40
+    ],
+    "Finperm.diffEquiv": [
+        "Nominal/Basic/Homogeneity.lean",
+        45
+    ],
+    "Finperm.diffEquiv_symm": [
+        "Nominal/Basic/Homogeneity.lean",
+        50
+    ],
+    "Finperm.ofEquivMap": [
+        "Nominal/Basic/Homogeneity.lean",
+        56
+    ],
+    "Finperm.ofEquivMap_symm": [
+        "Nominal/Basic/Homogeneity.lean",
+        64
+    ],
+    "Finperm.ofEquiv": [
+        "Nominal/Basic/Homogeneity.lean",
+        76
+    ],
+    "Finperm.ofEquiv_apply_of_mem": [
+        "Nominal/Basic/Homogeneity.lean",
+        89
+    ],
+    "Finperm.ofEquiv_apply_of_not_mem": [
+        "Nominal/Basic/Homogeneity.lean",
+        94
+    ],
+    "Finperm.ofEquiv_inv": [
+        "Nominal/Basic/Homogeneity.lean",
+        99
+    ],
+    "Function.Embedding.toEquivRangeFinset_aux": [
+        "Nominal/Basic/Homogeneity.lean",
+        105
+    ],
+    "Function.Embedding.toEquivRangeFinset": [
+        "Nominal/Basic/Homogeneity.lean",
+        119
+    ],
+    "Finperm.ofInj": [
+        "Nominal/Basic/Homogeneity.lean",
+        134
+    ],
+    "Finperm.ofInj_apply_of_mem": [
+        "Nominal/Basic/Homogeneity.lean",
+        139
+    ],
+    "Finperm.ofInj_apply_of_not_mem": [
+        "Nominal/Basic/Homogeneity.lean",
+        145
+    ],
+    "Finperm.combine": [
+        "Nominal/Basic/Homogeneity.lean",
+        151
+    ],
+    "Finperm.combine_apply_of_mem\u2081": [
+        "Nominal/Basic/Homogeneity.lean",
+        180
+    ],
+    "Finperm.combine_apply_of_mem\u2082": [
+        "Nominal/Basic/Homogeneity.lean",
+        188
+    ],
+    "Finperm.combine_apply_of_notMem": [
+        "Nominal/Basic/Homogeneity.lean",
+        198
+    ],
+    "nonempty_linearOrder": [
+        "Nominal/Basic/Homogeneity.lean",
+        208
+    ],
+    "Finperm.exists_of_equiv": [
+        "Nominal/Basic/Homogeneity.lean",
+        223
+    ],
+    "Finperm.exists_of_inj": [
+        "Nominal/Basic/Homogeneity.lean",
+        231
+    ],
+    "Finperm.exists_combine": [
+        "Nominal/Basic/Homogeneity.lean",
+        240
+    ],
+    "CInfinite": [
+        "Nominal/Basic/Homogeneity.lean",
+        257
+    ],
+    "nonempty_cInfinite": [
+        "Nominal/Basic/Homogeneity.lean",
+        262
+    ],
+    "instInfinite_nominal": [
+        "Nominal/Basic/Homogeneity.lean",
+        270
+    ],
+    "CInfinite.stream": [
+        "Nominal/Basic/Homogeneity.lean",
+        276
+    ],
+    "CInfinite.stream_notMem": [
+        "Nominal/Basic/Homogeneity.lean",
+        281
+    ],
+    "CInfinite.stream_injective": [
+        "Nominal/Basic/Homogeneity.lean",
+        287
+    ],
+    "CInfinite.freshen": [
+        "Nominal/Basic/Homogeneity.lean",
+        301
+    ],
+    "CInfinite.freshenEquiv": [
+        "Nominal/Basic/Homogeneity.lean",
+        305
+    ],
+    "CInfinite.freshen_disjoint": [
+        "Nominal/Basic/Homogeneity.lean",
+        310
+    ],
+    "Finperm.freshen": [
+        "Nominal/Basic/Homogeneity.lean",
+        318
+    ],
+    "Finperm.freshen_notMem_of_mem": [
+        "Nominal/Basic/Homogeneity.lean",
+        323
+    ],
+    "Finperm.freshen_apply_of_not_mem": [
+        "Nominal/Basic/Homogeneity.lean",
+        332
+    ],
+    "EquivariantMap": [
+        "Nominal/Basic/Map.lean",
+        14
+    ],
+    "_aux_Nominal_Basic_Map___macroRules_EquivariantMapNotation_1": [
+        "Nominal/Basic/Map.lean",
+        21
+    ],
+    "LinearMap": [
+        "Nominal/Basic/Map.lean",
+        23
+    ],
+    "_aux_Nominal_Basic_Map___macroRules_LinearMapNotation_1": [
+        "Nominal/Basic/Map.lean",
+        29
+    ],
+    "LinearEquiv": [
+        "Nominal/Basic/Map.lean",
+        31
+    ],
+    "_aux_Nominal_Basic_Map___macroRules_LinearEquivNotation_1": [
+        "Nominal/Basic/Map.lean",
+        33
+    ],
+    "EquivariantClass": [
+        "Nominal/Basic/Map.lean",
+        35
+    ],
+    "LinearClass": [
+        "Nominal/Basic/Map.lean",
+        44
+    ],
+    "instEquivariantClassEquivariantMap": [
+        "Nominal/Basic/Map.lean",
+        56
+    ],
+    "EquivariantMap.ext": [
+        "Nominal/Basic/Map.lean",
+        62
+    ],
+    "EquivariantMap.mk_map": [
+        "Nominal/Basic/Map.lean",
+        68
+    ],
+    "instLinearClassLinearMap": [
+        "Nominal/Basic/Map.lean",
+        74
+    ],
+    "LinearMap.ext": [
+        "Nominal/Basic/Map.lean",
+        84
+    ],
+    "LinearMap.mk_map": [
+        "Nominal/Basic/Map.lean",
+        90
+    ],
+    "LinearMap.toEquivariantMap_apply": [
+        "Nominal/Basic/Map.lean",
+        97
+    ],
+    "Supports.apply": [
+        "Nominal/Basic/Map.lean",
+        103
+    ],
+    "instEquivLikeLinearEquiv": [
+        "Nominal/Basic/Map.lean",
+        109
+    ],
+    "instEquivariantClassLinearEquiv": [
+        "Nominal/Basic/Map.lean",
+        119
+    ],
+    "LinearEquiv.refl": [
+        "Nominal/Basic/Map.lean",
+        123
+    ],
+    "LinearEquiv.refl_apply": [
+        "Nominal/Basic/Map.lean",
+        131
+    ],
+    "LinearEquiv.mk_apply": [
+        "Nominal/Basic/Map.lean",
+        137
+    ],
+    "LinearEquiv.symm": [
+        "Nominal/Basic/Map.lean",
+        143
+    ],
+    "LinearEquiv.refl_symm": [
+        "Nominal/Basic/Map.lean",
+        154
+    ],
+    "LinearEquiv.toFun_eq_coe": [
+        "Nominal/Basic/Map.lean",
+        160
+    ],
+    "LinearEquiv.invFun_eq_symm_coe": [
+        "Nominal/Basic/Map.lean",
+        166
+    ],
+    "LinearEquiv.symm_apply_apply": [
+        "Nominal/Basic/Map.lean",
+        172
+    ],
+    "LinearEquiv.apply_symm_apply": [
+        "Nominal/Basic/Map.lean",
+        178
+    ],
+    "LinearEquiv.trans": [
+        "Nominal/Basic/Map.lean",
+        183
+    ],
+    "instLinearClassLinearEquiv": [
+        "Nominal/Basic/Map.lean",
+        192
+    ],
+    "LinearEquiv.toLinearMap": [
+        "Nominal/Basic/Map.lean",
+        197
+    ],
+    "LinearEquiv.toEquivariantMap_apply": [
+        "Nominal/Basic/Map.lean",
+        203
+    ],
+    "LinearEquiv.toLinearMap_apply": [
+        "Nominal/Basic/Map.lean",
+        209
+    ],
+    "EquivariantMap.refl": [
+        "Nominal/Basic/Map.lean",
+        218
+    ],
+    "EquivariantMap.refl_apply": [
+        "Nominal/Basic/Map.lean",
+        224
+    ],
+    "EquivariantClass.trans": [
+        "Nominal/Basic/Map.lean",
+        229
+    ],
+    "EquivariantClass.trans_apply": [
+        "Nominal/Basic/Map.lean",
+        237
+    ],
+    "EquivariantMap.trans": [
+        "Nominal/Basic/Map.lean",
+        244
+    ],
+    "EquivariantMap.trans_def": [
+        "Nominal/Basic/Map.lean",
+        250
+    ],
+    "LinearMap.refl": [
+        "Nominal/Basic/Map.lean",
+        256
+    ],
+    "LinearMap.refl_apply": [
+        "Nominal/Basic/Map.lean",
+        262
+    ],
+    "LinearClass.trans": [
+        "Nominal/Basic/Map.lean",
+        267
+    ],
+    "LinearClass.trans_apply": [
+        "Nominal/Basic/Map.lean",
+        276
+    ],
+    "LinearClass.trans_symm": [
+        "Nominal/Basic/Map.lean",
+        284
+    ],
+    "LinearClass.symm_trans": [
+        "Nominal/Basic/Map.lean",
+        291
+    ],
+    "LinearMap.trans": [
+        "Nominal/Basic/Map.lean",
+        297
+    ],
+    "LinearMap.trans_def": [
+        "Nominal/Basic/Map.lean",
+        303
+    ],
+    "Support": [
+        "Nominal/Basic/Nominal.lean",
+        10
+    ],
+    "instPartialOrderSupport": [
+        "Nominal/Basic/Nominal.lean",
+        15
+    ],
+    "instSemilatticeSupSupport": [
+        "Nominal/Basic/Nominal.lean",
+        21
+    ],
+    "instLatticeSupportOfInfinite": [
+        "Nominal/Basic/Nominal.lean",
+        27
+    ],
+    "Finsupp": [
+        "Nominal/Basic/Nominal.lean",
+        33
+    ],
+    "Finsupp.ext": [
+        "Nominal/Basic/Nominal.lean",
+        41
+    ],
+    "instSetLikeSupport": [
+        "Nominal/Basic/Nominal.lean",
+        49
+    ],
+    "Support.mem_mk": [
+        "Nominal/Basic/Nominal.lean",
+        53
+    ],
+    "Support.mem_supp": [
+        "Nominal/Basic/Nominal.lean",
+        58
+    ],
+    "Support.mem_inf": [
+        "Nominal/Basic/Nominal.lean",
+        63
+    ],
+    "instSetLikeFinsupp": [
+        "Nominal/Basic/Nominal.lean",
+        68
+    ],
+    "Finsupp.mem_mk": [
+        "Nominal/Basic/Nominal.lean",
+        72
+    ],
+    "Finsupp.mem_supp": [
+        "Nominal/Basic/Nominal.lean",
+        77
+    ],
+    "Finsupp.mem_toSupport": [
+        "Nominal/Basic/Nominal.lean",
+        82
+    ],
+    "commInter": [
+        "Nominal/Basic/Nominal.lean",
+        91
+    ],
+    "Finset.le_fold_inter": [
+        "Nominal/Basic/Nominal.lean",
+        94
+    ],
+    "Finset.fold_inter_le": [
+        "Nominal/Basic/Nominal.lean",
+        100
+    ],
+    "Support.exists_finsupp": [
+        "Nominal/Basic/Nominal.lean",
+        114
+    ],
+    "Nominal": [
+        "Nominal/Basic/Nominal.lean",
+        140
+    ],
+    "Finsupp.mem_supp_iff": [
+        "Nominal/Basic/Nominal.lean",
+        149
+    ],
+    "Finsupp.mem_supp_iff_names_infinite": [
+        "Nominal/Basic/Nominal.lean",
+        158
+    ],
+    "Finsupp.swap_perm_eq_of_swap_perm_eq": [
+        "Nominal/Basic/Nominal.lean",
+        187
+    ],
+    "Finsupp.swap_perm_injOn": [
+        "Nominal/Basic/Nominal.lean",
+        195
+    ],
+    "Finsupp.mem_supp_iff_range_infinite": [
+        "Nominal/Basic/Nominal.lean",
+        206
+    ],
+    "Support.mem_supp_iff_range_infinite": [
+        "Nominal/Basic/Nominal.lean",
+        226
+    ],
+    "instMulPerm": [
+        "Nominal/Basic/Nominal.lean",
+        237
+    ],
+    "Finperm.perm_name_eq": [
+        "Nominal/Basic/Nominal.lean",
+        242
+    ],
+    "instNominalOfInfinite": [
+        "Nominal/Basic/Nominal.lean",
+        247
+    ],
+    "instMulPermFinset": [
+        "Nominal/Basic/Nominal.lean",
+        263
+    ],
+    "Finset.mem_perm": [
+        "Nominal/Basic/Nominal.lean",
+        268
+    ],
+    "Finset.perm_card": [
+        "Nominal/Basic/Nominal.lean",
+        274
+    ],
+    "Finset.support": [
+        "Nominal/Basic/Nominal.lean",
+        288
+    ],
+    "Finset.finsupp": [
+        "Nominal/Basic/Nominal.lean",
+        310
+    ],
+    "instNominalFinsetOfInfinite": [
+        "Nominal/Basic/Nominal.lean",
+        330
+    ],
+    "Finset.perm_inter": [
+        "Nominal/Basic/Nominal.lean",
+        333
+    ],
+    "Finset.perm_symmDiff": [
+        "Nominal/Basic/Nominal.lean",
+        338
+    ],
+    "Finset.mem_symmDiff_perm": [
+        "Nominal/Basic/Nominal.lean",
+        344
+    ],
+    "Resourced": [
+        "Nominal/Basic/Resource.lean",
+        15
+    ],
+    "Resourced.supports": [
+        "Nominal/Basic/Resource.lean",
+        22
+    ],
+    "Resourced.res\u2091": [
+        "Nominal/Basic/Resource.lean",
+        27
+    ],
+    "Resourced.nominal": [
+        "Nominal/Basic/Resource.lean",
+        31
+    ],
+    "Nominal.resourced": [
+        "Nominal/Basic/Resource.lean",
+        42
+    ],
+    "Restrict": [
+        "Nominal/Basic/Restrict.lean",
+        13
+    ],
+    "Restrict.map": [
+        "Nominal/Basic/Restrict.lean",
+        19
+    ],
+    "CorestrictR": [
+        "Nominal/Basic/Restrict.lean",
+        24
+    ],
+    "CorestrictR.ext'": [
+        "Nominal/Basic/Restrict.lean",
+        29
+    ],
+    "instMulPermCorestrictR": [
+        "Nominal/Basic/Restrict.lean",
+        41
+    ],
+    "CorestrictR.supp''": [
+        "Nominal/Basic/Restrict.lean",
+        59
+    ],
+    "instNominalCorestrictR": [
+        "Nominal/Basic/Restrict.lean",
+        75
+    ],
+    "CorestrictR.get": [
+        "Nominal/Basic/Restrict.lean",
+        78
+    ],
+    "CorestrictR.supp_mk": [
+        "Nominal/Basic/Restrict.lean",
+        82
+    ],
+    "CorestrictR.get_mk": [
+        "Nominal/Basic/Restrict.lean",
+        88
+    ],
+    "CorestrictR.ext": [
+        "Nominal/Basic/Restrict.lean",
+        94
+    ],
+    "CorestrictR.map": [
+        "Nominal/Basic/Restrict.lean",
+        101
+    ],
+    "CorestrictR.map_get": [
+        "Nominal/Basic/Restrict.lean",
+        110
+    ],
+    "CorestrictR.unit": [
+        "Nominal/Basic/Restrict.lean",
+        116
+    ],
+    "CorestrictR.unit_get": [
+        "Nominal/Basic/Restrict.lean",
+        131
+    ],
+    "CorestrictR.unit_naturality": [
+        "Nominal/Basic/Restrict.lean",
+        137
+    ],
+    "CorestrictR.counit": [
+        "Nominal/Basic/Restrict.lean",
+        146
+    ],
+    "CorestrictR.counit_naturality": [
+        "Nominal/Basic/Restrict.lean",
+        150
+    ],
+    "CorestrictR.left_triangle": [
+        "Nominal/Basic/Restrict.lean",
+        155
+    ],
+    "CorestrictR.right_triangle": [
+        "Nominal/Basic/Restrict.lean",
+        162
+    ],
+    "CorestrictL": [
+        "Nominal/Basic/Restrict.lean",
+        175
+    ],
+    "CorestrictL.ext'": [
+        "Nominal/Basic/Restrict.lean",
+        181
+    ],
+    "instMulPermCorestrictL": [
+        "Nominal/Basic/Restrict.lean",
+        197
+    ],
+    "CorestrictL.supp''": [
+        "Nominal/Basic/Restrict.lean",
+        214
+    ],
+    "instNominalCorestrictL": [
+        "Nominal/Basic/Restrict.lean",
+        232
+    ],
+    "CorestrictL.perm_val": [
+        "Nominal/Basic/Restrict.lean",
+        236
+    ],
+    "CorestrictL.e": [
+        "Nominal/Basic/Restrict.lean",
+        241
+    ],
+    "CorestrictL.ext": [
+        "Nominal/Basic/Restrict.lean",
+        245
+    ],
+    "CorestrictL.map": [
+        "Nominal/Basic/Restrict.lean",
+        253
+    ],
+    "CorestrictL.unit": [
+        "Nominal/Basic/Restrict.lean",
+        266
+    ],
+    "CorestrictL.counit": [
+        "Nominal/Basic/Restrict.lean",
+        274
+    ],
+    "CorestrictL.counit_naturality": [
+        "Nominal/Basic/Restrict.lean",
+        291
+    ],
+    "CorestrictL.left_triangle": [
+        "Nominal/Basic/Restrict.lean",
+        300
+    ],
+    "CorestrictL.right_triangle": [
+        "Nominal/Basic/Restrict.lean",
+        316
+    ],
+    "Support.cast": [
+        "Nominal/Basic/Support.lean",
+        12
+    ],
+    "Support.mem_cast": [
+        "Nominal/Basic/Support.lean",
+        18
+    ],
+    "Support.change": [
+        "Nominal/Basic/Support.lean",
+        23
+    ],
+    "Support.mem_change": [
+        "Nominal/Basic/Support.lean",
+        29
+    ],
+    "Finsupp.change": [
+        "Nominal/Basic/Support.lean",
+        34
+    ],
+    "Finsupp.mem_change": [
+        "Nominal/Basic/Support.lean",
+        41
+    ],
+    "Supports.perm": [
+        "Nominal/Basic/Support.lean",
+        46
+    ],
+    "Supports.unperm_iff": [
+        "Nominal/Basic/Support.lean",
+        53
+    ],
+    "Support.perm": [
+        "Nominal/Basic/Support.lean",
+        57
+    ],
+    "Support.mem_perm": [
+        "Nominal/Basic/Support.lean",
+        63
+    ],
+    "Support.unperm": [
+        "Nominal/Basic/Support.lean",
+        69
+    ],
+    "Finsupp.perm": [
+        "Nominal/Basic/Support.lean",
+        74
+    ],
+    "supp": [
+        "Nominal/Basic/Support.lean",
+        84
+    ],
+    "supp_supports": [
+        "Nominal/Basic/Support.lean",
+        100
+    ],
+    "supp_subset": [
+        "Nominal/Basic/Support.lean",
+        104
+    ],
+    "supports_iff": [
+        "Nominal/Basic/Support.lean",
+        108
+    ],
+    "instInhabitedSupportOfInfinite": [
+        "Nominal/Basic/Support.lean",
+        113
+    ],
+    "Nominal.support_nonempty": [
+        "Nominal/Basic/Support.lean",
+        116
+    ],
+    "LinearMap.mkOfSuppSubset": [
+        "Nominal/Basic/Support.lean",
+        121
+    ],
+    "LinearMap.mkOfSuppEq": [
+        "Nominal/Basic/Support.lean",
+        130
+    ],
+    "LinearMap.mkOfSuppEq_map": [
+        "Nominal/Basic/Support.lean",
+        139
+    ],
+    "supp_apply_subset": [
+        "Nominal/Basic/Support.lean",
+        145
+    ],
+    "supp_apply_eq": [
+        "Nominal/Basic/Support.lean",
+        150
+    ],
+    "supp_name_eq": [
+        "Nominal/Basic/Support.lean",
+        158
+    ],
+    "Finset.supp_eq": [
+        "Nominal/Basic/Support.lean",
+        163
+    ],
+    "Finset.biUnion_supp_name": [
+        "Nominal/Basic/Support.lean",
+        169
+    ],
+    "Finset.supp_name_eq": [
+        "Nominal/Basic/Support.lean",
+        174
+    ],
+    "supports_name_iff": [
+        "Nominal/Basic/Support.lean",
+        180
+    ],
+    "Finset.supports_iff": [
+        "Nominal/Basic/Support.lean",
+        185
+    ],
+    "Support.apply": [
+        "Nominal/Basic/Support.lean",
+        195
+    ],
+    "Support.mem_apply_iff": [
+        "Nominal/Basic/Support.lean",
+        201
+    ],
+    "Supports.lift": [
+        "Nominal/Basic/Support.lean",
+        209
+    ],
+    "Supports.apply_iff": [
+        "Nominal/Basic/Support.lean",
+        215
+    ],
+    "Support.lift": [
+        "Nominal/Basic/Support.lean",
+        221
+    ],
+    "Support.mem_lift": [
+        "Nominal/Basic/Support.lean",
+        228
+    ],
+    "Finsupp.apply": [
+        "Nominal/Basic/Support.lean",
+        234
+    ],
+    "Finsupp.lift": [
+        "Nominal/Basic/Support.lean",
+        241
+    ],
+    "Finsupp.liftNominal": [
+        "Nominal/Basic/Support.lean",
+        248
+    ],
+    "Supports": [
+        "Nominal/Basic/Supports.lean",
+        10
+    ],
+    "Supports.perm_eq_perm": [
+        "Nominal/Basic/Supports.lean",
+        16
+    ],
+    "Supports.mono": [
+        "Nominal/Basic/Supports.lean",
+        26
+    ],
+    "Finperm.supports_iff'": [
+        "Nominal/Basic/Supports.lean",
+        30
+    ],
+    "Finperm.supports_iff": [
+        "Nominal/Basic/Supports.lean",
+        64
+    ],
+    "Supports.inter": [
+        "Nominal/Basic/Supports.lean",
+        76
+    ],
+    "Cart.ofNominal": [
+        "Nominal/Category/CartesianMonoidal.lean",
+        23
+    ],
+    "instCoeSortCartNominalCatType": [
+        "Nominal/Category/CartesianMonoidal.lean",
+        27
+    ],
+    "instNominalCarrierOfCartNominalCat": [
+        "Nominal/Category/CartesianMonoidal.lean",
+        30
+    ],
+    "NominalCat.instCartesianMonoidalCategory": [
+        "Nominal/Category/CartesianMonoidal.lean",
+        33
+    ],
+    "Cart.NominalCat.tensorObj": [
+        "Nominal/Category/CartesianMonoidal.lean",
+        58
+    ],
+    "Cart.NominalCat.tensorUnit": [
+        "Nominal/Category/CartesianMonoidal.lean",
+        63
+    ],
+    "FinpermBij'": [
+        "Nominal/Category/FinBij.lean",
+        11
+    ],
+    "FinpermBij'.setoid": [
+        "Nominal/Category/FinBij.lean",
+        18
+    ],
+    "FinpermBij": [
+        "Nominal/Category/FinBij.lean",
+        22
+    ],
+    "FinpermBij.mk": [
+        "Nominal/Category/FinBij.lean",
+        25
+    ],
+    "FinpermBij.apply": [
+        "Nominal/Category/FinBij.lean",
+        28
+    ],
+    "FinpermBij.apply_mk": [
+        "Nominal/Category/FinBij.lean",
+        31
+    ],
+    "FinpermBij.apply_mem": [
+        "Nominal/Category/FinBij.lean",
+        36
+    ],
+    "FinpermBij.ext": [
+        "Nominal/Category/FinBij.lean",
+        44
+    ],
+    "FinpermBij.refl": [
+        "Nominal/Category/FinBij.lean",
+        51
+    ],
+    "FinpermBij.refl_apply": [
+        "Nominal/Category/FinBij.lean",
+        54
+    ],
+    "FinpermBij.symm": [
+        "Nominal/Category/FinBij.lean",
+        59
+    ],
+    "FinpermBij.symm_apply_apply": [
+        "Nominal/Category/FinBij.lean",
+        75
+    ],
+    "FinpermBij.apply_symm_apply": [
+        "Nominal/Category/FinBij.lean",
+        82
+    ],
+    "FinpermBij.trans": [
+        "Nominal/Category/FinBij.lean",
+        89
+    ],
+    "FinpermBij.trans_apply": [
+        "Nominal/Category/FinBij.lean",
+        103
+    ],
+    "FinpermBij.map": [
+        "Nominal/Category/FinBij.lean",
+        111
+    ],
+    "FinpermBij.map_mk": [
+        "Nominal/Category/FinBij.lean",
+        121
+    ],
+    "FinpermBij.supp_map": [
+        "Nominal/Category/FinBij.lean",
+        127
+    ],
+    "FinBij": [
+        "Nominal/Category/FinBij.lean",
+        135
+    ],
+    "instGroupoidFinBij": [
+        "Nominal/Category/FinBij.lean",
+        140
+    ],
+    "linForget": [
+        "Nominal/Category/Junk.lean",
+        19
+    ],
+    "junk": [
+        "Nominal/Category/Junk.lean",
+        24
+    ],
+    "instMonoidalLinearCatNominalCatLinForget": [
+        "Nominal/Category/Junk.lean",
+        31
+    ],
+    "junkAdj": [
+        "Nominal/Category/Junk.lean",
+        37
+    ],
+    "instLaxMonoidalNominalCatLinearCatJunk": [
+        "Nominal/Category/Junk.lean",
+        77
+    ],
+    "instIsMonoidalLinearCatNominalCatJunkAdj": [
+        "Nominal/Category/Junk.lean",
+        80
+    ],
+    "NominalCat.instMonoidalCategory": [
+        "Nominal/Category/Monoidal.lean",
+        22
+    ],
+    "instSymmetricCategoryNominalCat": [
+        "Nominal/Category/Monoidal.lean",
+        32
+    ],
+    "NominalCat.tensorObj": [
+        "Nominal/Category/Monoidal.lean",
+        35
+    ],
+    "NominalCat.tensorUnit": [
+        "Nominal/Category/Monoidal.lean",
+        40
+    ],
+    "NominalCat.whiskerLeft": [
+        "Nominal/Category/Monoidal.lean",
+        45
+    ],
+    "NominalCat.whiskerRight": [
+        "Nominal/Category/Monoidal.lean",
+        50
+    ],
+    "LinearCat.instMonoidalCategory": [
+        "Nominal/Category/Monoidal.lean",
+        55
+    ],
+    "instSymmetricCategoryLinearCat": [
+        "Nominal/Category/Monoidal.lean",
+        65
+    ],
+    "LinearCat.tensorObj": [
+        "Nominal/Category/Monoidal.lean",
+        68
+    ],
+    "LinearCat.tensorUnit": [
+        "Nominal/Category/Monoidal.lean",
+        73
+    ],
+    "LinearCat.whiskerLeft": [
+        "Nominal/Category/Monoidal.lean",
+        78
+    ],
+    "LinearCat.whiskerRight": [
+        "Nominal/Category/Monoidal.lean",
+        83
+    ],
+    "LinearCat.instClosed": [
+        "Nominal/Category/Monoidal.lean",
+        88
+    ],
+    "instMonoidalClosedLinearCat": [
+        "Nominal/Category/Monoidal.lean",
+        99
+    ],
+    "NominalCat": [
+        "Nominal/Category/Nominal.lean",
+        19
+    ],
+    "LinearCat": [
+        "Nominal/Category/Nominal.lean",
+        23
+    ],
+    "instCoeSortNominalCatType": [
+        "Nominal/Category/Nominal.lean",
+        32
+    ],
+    "instCoeSortLinearCatType": [
+        "Nominal/Category/Nominal.lean",
+        35
+    ],
+    "NominalCat.of": [
+        "Nominal/Category/Nominal.lean",
+        40
+    ],
+    "LinearCat.of": [
+        "Nominal/Category/Nominal.lean",
+        41
+    ],
+    "NominalCat.Hom": [
+        "Nominal/Category/Nominal.lean",
+        43
+    ],
+    "LinearCat.Hom": [
+        "Nominal/Category/Nominal.lean",
+        48
+    ],
+    "NominalCat.instCategory": [
+        "Nominal/Category/Nominal.lean",
+        53
+    ],
+    "LinearCat.instCategory": [
+        "Nominal/Category/Nominal.lean",
+        58
+    ],
+    "NominalCat.instConcreteCategory": [
+        "Nominal/Category/Nominal.lean",
+        63
+    ],
+    "LinearCat.instConcreteCategory": [
+        "Nominal/Category/Nominal.lean",
+        67
+    ],
+    "NominalCat.Hom.hom": [
+        "Nominal/Category/Nominal.lean",
+        71
+    ],
+    "LinearCat.Hom.hom": [
+        "Nominal/Category/Nominal.lean",
+        75
+    ],
+    "NominalCat.ofHom": [
+        "Nominal/Category/Nominal.lean",
+        79
+    ],
+    "LinearCat.ofHom": [
+        "Nominal/Category/Nominal.lean",
+        84
+    ],
+    "NominalCat.Hom.Simps.hom": [
+        "Nominal/Category/Nominal.lean",
+        89
+    ],
+    "LinearCat.Hom.Simps.hom": [
+        "Nominal/Category/Nominal.lean",
+        93
+    ],
+    "NominalCat.coe_id": [
+        "Nominal/Category/Nominal.lean",
+        104
+    ],
+    "LinearCat.coe_id": [
+        "Nominal/Category/Nominal.lean",
+        107
+    ],
+    "NominalCat.coe_comp": [
+        "Nominal/Category/Nominal.lean",
+        110
+    ],
+    "LinearCat.coe_comp": [
+        "Nominal/Category/Nominal.lean",
+        113
+    ],
+    "NominalCat.forget_map": [
+        "Nominal/Category/Nominal.lean",
+        116
+    ],
+    "LinearCat.forget_map": [
+        "Nominal/Category/Nominal.lean",
+        120
+    ],
+    "NominalCat.ext": [
+        "Nominal/Category/Nominal.lean",
+        124
+    ],
+    "LinearCat.ext": [
+        "Nominal/Category/Nominal.lean",
+        128
+    ],
+    "NominalCat.coe_of": [
+        "Nominal/Category/Nominal.lean",
+        133
+    ],
+    "LinearCat.coe_of": [
+        "Nominal/Category/Nominal.lean",
+        136
+    ],
+    "NominalCat.hom_id": [
+        "Nominal/Category/Nominal.lean",
+        138
+    ],
+    "LinearCat.hom_id": [
+        "Nominal/Category/Nominal.lean",
+        141
+    ],
+    "NominalCat.id_apply": [
+        "Nominal/Category/Nominal.lean",
+        145
+    ],
+    "LinearCat.id_apply": [
+        "Nominal/Category/Nominal.lean",
+        149
+    ],
+    "NominalCat.hom_comp": [
+        "Nominal/Category/Nominal.lean",
+        152
+    ],
+    "LinearCat.hom_comp": [
+        "Nominal/Category/Nominal.lean",
+        156
+    ],
+    "NominalCat.comp_apply": [
+        "Nominal/Category/Nominal.lean",
+        161
+    ],
+    "LinearCat.comp_apply": [
+        "Nominal/Category/Nominal.lean",
+        165
+    ],
+    "NominalCat.hom_ext": [
+        "Nominal/Category/Nominal.lean",
+        168
+    ],
+    "LinearCat.hom_ext": [
+        "Nominal/Category/Nominal.lean",
+        172
+    ],
+    "NominalCat.hom_ofHom": [
+        "Nominal/Category/Nominal.lean",
+        176
+    ],
+    "LinearCat.hom_ofHom": [
+        "Nominal/Category/Nominal.lean",
+        179
+    ],
+    "NominalCat.ofHom_hom": [
+        "Nominal/Category/Nominal.lean",
+        182
+    ],
+    "LinearCat.ofHom_hom": [
+        "Nominal/Category/Nominal.lean",
+        186
+    ],
+    "NominalCat.ofHom_id": [
+        "Nominal/Category/Nominal.lean",
+        190
+    ],
+    "LinearCat.ofHom_id": [
+        "Nominal/Category/Nominal.lean",
+        193
+    ],
+    "NominalCat.ofHom_comp": [
+        "Nominal/Category/Nominal.lean",
+        196
+    ],
+    "LinearCat.ofHom_comp": [
+        "Nominal/Category/Nominal.lean",
+        202
+    ],
+    "NominalCat.ofHom_apply": [
+        "Nominal/Category/Nominal.lean",
+        208
+    ],
+    "LinearCat.ofHom_apply": [
+        "Nominal/Category/Nominal.lean",
+        211
+    ],
+    "NominalCat.inv_hom_apply": [
+        "Nominal/Category/Nominal.lean",
+        214
+    ],
+    "LinearCat.inv_hom_apply": [
+        "Nominal/Category/Nominal.lean",
+        217
+    ],
+    "NominalCat.hom_inv_apply": [
+        "Nominal/Category/Nominal.lean",
+        220
+    ],
+    "LinearCat.hom_inv_apply": [
+        "Nominal/Category/Nominal.lean",
+        223
+    ],
+    "NominalCat.mkIso": [
+        "Nominal/Category/Nominal.lean",
+        226
+    ],
+    "LinearCat.mkIso": [
+        "Nominal/Category/Nominal.lean",
+        231
+    ],
+    "SuppEq": [
+        "Nominal/Category/PshFinBij.lean",
+        22
+    ],
+    "SuppEq.map": [
+        "Nominal/Category/PshFinBij.lean",
+        27
+    ],
+    "SuppEq.map_mk": [
+        "Nominal/Category/PshFinBij.lean",
+        38
+    ],
+    "SuppEq.map_refl": [
+        "Nominal/Category/PshFinBij.lean",
+        44
+    ],
+    "SuppEq.map_eqToHom": [
+        "Nominal/Category/PshFinBij.lean",
+        50
+    ],
+    "SuppEq.map_trans": [
+        "Nominal/Category/PshFinBij.lean",
+        58
+    ],
+    "SuppEq.comap": [
+        "Nominal/Category/PshFinBij.lean",
+        69
+    ],
+    "SuppEq.comap_map": [
+        "Nominal/Category/PshFinBij.lean",
+        76
+    ],
+    "linearToPsh": [
+        "Nominal/Category/PshFinBij.lean",
+        84
+    ],
+    "PshToLinear": [
+        "Nominal/Category/PshFinBij.lean",
+        96
+    ],
+    "PshToLinear.ext": [
+        "Nominal/Category/PshFinBij.lean",
+        101
+    ],
+    "FinpermBij.comp_eq_trans": [
+        "Nominal/Category/PshFinBij.lean",
+        110
+    ],
+    "FinpermBij.eqToHom_apply": [
+        "Nominal/Category/PshFinBij.lean",
+        115
+    ],
+    "instMulPermPshToLinear": [
+        "Nominal/Category/PshFinBij.lean",
+        120
+    ],
+    "PshToLinear.perm_supp": [
+        "Nominal/Category/PshFinBij.lean",
+        142
+    ],
+    "PshToLinear.perm_val": [
+        "Nominal/Category/PshFinBij.lean",
+        147
+    ],
+    "PshToLinear.supp'": [
+        "Nominal/Category/PshFinBij.lean",
+        151
+    ],
+    "instNominalPshToLinear": [
+        "Nominal/Category/PshFinBij.lean",
+        157
+    ],
+    "pshToLinear": [
+        "Nominal/Category/PshFinBij.lean",
+        178
+    ],
+    "eqToHom_hom": [
+        "Nominal/Category/PshFinBij.lean",
+        190
+    ],
+    "SuppEq.cast_val_eq": [
+        "Nominal/Category/PshFinBij.lean",
+        195
+    ],
+    "LinearCat.unitIso": [
+        "Nominal/Category/PshFinBij.lean",
+        202
+    ],
+    "SuppEq.map_mk'": [
+        "Nominal/Category/PshFinBij.lean",
+        222
+    ],
+    "PshToLinear.counitIso": [
+        "Nominal/Category/PshFinBij.lean",
+        228
+    ],
+    "linearEquiv": [
+        "Nominal/Category/PshFinBij.lean",
+        260
+    ],
+    "ResourceCat": [
+        "Nominal/Category/Resource.lean",
+        16
+    ],
+    "instCoeSortResourceCatType": [
+        "Nominal/Category/Resource.lean",
+        25
+    ],
+    "ResourceCat.of": [
+        "Nominal/Category/Resource.lean",
+        30
+    ],
+    "ResourceCat.Hom": [
+        "Nominal/Category/Resource.lean",
+        32
+    ],
+    "instCategoryResourceCat": [
+        "Nominal/Category/Resource.lean",
+        38
+    ],
+    "resourceEquiv": [
+        "Nominal/Category/Resource.lean",
+        43
+    ],
+    "res": [
+        "Nominal/Category/Restrict.lean",
+        18
+    ],
+    "coresR": [
+        "Nominal/Category/Restrict.lean",
+        22
+    ],
+    "resAdjR": [
+        "Nominal/Category/Restrict.lean",
+        26
+    ],
+    "coresL": [
+        "Nominal/Category/Restrict.lean",
+        46
+    ],
+    "resAdjL": [
+        "Nominal/Category/Restrict.lean",
+        50
+    ],
+    "Cart": [
+        "Nominal/Category/Synonyms.lean",
+        18
+    ],
+    "Cart.ofCart_mk": [
+        "Nominal/Category/Synonyms.lean",
+        24
+    ],
+    "instCategoryCart": [
+        "Nominal/Category/Synonyms.lean",
+        29
+    ],
+    "Cart.hom_def": [
+        "Nominal/Category/Synonyms.lean",
+        34
+    ],
+    "Cart.hom_ext": [
+        "Nominal/Category/Synonyms.lean",
+        39
+    ],
+    "Cart.id_def": [
+        "Nominal/Category/Synonyms.lean",
+        44
+    ],
+    "Cart.trans_def": [
+        "Nominal/Category/Synonyms.lean",
+        49
+    ],
+    "Cart.mkIso": [
+        "Nominal/Category/Synonyms.lean",
+        54
+    ],
+    "AddMap": [
+        "Nominal/Constructors/AddMap.lean",
+        16
+    ],
+    "_aux_Nominal_Constructors_AddMap___macroRules_AddMapNotation_1": [
+        "Nominal/Constructors/AddMap.lean",
+        28
+    ],
+    "AddMap.ext'": [
+        "Nominal/Constructors/AddMap.lean",
+        30
+    ],
+    "instMulPermAddMap": [
+        "Nominal/Constructors/AddMap.lean",
+        38
+    ],
+    "AddMap.supp''": [
+        "Nominal/Constructors/AddMap.lean",
+        47
+    ],
+    "instNominalAddMap": [
+        "Nominal/Constructors/AddMap.lean",
+        81
+    ],
+    "AddMap.supp_mk_eq": [
+        "Nominal/Constructors/AddMap.lean",
+        84
+    ],
+    "AddMap.coe": [
+        "Nominal/Constructors/AddMap.lean",
+        93
+    ],
+    "instCoeFunAddMapForallForallEqFinsetCoeLinearMapSupp": [
+        "Nominal/Constructors/AddMap.lean",
+        97
+    ],
+    "AddMap.apply_mk_eq": [
+        "Nominal/Constructors/AddMap.lean",
+        106
+    ],
+    "AddMap.ext": [
+        "Nominal/Constructors/AddMap.lean",
+        111
+    ],
+    "AddMap.map_perm_aux": [
+        "Nominal/Constructors/AddMap.lean",
+        116
+    ],
+    "AddMap.map_perm": [
+        "Nominal/Constructors/AddMap.lean",
+        130
+    ],
+    "AddMap.perm_map": [
+        "Nominal/Constructors/AddMap.lean",
+        138
+    ],
+    "AddMap.map_supp_f": [
+        "Nominal/Constructors/AddMap.lean",
+        144
+    ],
+    "AddMap.map_supp_x": [
+        "Nominal/Constructors/AddMap.lean",
+        148
+    ],
+    "AddMap.eval": [
+        "Nominal/Constructors/AddMap.lean",
+        158
+    ],
+    "AddMap.curry": [
+        "Nominal/Constructors/AddMap.lean",
+        166
+    ],
+    "AddMap.curry_supp": [
+        "Nominal/Constructors/AddMap.lean",
+        187
+    ],
+    "AddMap.curry_apply": [
+        "Nominal/Constructors/AddMap.lean",
+        192
+    ],
+    "AddMap.uncurry": [
+        "Nominal/Constructors/AddMap.lean",
+        198
+    ],
+    "AddMap.uncurry_curry": [
+        "Nominal/Constructors/AddMap.lean",
+        203
+    ],
+    "AddMap.curry_uncurry": [
+        "Nominal/Constructors/AddMap.lean",
+        208
+    ],
+    "AddMap.curryEquiv": [
+        "Nominal/Constructors/AddMap.lean",
+        213
+    ],
+    "AddMap.curryEquiv_apply": [
+        "Nominal/Constructors/AddMap.lean",
+        220
+    ],
+    "AddMap.curryEquiv_symm_apply": [
+        "Nominal/Constructors/AddMap.lean",
+        225
+    ],
+    "AddMap.precomp": [
+        "Nominal/Constructors/AddMap.lean",
+        234
+    ],
+    "AddMap.postcomp": [
+        "Nominal/Constructors/AddMap.lean",
+        239
+    ],
+    "AddProd": [
+        "Nominal/Constructors/AddProd.lean",
+        15
+    ],
+    "\u00abterm_&[_]_\u00bb": [
+        "Nominal/Constructors/AddProd.lean",
+        22
+    ],
+    "instMulPermAddProd": [
+        "Nominal/Constructors/AddProd.lean",
+        24
+    ],
+    "AddProd.fst": [
+        "Nominal/Constructors/AddProd.lean",
+        32
+    ],
+    "AddProd.snd": [
+        "Nominal/Constructors/AddProd.lean",
+        41
+    ],
+    "AddProd.supports_iff_supports": [
+        "Nominal/Constructors/AddProd.lean",
+        50
+    ],
+    "AddProd.fst_mk": [
+        "Nominal/Constructors/AddProd.lean",
+        54
+    ],
+    "AddProd.snd_mk": [
+        "Nominal/Constructors/AddProd.lean",
+        60
+    ],
+    "AddProd.ext": [
+        "Nominal/Constructors/AddProd.lean",
+        66
+    ],
+    "instNominalAddProdOfInfinite": [
+        "Nominal/Constructors/AddProd.lean",
+        74
+    ],
+    "AddProd.supp_fst_eq_supp_snd": [
+        "Nominal/Constructors/AddProd.lean",
+        77
+    ],
+    "AddProd.supp_eq_fst": [
+        "Nominal/Constructors/AddProd.lean",
+        87
+    ],
+    "AddProd.supp_eq_snd": [
+        "Nominal/Constructors/AddProd.lean",
+        91
+    ],
+    "AddProd.support_of_supports_fst": [
+        "Nominal/Constructors/AddProd.lean",
+        95
+    ],
+    "AddProd.support_of_supports_snd": [
+        "Nominal/Constructors/AddProd.lean",
+        101
+    ],
+    "AddProd.mk'": [
+        "Nominal/Constructors/AddProd.lean",
+        106
+    ],
+    "AddProd.mk'_fst": [
+        "Nominal/Constructors/AddProd.lean",
+        114
+    ],
+    "AddProd.mk'_snd": [
+        "Nominal/Constructors/AddProd.lean",
+        120
+    ],
+    "AddProd.mk'_perm": [
+        "Nominal/Constructors/AddProd.lean",
+        126
+    ],
+    "AddProd.mk'_perm_rev": [
+        "Nominal/Constructors/AddProd.lean",
+        131
+    ],
+    "AddProd.map": [
+        "Nominal/Constructors/AddProd.lean",
+        140
+    ],
+    "AddProd.map_fst": [
+        "Nominal/Constructors/AddProd.lean",
+        151
+    ],
+    "AddProd.map_snd": [
+        "Nominal/Constructors/AddProd.lean",
+        158
+    ],
+    "AddProd.first": [
+        "Nominal/Constructors/AddProd.lean",
+        165
+    ],
+    "AddProd.second": [
+        "Nominal/Constructors/AddProd.lean",
+        175
+    ],
+    "AddProd.leftUnit": [
+        "Nominal/Constructors/AddProd.lean",
+        189
+    ],
+    "AddProd.rightUnit": [
+        "Nominal/Constructors/AddProd.lean",
+        203
+    ],
+    "AddProd.assoc": [
+        "Nominal/Constructors/AddProd.lean",
+        217
+    ],
+    "AddProd.symm": [
+        "Nominal/Constructors/AddProd.lean",
+        240
+    ],
+    "instMulPermProd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        17
+    ],
+    "Prod.fst\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        22
+    ],
+    "Prod.snd\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        27
+    ],
+    "Prod.perm_mk": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        32
+    ],
+    "Prod.perm_fst": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        37
+    ],
+    "Prod.perm_fst\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        42
+    ],
+    "Prod.perm_snd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        47
+    ],
+    "Prod.perm_snd\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        52
+    ],
+    "Prod.supports": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        57
+    ],
+    "instNominalProdOfInfinite": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        63
+    ],
+    "Prod.supp_eq": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        76
+    ],
+    "Prod.map\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        84
+    ],
+    "Prod.map\u2091_fst": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        92
+    ],
+    "Prod.map\u2091_snd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        99
+    ],
+    "Prod.first\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        106
+    ],
+    "Prod.first\u2091_fst": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        113
+    ],
+    "Prod.first\u2091_snd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        120
+    ],
+    "Prod.second\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        127
+    ],
+    "Prod.second\u2091_fst": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        134
+    ],
+    "Prod.second\u2091_snd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        141
+    ],
+    "Prod.lift\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        152
+    ],
+    "Prod.lift\u2091_fst": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        160
+    ],
+    "Prod.lift\u2091_snd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        167
+    ],
+    "Prod.leftUnit\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        178
+    ],
+    "Prod.leftUnit\u2091_symm_fst": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        185
+    ],
+    "Prod.leftUnit\u2091_symm_snd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        190
+    ],
+    "Prod.rightUnit\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        195
+    ],
+    "Prod.rightUnit\u2091_symm_fst": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        202
+    ],
+    "Prod.rightUnit\u2091_symm_snd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        207
+    ],
+    "Prod.assoc\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        212
+    ],
+    "Prod.assoc\u2091_fst": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        219
+    ],
+    "Prod.assoc\u2091_fst_snd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        225
+    ],
+    "Prod.assoc\u2091_snd_snd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        231
+    ],
+    "Prod.assoc\u2091_symm_fst_fst": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        237
+    ],
+    "Prod.assoc\u2091_symm_snd_fst": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        243
+    ],
+    "Prod.assoc\u2091_symm_snd": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        249
+    ],
+    "Prod.symm\u2091": [
+        "Nominal/Constructors/ArbitraryProd.lean",
+        255
+    ],
+    "Cotensor.Rel": [
+        "Nominal/Constructors/Cotensor.lean",
+        21
+    ],
+    "Cotensor.rel_equivalence": [
+        "Nominal/Constructors/Cotensor.lean",
+        28
+    ],
+    "cotensorSetoid": [
+        "Nominal/Constructors/Cotensor.lean",
+        49
+    ],
+    "Cotensor": [
+        "Nominal/Constructors/Cotensor.lean",
+        56
+    ],
+    "\u00ab_aux_Nominal_Constructors_Cotensor___macroRules_term_\u214b[_]__1\u00bb": [
+        "Nominal/Constructors/Cotensor.lean",
+        61
+    ],
+    "Cotensor.mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        63
+    ],
+    "Cotensor.eq_of_rel": [
+        "Nominal/Constructors/Cotensor.lean",
+        68
+    ],
+    "Cotensor.sound": [
+        "Nominal/Constructors/Cotensor.lean",
+        72
+    ],
+    "Cotensor.sound'": [
+        "Nominal/Constructors/Cotensor.lean",
+        78
+    ],
+    "Cotensor.lift": [
+        "Nominal/Constructors/Cotensor.lean",
+        83
+    ],
+    "Cotensor.inductionOn": [
+        "Nominal/Constructors/Cotensor.lean",
+        88
+    ],
+    "Cotensor.lift_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        93
+    ],
+    "Cotensor.exact": [
+        "Nominal/Constructors/Cotensor.lean",
+        99
+    ],
+    "Cotensor.rec": [
+        "Nominal/Constructors/Cotensor.lean",
+        103
+    ],
+    "Cotensor.rec_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        110
+    ],
+    "Cotensor.freshen": [
+        "Nominal/Constructors/Cotensor.lean",
+        118
+    ],
+    "Cotensor.freshen_eq": [
+        "Nominal/Constructors/Cotensor.lean",
+        122
+    ],
+    "Cotensor.freshen_fresh": [
+        "Nominal/Constructors/Cotensor.lean",
+        133
+    ],
+    "Cotensor.freshen_rel": [
+        "Nominal/Constructors/Cotensor.lean",
+        145
+    ],
+    "Cotensor.liftFresh": [
+        "Nominal/Constructors/Cotensor.lean",
+        152
+    ],
+    "Cotensor.inductionFresh": [
+        "Nominal/Constructors/Cotensor.lean",
+        163
+    ],
+    "Cotensor.liftFresh_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        173
+    ],
+    "instHasPermCotensor": [
+        "Nominal/Constructors/Cotensor.lean",
+        185
+    ],
+    "Cotensor.mk_perm": [
+        "Nominal/Constructors/Cotensor.lean",
+        195
+    ],
+    "instMulPermCotensor": [
+        "Nominal/Constructors/Cotensor.lean",
+        200
+    ],
+    "instNominalCotensor": [
+        "Nominal/Constructors/Cotensor.lean",
+        204
+    ],
+    "Cotensor.supp_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        262
+    ],
+    "Cotensor.supp_freshen": [
+        "Nominal/Constructors/Cotensor.lean",
+        266
+    ],
+    "Cotensor.map": [
+        "Nominal/Constructors/Cotensor.lean",
+        275
+    ],
+    "Cotensor.map_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        290
+    ],
+    "Cotensor.mapEquiv": [
+        "Nominal/Constructors/Cotensor.lean",
+        296
+    ],
+    "Cotensor.mapEquiv_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        305
+    ],
+    "Cotensor.first": [
+        "Nominal/Constructors/Cotensor.lean",
+        310
+    ],
+    "Cotensor.first_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        315
+    ],
+    "Cotensor.first_refl": [
+        "Nominal/Constructors/Cotensor.lean",
+        321
+    ],
+    "Cotensor.first_trans": [
+        "Nominal/Constructors/Cotensor.lean",
+        326
+    ],
+    "Cotensor.second": [
+        "Nominal/Constructors/Cotensor.lean",
+        332
+    ],
+    "Cotensor.second_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        337
+    ],
+    "Cotensor.second_refl": [
+        "Nominal/Constructors/Cotensor.lean",
+        343
+    ],
+    "Cotensor.second_trans": [
+        "Nominal/Constructors/Cotensor.lean",
+        348
+    ],
+    "Cotensor.symm": [
+        "Nominal/Constructors/Cotensor.lean",
+        358
+    ],
+    "Cotensor.symm_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        369
+    ],
+    "Cotensor.symm_symm": [
+        "Nominal/Constructors/Cotensor.lean",
+        374
+    ],
+    "Cotensor.assoc'_aux": [
+        "Nominal/Constructors/Cotensor.lean",
+        379
+    ],
+    "Cotensor.assoc'": [
+        "Nominal/Constructors/Cotensor.lean",
+        430
+    ],
+    "Cotensor.assoc'_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        471
+    ],
+    "Cotensor.assoc": [
+        "Nominal/Constructors/Cotensor.lean",
+        482
+    ],
+    "Cotensor.assoc_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        515
+    ],
+    "Cotensor.leftUnit": [
+        "Nominal/Constructors/Cotensor.lean",
+        520
+    ],
+    "Cotensor.leftUnit_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        532
+    ],
+    "Cotensor.leftUnit_symm": [
+        "Nominal/Constructors/Cotensor.lean",
+        537
+    ],
+    "Cotensor.rightUnit": [
+        "Nominal/Constructors/Cotensor.lean",
+        542
+    ],
+    "Cotensor.rightUnit_mk": [
+        "Nominal/Constructors/Cotensor.lean",
+        554
+    ],
+    "Cotensor.rightUnit_symm": [
+        "Nominal/Constructors/Cotensor.lean",
+        559
+    ],
+    "Cotensor.pentagon": [
+        "Nominal/Constructors/Cotensor.lean",
+        564
+    ],
+    "Cotensor.triangle": [
+        "Nominal/Constructors/Cotensor.lean",
+        579
+    ],
+    "Cotensor.leftSuppSize": [
+        "Nominal/Constructors/Cotensor.lean",
+        585
+    ],
+    "Cotensor.leftSuppSize_def": [
+        "Nominal/Constructors/Cotensor.lean",
+        588
+    ],
+    "Cotensor.rightSuppSize": [
+        "Nominal/Constructors/Cotensor.lean",
+        593
+    ],
+    "Cotensor.rightSuppSize_def": [
+        "Nominal/Constructors/Cotensor.lean",
+        596
+    ],
+    "Cotensor.commutesSigma": [
+        "Nominal/Constructors/Cotensor.lean",
+        601
+    ],
+    "CotensorMap": [
+        "Nominal/Constructors/CotensorMap.lean",
+        15
+    ],
+    "_aux_Nominal_Constructors_CotensorMap___macroRules_CotensorMapNotation_1": [
+        "Nominal/Constructors/CotensorMap.lean",
+        22
+    ],
+    "CotensorMap.coe": [
+        "Nominal/Constructors/CotensorMap.lean",
+        24
+    ],
+    "instCoeFunCotensorMapForall": [
+        "Nominal/Constructors/CotensorMap.lean",
+        28
+    ],
+    "CotensorMap.toFun_eq_coe": [
+        "Nominal/Constructors/CotensorMap.lean",
+        35
+    ],
+    "CotensorMap.ext'": [
+        "Nominal/Constructors/CotensorMap.lean",
+        40
+    ],
+    "instMulPermCotensorMap": [
+        "Nominal/Constructors/CotensorMap.lean",
+        44
+    ],
+    "CotensorMap.perm_apply": [
+        "Nominal/Constructors/CotensorMap.lean",
+        66
+    ],
+    "CotensorMap.supp''": [
+        "Nominal/Constructors/CotensorMap.lean",
+        71
+    ],
+    "instNominalCotensorMap": [
+        "Nominal/Constructors/CotensorMap.lean",
+        89
+    ],
+    "CotensorMap.ext": [
+        "Nominal/Constructors/CotensorMap.lean",
+        93
+    ],
+    "CotensorMap.supp_mk": [
+        "Nominal/Constructors/CotensorMap.lean",
+        98
+    ],
+    "CotensorMap.apply_mk": [
+        "Nominal/Constructors/CotensorMap.lean",
+        103
+    ],
+    "CotensorMap.map_perm": [
+        "Nominal/Constructors/CotensorMap.lean",
+        108
+    ],
+    "CotensorMap.supp_apply_eq": [
+        "Nominal/Constructors/CotensorMap.lean",
+        113
+    ],
+    "CotensorMap.eval": [
+        "Nominal/Constructors/CotensorMap.lean",
+        117
+    ],
+    "CotensorMap.eval_mk": [
+        "Nominal/Constructors/CotensorMap.lean",
+        130
+    ],
+    "CotensorMap.curry": [
+        "Nominal/Constructors/CotensorMap.lean",
+        135
+    ],
+    "CotensorMap.curry_supp": [
+        "Nominal/Constructors/CotensorMap.lean",
+        156
+    ],
+    "CotensorMap.curry_apply": [
+        "Nominal/Constructors/CotensorMap.lean",
+        161
+    ],
+    "CotensorMap.uncurry": [
+        "Nominal/Constructors/CotensorMap.lean",
+        167
+    ],
+    "CotensorMap.uncurry_curry": [
+        "Nominal/Constructors/CotensorMap.lean",
+        172
+    ],
+    "CotensorMap.curry_uncurry": [
+        "Nominal/Constructors/CotensorMap.lean",
+        177
+    ],
+    "CotensorMap.curryEquiv": [
+        "Nominal/Constructors/CotensorMap.lean",
+        184
+    ],
+    "CotensorMap.curryEquiv_apply": [
+        "Nominal/Constructors/CotensorMap.lean",
+        191
+    ],
+    "CotensorMap.curryEquiv_symm_apply": [
+        "Nominal/Constructors/CotensorMap.lean",
+        196
+    ],
+    "CotensorMap.precomp": [
+        "Nominal/Constructors/CotensorMap.lean",
+        205
+    ],
+    "CotensorMap.postcomp": [
+        "Nominal/Constructors/CotensorMap.lean",
+        210
+    ],
+    "discreteMulPerm": [
+        "Nominal/Constructors/Discrete.lean",
+        16
+    ],
+    "discreteNominal": [
+        "Nominal/Constructors/Discrete.lean",
+        23
+    ],
+    "IsDiscrete": [
+        "Nominal/Constructors/Discrete.lean",
+        32
+    ],
+    "discreteNominal_isDiscrete": [
+        "Nominal/Constructors/Discrete.lean",
+        37
+    ],
+    "instNominalPUnit": [
+        "Nominal/Constructors/Discrete.lean",
+        43
+    ],
+    "instIsDiscretePUnit": [
+        "Nominal/Constructors/Discrete.lean",
+        44
+    ],
+    "instNominalPEmpty": [
+        "Nominal/Constructors/Discrete.lean",
+        46
+    ],
+    "instIsDiscretePEmpty": [
+        "Nominal/Constructors/Discrete.lean",
+        47
+    ],
+    "instNominalNat": [
+        "Nominal/Constructors/Discrete.lean",
+        49
+    ],
+    "instIsDiscreteNat": [
+        "Nominal/Constructors/Discrete.lean",
+        50
+    ],
+    "instNominalProp": [
+        "Nominal/Constructors/Discrete.lean",
+        52
+    ],
+    "instIsDiscreteProp": [
+        "Nominal/Constructors/Discrete.lean",
+        53
+    ],
+    "IsDiscrete.equivariant": [
+        "Nominal/Constructors/Discrete.lean",
+        55
+    ],
+    "IsDiscrete.supports": [
+        "Nominal/Constructors/Discrete.lean",
+        62
+    ],
+    "IsDiscrete.supp_eq": [
+        "Nominal/Constructors/Discrete.lean",
+        68
+    ],
+    "IsDiscrete.fresh_left": [
+        "Nominal/Constructors/Discrete.lean",
+        74
+    ],
+    "Discrete.fresh_right": [
+        "Nominal/Constructors/Discrete.lean",
+        83
+    ],
+    "PUnit.terminal": [
+        "Nominal/Constructors/Discrete.lean",
+        92
+    ],
+    "instMulPermForall": [
+        "Nominal/Constructors/Function.lean",
+        17
+    ],
+    "instMulPermEquivariantMap": [
+        "Nominal/Constructors/Function.lean",
+        22
+    ],
+    "instMulPermLinearMap": [
+        "Nominal/Constructors/Function.lean",
+        30
+    ],
+    "Function.perm_apply": [
+        "Nominal/Constructors/Function.lean",
+        39
+    ],
+    "instNominalEquivariantMap": [
+        "Nominal/Constructors/Function.lean",
+        44
+    ],
+    "instNominalLinearMap": [
+        "Nominal/Constructors/Function.lean",
+        51
+    ],
+    "InternalLinearMap": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        17
+    ],
+    "_aux_Nominal_Constructors_InternalLinearMap___macroRules_InternalLinearMapNotation_1": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        32
+    ],
+    "InternalLinearMap.ext'": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        34
+    ],
+    "instMulPermInternalLinearMap": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        42
+    ],
+    "InternalLinearMap.supp''": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        71
+    ],
+    "instNominalInternalLinearMapOfInfinite": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        96
+    ],
+    "InternalLinearMap.supp_mk_eq": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        99
+    ],
+    "InternalLinearMap.coe": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        111
+    ],
+    "instCoeFunInternalLinearMapForallForallFresh": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        114
+    ],
+    "InternalLinearMap.apply_mk_eq": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        123
+    ],
+    "InternalLinearMap.ext": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        129
+    ],
+    "InternalLinearMap.map_perm_aux": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        135
+    ],
+    "InternalLinearMap.map_perm": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        142
+    ],
+    "InternalLinearMap.map_perm_aux'": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        148
+    ],
+    "InternalLinearMap.map_perm_rev": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        155
+    ],
+    "InternalLinearMap.perm_map": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        162
+    ],
+    "InternalLinearMap.supports_of_map_supports": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        168
+    ],
+    "InternalLinearMap.supp_subset_of_map_supports": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        175
+    ],
+    "InternalLinearMap.supports_apply": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        180
+    ],
+    "InternalLinearMap.supp_apply_eq": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        189
+    ],
+    "InternalLinearMap.eval": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        210
+    ],
+    "InternalLinearMap.curry": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        219
+    ],
+    "InternalLinearMap.curry_supp": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        244
+    ],
+    "InternalLinearMap.curry_apply": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        250
+    ],
+    "InternalLinearMap.uncurry": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        256
+    ],
+    "InternalLinearMap.uncurry_apply": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        261
+    ],
+    "InternalLinearMap.uncurry_curry": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        267
+    ],
+    "InternalLinearMap.curry_uncurry": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        273
+    ],
+    "InternalLinearMap.curryEquiv": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        279
+    ],
+    "InternalLinearMap.curryEquiv_apply": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        286
+    ],
+    "InternalLinearMap.curryEquiv_symm_apply": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        292
+    ],
+    "InternalLinearMap.precomp": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        302
+    ],
+    "InternalLinearMap.postcomp": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        306
+    ],
+    "InternalPi": [
+        "Nominal/Constructors/InternalPi.lean",
+        15
+    ],
+    "InternalPi.ext'": [
+        "Nominal/Constructors/InternalPi.lean",
+        23
+    ],
+    "instMulPermInternalPi": [
+        "Nominal/Constructors/InternalPi.lean",
+        34
+    ],
+    "InternalPi.val": [
+        "Nominal/Constructors/InternalPi.lean",
+        44
+    ],
+    "InternalPi.val_mk": [
+        "Nominal/Constructors/InternalPi.lean",
+        64
+    ],
+    "InternalPi.val_perm": [
+        "Nominal/Constructors/InternalPi.lean",
+        70
+    ],
+    "InternalPi.coe": [
+        "Nominal/Constructors/InternalPi.lean",
+        76
+    ],
+    "instCoeFunInternalPiForallForallEqCoeLinearMapVal": [
+        "Nominal/Constructors/InternalPi.lean",
+        82
+    ],
+    "InternalPi.mk_apply": [
+        "Nominal/Constructors/InternalPi.lean",
+        92
+    ],
+    "InternalPi.perm_apply": [
+        "Nominal/Constructors/InternalPi.lean",
+        98
+    ],
+    "InternalPi.ext": [
+        "Nominal/Constructors/InternalPi.lean",
+        104
+    ],
+    "InternalPi.prop": [
+        "Nominal/Constructors/InternalPi.lean",
+        111
+    ],
+    "instNominalInternalPiOfInfinite": [
+        "Nominal/Constructors/InternalPi.lean",
+        117
+    ],
+    "InternalPi.unit": [
+        "Nominal/Constructors/InternalPi.lean",
+        122
+    ],
+    "InternalPi.counit": [
+        "Nominal/Constructors/InternalPi.lean",
+        142
+    ],
+    "Junk": [
+        "Nominal/Constructors/Junk.lean",
+        21
+    ],
+    "instMulPermJunk": [
+        "Nominal/Constructors/Junk.lean",
+        26
+    ],
+    "Junk.val": [
+        "Nominal/Constructors/Junk.lean",
+        31
+    ],
+    "Junk.val_mk": [
+        "Nominal/Constructors/Junk.lean",
+        35
+    ],
+    "Junk.junk": [
+        "Nominal/Constructors/Junk.lean",
+        40
+    ],
+    "Junk.junk_mk": [
+        "Nominal/Constructors/Junk.lean",
+        44
+    ],
+    "Junk.fresh": [
+        "Nominal/Constructors/Junk.lean",
+        49
+    ],
+    "Junk.ext": [
+        "Nominal/Constructors/Junk.lean",
+        53
+    ],
+    "Junk.equiv": [
+        "Nominal/Constructors/Junk.lean",
+        59
+    ],
+    "Junk.equiv_fst": [
+        "Nominal/Constructors/Junk.lean",
+        65
+    ],
+    "Junk.equiv_snd": [
+        "Nominal/Constructors/Junk.lean",
+        70
+    ],
+    "Junk.equiv_symm_val": [
+        "Nominal/Constructors/Junk.lean",
+        75
+    ],
+    "Junk.equiv_symm_junk": [
+        "Nominal/Constructors/Junk.lean",
+        80
+    ],
+    "Junk.supports": [
+        "Nominal/Constructors/Junk.lean",
+        85
+    ],
+    "instNominalJunkOfInfinite": [
+        "Nominal/Constructors/Junk.lean",
+        94
+    ],
+    "Junk.supp_eq": [
+        "Nominal/Constructors/Junk.lean",
+        111
+    ],
+    "Junk.map": [
+        "Nominal/Constructors/Junk.lean",
+        116
+    ],
+    "Junk.map_val": [
+        "Nominal/Constructors/Junk.lean",
+        141
+    ],
+    "Junk.map_junk": [
+        "Nominal/Constructors/Junk.lean",
+        147
+    ],
+    "Junk.map_junk_of_linear": [
+        "Nominal/Constructors/Junk.lean",
+        153
+    ],
+    "Junk.map_refl": [
+        "Nominal/Constructors/Junk.lean",
+        159
+    ],
+    "Junk.map_trans": [
+        "Nominal/Constructors/Junk.lean",
+        164
+    ],
+    "Junk.lift": [
+        "Nominal/Constructors/Junk.lean",
+        181
+    ],
+    "Junk.lift_val": [
+        "Nominal/Constructors/Junk.lean",
+        200
+    ],
+    "Junk.lift_junk": [
+        "Nominal/Constructors/Junk.lean",
+        206
+    ],
+    "Junk.lift_junk_of_linear": [
+        "Nominal/Constructors/Junk.lean",
+        211
+    ],
+    "Junk.unit": [
+        "Nominal/Constructors/Junk.lean",
+        217
+    ],
+    "Junk.unit_val": [
+        "Nominal/Constructors/Junk.lean",
+        222
+    ],
+    "Junk.unit_junk": [
+        "Nominal/Constructors/Junk.lean",
+        227
+    ],
+    "Junk.drop": [
+        "Nominal/Constructors/Junk.lean",
+        232
+    ],
+    "Junk.drop_apply": [
+        "Nominal/Constructors/Junk.lean",
+        237
+    ],
+    "Junk.drop_lift": [
+        "Nominal/Constructors/Junk.lean",
+        243
+    ],
+    "Junk.lift_drop": [
+        "Nominal/Constructors/Junk.lean",
+        249
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled": [
+        "Nominal/Constructors/Labelled.lean",
+        10
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.ext'": [
+        "Nominal/Constructors/Labelled.lean",
+        17
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.finsupp'": [
+        "Nominal/Constructors/Labelled.lean",
+        22
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.instMulPerm": [
+        "Nominal/Constructors/Labelled.lean",
+        28
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.val": [
+        "Nominal/Constructors/Labelled.lean",
+        43
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.atoms": [
+        "Nominal/Constructors/Labelled.lean",
+        55
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.Simps.val": [
+        "Nominal/Constructors/Labelled.lean",
+        67
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.Simps.atoms": [
+        "Nominal/Constructors/Labelled.lean",
+        70
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.val_mk": [
+        "Nominal/Constructors/Labelled.lean",
+        75
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.atoms_mk": [
+        "Nominal/Constructors/Labelled.lean",
+        83
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.perm_val": [
+        "Nominal/Constructors/Labelled.lean",
+        91
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.perm_atoms": [
+        "Nominal/Constructors/Labelled.lean",
+        96
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.ext": [
+        "Nominal/Constructors/Labelled.lean",
+        101
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.atoms_nodup": [
+        "Nominal/Constructors/Labelled.lean",
+        107
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.supports": [
+        "Nominal/Constructors/Labelled.lean",
+        111
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.isBot": [
+        "Nominal/Constructors/Labelled.lean",
+        115
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.finsupp": [
+        "Nominal/Constructors/Labelled.lean",
+        119
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.mem_atoms_iff": [
+        "Nominal/Constructors/Labelled.lean",
+        125
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.map\u2091": [
+        "Nominal/Constructors/Labelled.lean",
+        136
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.map\u2097": [
+        "Nominal/Constructors/Labelled.lean",
+        174
+    ],
+    "_private.Nominal.Constructors.Labelled.0.instNominalLabelled": [
+        "Nominal/Constructors/Labelled.lean",
+        194
+    ],
+    "_private.Nominal.Constructors.Labelled.0.Labelled.supp_eq": [
+        "Nominal/Constructors/Labelled.lean",
+        197
+    ],
+    "instMulPermList": [
+        "Nominal/Constructors/List.lean",
+        12
+    ],
+    "List.perm_def": [
+        "Nominal/Constructors/List.lean",
+        17
+    ],
+    "List.perm_nil'": [
+        "Nominal/Constructors/List.lean",
+        21
+    ],
+    "List.cons_nil'": [
+        "Nominal/Constructors/List.lean",
+        26
+    ],
+    "List.mem_perm_iff": [
+        "Nominal/Constructors/List.lean",
+        31
+    ],
+    "List.getElem?_perm": [
+        "Nominal/Constructors/List.lean",
+        36
+    ],
+    "List.support": [
+        "Nominal/Constructors/List.lean",
+        43
+    ],
+    "List.finsupp": [
+        "Nominal/Constructors/List.lean",
+        64
+    ],
+    "instNominalListOfInfinite": [
+        "Nominal/Constructors/List.lean",
+        79
+    ],
+    "List.supp_eq": [
+        "Nominal/Constructors/List.lean",
+        82
+    ],
+    "List.supp_name_eq": [
+        "Nominal/Constructors/List.lean",
+        88
+    ],
+    "List.perm_pairwise'": [
+        "Nominal/Constructors/List.lean",
+        94
+    ],
+    "List.perm_pairwise": [
+        "Nominal/Constructors/List.lean",
+        107
+    ],
+    "List.perm_nodup_iff": [
+        "Nominal/Constructors/List.lean",
+        117
+    ],
+    "List.perm_toFinset": [
+        "Nominal/Constructors/List.lean",
+        122
+    ],
+    "List.toFinset\u2097": [
+        "Nominal/Constructors/List.lean",
+        129
+    ],
+    "List.perm_eq_iff": [
+        "Nominal/Constructors/List.lean",
+        134
+    ],
+    "List.perm_length": [
+        "Nominal/Constructors/List.lean",
+        138
+    ],
+    "instMulPermOption": [
+        "Nominal/Constructors/Option.lean",
+        12
+    ],
+    "Option.perm_none": [
+        "Nominal/Constructors/Option.lean",
+        17
+    ],
+    "Option.perm_some": [
+        "Nominal/Constructors/Option.lean",
+        22
+    ],
+    "instNominalOptionOfInfinite": [
+        "Nominal/Constructors/Option.lean",
+        27
+    ],
+    "Pullback": [
+        "Nominal/Constructors/Pullback.lean",
+        15
+    ],
+    "instMulPermPullback": [
+        "Nominal/Constructors/Pullback.lean",
+        21
+    ],
+    "Pullback.fst\u2091": [
+        "Nominal/Constructors/Pullback.lean",
+        29
+    ],
+    "Pullback.fst\u2091_mk": [
+        "Nominal/Constructors/Pullback.lean",
+        37
+    ],
+    "Pullback.snd\u2091": [
+        "Nominal/Constructors/Pullback.lean",
+        44
+    ],
+    "Pullback.snd\u2091_mk": [
+        "Nominal/Constructors/Pullback.lean",
+        52
+    ],
+    "Pullback.prop\u2091": [
+        "Nominal/Constructors/Pullback.lean",
+        59
+    ],
+    "Pullback.ext\u2091": [
+        "Nominal/Constructors/Pullback.lean",
+        65
+    ],
+    "Pullback.supports\u2091": [
+        "Nominal/Constructors/Pullback.lean",
+        72
+    ],
+    "Pullback.fst\u2097": [
+        "Nominal/Constructors/Pullback.lean",
+        82
+    ],
+    "Pullback.snd\u2097": [
+        "Nominal/Constructors/Pullback.lean",
+        97
+    ],
+    "Pullback.fst\u2097_mk": [
+        "Nominal/Constructors/Pullback.lean",
+        110
+    ],
+    "Pullback.snd\u2097_mk": [
+        "Nominal/Constructors/Pullback.lean",
+        117
+    ],
+    "Pullback.prop\u2097": [
+        "Nominal/Constructors/Pullback.lean",
+        124
+    ],
+    "Pullback.ext\u2097": [
+        "Nominal/Constructors/Pullback.lean",
+        130
+    ],
+    "instNominalPullbackOfInfinite": [
+        "Nominal/Constructors/Pullback.lean",
+        137
+    ],
+    "instMulPermSigma": [
+        "Nominal/Constructors/Sigma.lean",
+        15
+    ],
+    "Sigma.perm_fst": [
+        "Nominal/Constructors/Sigma.lean",
+        20
+    ],
+    "Sigma.perm_snd": [
+        "Nominal/Constructors/Sigma.lean",
+        25
+    ],
+    "Sigma.supp'": [
+        "Nominal/Constructors/Sigma.lean",
+        30
+    ],
+    "instNominalSigmaOfInfinite": [
+        "Nominal/Constructors/Sigma.lean",
+        43
+    ],
+    "Sigma.supp_eq": [
+        "Nominal/Constructors/Sigma.lean",
+        47
+    ],
+    "Sigma.linearEquiv": [
+        "Nominal/Constructors/Sigma.lean",
+        53
+    ],
+    "Sigma.equiv": [
+        "Nominal/Constructors/Sigma.lean",
+        62
+    ],
+    "Sigma.mapEquiv": [
+        "Nominal/Constructors/Sigma.lean",
+        70
+    ],
+    "Sigma.commutesSumLeft": [
+        "Nominal/Constructors/Sigma.lean",
+        83
+    ],
+    "Sigma.commutesSumRight": [
+        "Nominal/Constructors/Sigma.lean",
+        96
+    ],
+    "Sigma.sigmaSigma": [
+        "Nominal/Constructors/Sigma.lean",
+        109
+    ],
+    "instMulPermSum": [
+        "Nominal/Constructors/Sum.lean",
+        14
+    ],
+    "Sum.inl'": [
+        "Nominal/Constructors/Sum.lean",
+        19
+    ],
+    "Sum.inr'": [
+        "Nominal/Constructors/Sum.lean",
+        25
+    ],
+    "Sum.perm_inl": [
+        "Nominal/Constructors/Sum.lean",
+        31
+    ],
+    "Sum.perm_inr": [
+        "Nominal/Constructors/Sum.lean",
+        36
+    ],
+    "instNominalSumOfInfinite": [
+        "Nominal/Constructors/Sum.lean",
+        41
+    ],
+    "Sum.mapEquiv": [
+        "Nominal/Constructors/Sum.lean",
+        66
+    ],
+    "Tensor": [
+        "Nominal/Constructors/Tensor.lean",
+        16
+    ],
+    "\u00abterm_\u2297[_]_\u00bb": [
+        "Nominal/Constructors/Tensor.lean",
+        23
+    ],
+    "instMulPermTensor": [
+        "Nominal/Constructors/Tensor.lean",
+        25
+    ],
+    "Tensor.perm_mk": [
+        "Nominal/Constructors/Tensor.lean",
+        30
+    ],
+    "Tensor.fst": [
+        "Nominal/Constructors/Tensor.lean",
+        35
+    ],
+    "Tensor.snd": [
+        "Nominal/Constructors/Tensor.lean",
+        40
+    ],
+    "Tensor.fresh": [
+        "Nominal/Constructors/Tensor.lean",
+        45
+    ],
+    "Tensor.fst_mk": [
+        "Nominal/Constructors/Tensor.lean",
+        49
+    ],
+    "Tensor.snd_mk": [
+        "Nominal/Constructors/Tensor.lean",
+        54
+    ],
+    "Tensor.ext": [
+        "Nominal/Constructors/Tensor.lean",
+        59
+    ],
+    "Tensor.supports_of_supports": [
+        "Nominal/Constructors/Tensor.lean",
+        67
+    ],
+    "Tensor.support_of_supports": [
+        "Nominal/Constructors/Tensor.lean",
+        73
+    ],
+    "Tensor.instNominal": [
+        "Nominal/Constructors/Tensor.lean",
+        81
+    ],
+    "Tensor.supp_eq": [
+        "Nominal/Constructors/Tensor.lean",
+        96
+    ],
+    "Tensor.fresh_right_iff": [
+        "Nominal/Constructors/Tensor.lean",
+        100
+    ],
+    "Tensor.fresh_left_iff": [
+        "Nominal/Constructors/Tensor.lean",
+        112
+    ],
+    "Tensor.map\u2091": [
+        "Nominal/Constructors/Tensor.lean",
+        122
+    ],
+    "Tensor.map\u2091_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        130
+    ],
+    "Tensor.map\u2091_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        137
+    ],
+    "Tensor.first\u2091": [
+        "Nominal/Constructors/Tensor.lean",
+        144
+    ],
+    "Tensor.first\u2091_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        151
+    ],
+    "Tensor.first\u2091_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        158
+    ],
+    "Tensor.second\u2091": [
+        "Nominal/Constructors/Tensor.lean",
+        165
+    ],
+    "Tensor.second\u2091_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        172
+    ],
+    "Tensor.second\u2091_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        179
+    ],
+    "Tensor.map\u2097": [
+        "Nominal/Constructors/Tensor.lean",
+        186
+    ],
+    "Tensor.map\u2097_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        196
+    ],
+    "Tensor.map\u2097_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        203
+    ],
+    "Tensor.map\u2097_mk": [
+        "Nominal/Constructors/Tensor.lean",
+        210
+    ],
+    "Tensor.first\u2097": [
+        "Nominal/Constructors/Tensor.lean",
+        217
+    ],
+    "Tensor.first\u2097_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        225
+    ],
+    "Tensor.first\u2097_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        232
+    ],
+    "Tensor.first\u2097_mk": [
+        "Nominal/Constructors/Tensor.lean",
+        239
+    ],
+    "Tensor.first\u2097_refl": [
+        "Nominal/Constructors/Tensor.lean",
+        246
+    ],
+    "Tensor.first\u2097_trans": [
+        "Nominal/Constructors/Tensor.lean",
+        251
+    ],
+    "Tensor.second\u2097": [
+        "Nominal/Constructors/Tensor.lean",
+        259
+    ],
+    "Tensor.second\u2097_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        267
+    ],
+    "Tensor.second\u2097_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        274
+    ],
+    "Tensor.second\u2097_mk": [
+        "Nominal/Constructors/Tensor.lean",
+        281
+    ],
+    "Tensor.second\u2097_refl": [
+        "Nominal/Constructors/Tensor.lean",
+        288
+    ],
+    "Tensor.second\u2097_trans": [
+        "Nominal/Constructors/Tensor.lean",
+        293
+    ],
+    "Tensor.mapEquiv": [
+        "Nominal/Constructors/Tensor.lean",
+        301
+    ],
+    "Tensor.leftUnit": [
+        "Nominal/Constructors/Tensor.lean",
+        314
+    ],
+    "Tensor.leftUnit_symm_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        321
+    ],
+    "Tensor.leftUnit_symm_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        326
+    ],
+    "Tensor.rightUnit": [
+        "Nominal/Constructors/Tensor.lean",
+        331
+    ],
+    "Tensor.rightUnit_symm_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        338
+    ],
+    "Tensor.rightUnit_symm_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        343
+    ],
+    "Tensor.assoc": [
+        "Nominal/Constructors/Tensor.lean",
+        348
+    ],
+    "Tensor.assoc_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        363
+    ],
+    "Tensor.assoc_fst_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        369
+    ],
+    "Tensor.assoc_snd_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        375
+    ],
+    "Tensor.assoc_symm_fst_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        381
+    ],
+    "Tensor.assoc_symm_snd_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        387
+    ],
+    "Tensor.assoc_symm_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        393
+    ],
+    "Tensor.symm": [
+        "Nominal/Constructors/Tensor.lean",
+        399
+    ],
+    "Tensor.symm_fst": [
+        "Nominal/Constructors/Tensor.lean",
+        406
+    ],
+    "Tensor.symm_snd": [
+        "Nominal/Constructors/Tensor.lean",
+        412
+    ],
+    "Tensor.symm_symm": [
+        "Nominal/Constructors/Tensor.lean",
+        418
+    ],
+    "Codiscrete": [
+        "Nominal/Modal/Codiscrete.lean",
+        22
+    ],
+    "Finset.perm_eq_empty_iff": [
+        "Nominal/Modal/Codiscrete.lean",
+        26
+    ],
+    "Finset.perm_ne_empty_iff": [
+        "Nominal/Modal/Codiscrete.lean",
+        37
+    ],
+    "instHasPermCodiscrete": [
+        "Nominal/Modal/Codiscrete.lean",
+        42
+    ],
+    "Codiscrete.perm_injVal": [
+        "Nominal/Modal/Codiscrete.lean",
+        47
+    ],
+    "Codiscrete.perm_injSet": [
+        "Nominal/Modal/Codiscrete.lean",
+        52
+    ],
+    "instNominalCodiscreteOfInfinite": [
+        "Nominal/Modal/Codiscrete.lean",
+        57
+    ],
+    "Codiscrete.supp_injVal": [
+        "Nominal/Modal/Codiscrete.lean",
+        81
+    ],
+    "Codiscrete.supp_injSet": [
+        "Nominal/Modal/Codiscrete.lean",
+        86
+    ],
+    "Codiscrete.map": [
+        "Nominal/Modal/Codiscrete.lean",
+        91
+    ],
+    "Codiscrete.map_injVal": [
+        "Nominal/Modal/Codiscrete.lean",
+        102
+    ],
+    "Codiscrete.map_injSet": [
+        "Nominal/Modal/Codiscrete.lean",
+        107
+    ],
+    "Codiscrete.lift": [
+        "Nominal/Modal/Codiscrete.lean",
+        112
+    ],
+    "Codiscrete.lift_apply": [
+        "Nominal/Modal/Codiscrete.lean",
+        135
+    ],
+    "Codiscrete.eqv_map_lift_apply": [
+        "Nominal/Modal/Codiscrete.lean",
+        143
+    ],
+    "Codiscrete.lift_naturality": [
+        "Nominal/Modal/Codiscrete.lean",
+        152
+    ],
+    "Codiscrete.unwrap": [
+        "Nominal/Modal/Codiscrete.lean",
+        159
+    ],
+    "Codiscrete.unlift": [
+        "Nominal/Modal/Codiscrete.lean",
+        163
+    ],
+    "Codiscrete.unlift_lift": [
+        "Nominal/Modal/Codiscrete.lean",
+        167
+    ],
+    "Codiscrete.lift_unlift": [
+        "Nominal/Modal/Codiscrete.lean",
+        173
+    ],
+    "Codiscrete.unmap": [
+        "Nominal/Modal/Codiscrete.lean",
+        203
+    ],
+    "Codiscrete.map_unmap": [
+        "Nominal/Modal/Codiscrete.lean",
+        207
+    ],
+    "Codiscrete.unit": [
+        "Nominal/Modal/Codiscrete.lean",
+        236
+    ],
+    "Codiscrete.unit_map": [
+        "Nominal/Modal/Codiscrete.lean",
+        240
+    ],
+    "Codiscrete.counit": [
+        "Nominal/Modal/Codiscrete.lean",
+        253
+    ],
+    "Codiscrete.adj_unit_naturality": [
+        "Nominal/Modal/Codiscrete.lean",
+        264
+    ],
+    "Codiscrete.adj_counit_naturality": [
+        "Nominal/Modal/Codiscrete.lean",
+        277
+    ],
+    "Codiscrete.left_triangle_components": [
+        "Nominal/Modal/Codiscrete.lean",
+        285
+    ],
+    "Codiscrete.right_triangle_components": [
+        "Nominal/Modal/Codiscrete.lean",
+        291
+    ],
+    "Components'": [
+        "Nominal/Modal/Components.lean",
+        12
+    ],
+    "Components'.instSetoid": [
+        "Nominal/Modal/Components.lean",
+        15
+    ],
+    "Components": [
+        "Nominal/Modal/Components.lean",
+        23
+    ],
+    "Components.mk": [
+        "Nominal/Modal/Components.lean",
+        26
+    ],
+    "Components.sound": [
+        "Nominal/Modal/Components.lean",
+        29
+    ],
+    "Components.lift": [
+        "Nominal/Modal/Components.lean",
+        33
+    ],
+    "Components.inductionOn": [
+        "Nominal/Modal/Components.lean",
+        38
+    ],
+    "Components.suppSize": [
+        "Nominal/Modal/Components.lean",
+        43
+    ],
+    "instNominalComponents": [
+        "Nominal/Modal/Components.lean",
+        47
+    ],
+    "instIsDiscreteComponents": [
+        "Nominal/Modal/Components.lean",
+        48
+    ],
+    "Components.map": [
+        "Nominal/Modal/Components.lean",
+        50
+    ],
+    "Discrete": [
+        "Nominal/Modal/Discrete.lean",
+        12
+    ],
+    "instNominalDiscrete": [
+        "Nominal/Modal/Discrete.lean",
+        17
+    ],
+    "instIsDiscreteDiscrete": [
+        "Nominal/Modal/Discrete.lean",
+        18
+    ],
+    "Discrete.map": [
+        "Nominal/Modal/Discrete.lean",
+        20
+    ],
+    "Eqv": [
+        "Nominal/Modal/Equivariant.lean",
+        15
+    ],
+    "instNominalEqv": [
+        "Nominal/Modal/Equivariant.lean",
+        19
+    ],
+    "instIsDiscreteEqv": [
+        "Nominal/Modal/Equivariant.lean",
+        20
+    ],
+    "Eqv.val": [
+        "Nominal/Modal/Equivariant.lean",
+        22
+    ],
+    "Eqv.prop": [
+        "Nominal/Modal/Equivariant.lean",
+        28
+    ],
+    "Eqv.val_mk": [
+        "Nominal/Modal/Equivariant.lean",
+        32
+    ],
+    "Eqv.supp_val": [
+        "Nominal/Modal/Equivariant.lean",
+        37
+    ],
+    "Eqv.ext": [
+        "Nominal/Modal/Equivariant.lean",
+        42
+    ],
+    "Eqv.map": [
+        "Nominal/Modal/Equivariant.lean",
+        46
+    ],
+    "Eqv.map_val": [
+        "Nominal/Modal/Equivariant.lean",
+        54
+    ],
+    "Eqv.dup": [
+        "Nominal/Modal/Equivariant.lean",
+        60
+    ],
+    "addDistrib": [
+        "Nominal/Structure/AddProdCotensor.lean",
+        14
+    ],
+    "TensorPower'": [
+        "Nominal/Structure/Hermite.lean",
+        13
+    ],
+    "TensorPower": [
+        "Nominal/Structure/Hermite.lean",
+        20
+    ],
+    "instNominalTensorPower": [
+        "Nominal/Structure/Hermite.lean",
+        25
+    ],
+    "\u00abterm_^\u2297[_]_\u00bb": [
+        "Nominal/Structure/Hermite.lean",
+        28
+    ],
+    "CotensorPower'": [
+        "Nominal/Structure/Hermite.lean",
+        30
+    ],
+    "CotensorPower": [
+        "Nominal/Structure/Hermite.lean",
+        37
+    ],
+    "instNominalCotensorPower": [
+        "Nominal/Structure/Hermite.lean",
+        42
+    ],
+    "\u00abterm_^\u214b[_]_\u00bb": [
+        "Nominal/Structure/Hermite.lean",
+        45
+    ],
+    "Hermite.h": [
+        "Nominal/Structure/Hermite.lean",
+        49
+    ],
+    "Hermite.HermiteIndex": [
+        "Nominal/Structure/Hermite.lean",
+        58
+    ],
+    "Hermite.HermiteIndex.equiv": [
+        "Nominal/Structure/Hermite.lean",
+        62
+    ],
+    "Hermite.HermiteIndex.equiv_symm_inl": [
+        "Nominal/Structure/Hermite.lean",
+        76
+    ],
+    "Hermite.HermiteIndex.equiv_symm_inr": [
+        "Nominal/Structure/Hermite.lean",
+        80
+    ],
+    "Hermite.ParAtoms": [
+        "Nominal/Structure/Hermite.lean",
+        85
+    ],
+    "Hermite.hermiteZero": [
+        "Nominal/Structure/Hermite.lean",
+        87
+    ],
+    "Hermite.ParPower.zero": [
+        "Nominal/Structure/Hermite.lean",
+        97
+    ],
+    "Hermite.instMulPermEmbeddingFin": [
+        "Nominal/Structure/Hermite.lean",
+        100
+    ],
+    "Hermite.finfun_perm": [
+        "Nominal/Structure/Hermite.lean",
+        106
+    ],
+    "Hermite.finfunSupp": [
+        "Nominal/Structure/Hermite.lean",
+        111
+    ],
+    "Hermite.instNominalEmbeddingFin": [
+        "Nominal/Structure/Hermite.lean",
+        124
+    ],
+    "Hermite.finfunSupp_def": [
+        "Nominal/Structure/Hermite.lean",
+        127
+    ],
+    "Hermite.ParPower.equiv": [
+        "Nominal/Structure/Hermite.lean",
+        131
+    ],
+    "Hermite.ParPower.succCoreForwardAux": [
+        "Nominal/Structure/Hermite.lean",
+        180
+    ],
+    "Hermite.ParPower.succCoreForwardAux_spec": [
+        "Nominal/Structure/Hermite.lean",
+        205
+    ],
+    "Hermite.ParPower.succCoreForwardAux_spec'": [
+        "Nominal/Structure/Hermite.lean",
+        209
+    ],
+    "Hermite.ParPower.succCoreForwardAux_spec''": [
+        "Nominal/Structure/Hermite.lean",
+        220
+    ],
+    "Hermite.ParPower.succCoreForward": [
+        "Nominal/Structure/Hermite.lean",
+        261
+    ],
+    "Hermite.ParPower.succCoreBackward": [
+        "Nominal/Structure/Hermite.lean",
+        272
+    ],
+    "Hermite.ParPower.succCore": [
+        "Nominal/Structure/Hermite.lean",
+        332
+    ],
+    "Hermite.ParPower.succ": [
+        "Nominal/Structure/Hermite.lean",
+        386
+    ],
+    "Hermite.Polynomial": [
+        "Nominal/Structure/Hermite.lean",
+        396
+    ],
+    "Hermite.Polynomial.sum": [
+        "Nominal/Structure/Hermite.lean",
+        399
+    ],
+    "Hermite.Polynomial.ext": [
+        "Nominal/Structure/Hermite.lean",
+        420
+    ],
+    "Hermite.Polynomial.succ": [
+        "Nominal/Structure/Hermite.lean",
+        424
+    ],
+    "Hermite.Polynomial.succ2": [
+        "Nominal/Structure/Hermite.lean",
+        437
+    ],
+    "Hermite.ParAtoms.oneHot": [
+        "Nominal/Structure/Hermite.lean",
+        452
+    ],
+    "Hermite.ParAtoms.reassocLhs\u2081": [
+        "Nominal/Structure/Hermite.lean",
+        468
+    ],
+    "Hermite.ParAtoms.reassocLhs\u2082": [
+        "Nominal/Structure/Hermite.lean",
+        474
+    ],
+    "Hermite.ParAtoms.reassocLhs\u2083": [
+        "Nominal/Structure/Hermite.lean",
+        481
+    ],
+    "Hermite.ParAtoms.reassocRhs\u2081": [
+        "Nominal/Structure/Hermite.lean",
+        489
+    ],
+    "Hermite.ParAtoms.reassocRhs\u2082": [
+        "Nominal/Structure/Hermite.lean",
+        498
+    ],
+    "Hermite.ParAtoms.reassocPoly": [
+        "Nominal/Structure/Hermite.lean",
+        503
+    ],
+    "Hermite.ParAtoms.reassoc": [
+        "Nominal/Structure/Hermite.lean",
+        519
+    ],
+    "Hermite.ParAtoms.succ": [
+        "Nominal/Structure/Hermite.lean",
+        530
+    ],
+    "Hermite.hermiteSucc": [
+        "Nominal/Structure/Hermite.lean",
+        552
+    ],
+    "Hermite.hermite": [
+        "Nominal/Structure/Hermite.lean",
+        556
+    ],
+    "SepMul": [
+        "Nominal/Structure/SepMonoid.lean",
+        16
+    ],
+    "SepUnit": [
+        "Nominal/Structure/SepMonoid.lean",
+        21
+    ],
+    "sepUnit": [
+        "Nominal/Structure/SepMonoid.lean",
+        25
+    ],
+    "SepMonoid": [
+        "Nominal/Structure/SepMonoid.lean",
+        31
+    ],
+    "instSepMulFinsetOfInfiniteOfDecidableEq": [
+        "Nominal/Structure/SepMonoid.lean",
+        40
+    ],
+    "Finset.sepMul": [
+        "Nominal/Structure/SepMonoid.lean",
+        51
+    ],
+    "instSepUnitFinsetOfInfiniteOfDecidableEq": [
+        "Nominal/Structure/SepMonoid.lean",
+        56
+    ],
+    "Finset.sepUnit": [
+        "Nominal/Structure/SepMonoid.lean",
+        61
+    ],
+    "instSepMonoidFinsetOfDecidableEq": [
+        "Nominal/Structure/SepMonoid.lean",
+        67
+    ],
+    "linearDistrib''_aux": [
+        "Nominal/Structure/TensorCotensor.lean",
+        13
+    ],
+    "linearDistrib''": [
+        "Nominal/Structure/TensorCotensor.lean",
+        27
+    ],
+    "linearDistrib''_eq": [
+        "Nominal/Structure/TensorCotensor.lean",
+        38
+    ],
+    "linearDistrib'_aux": [
+        "Nominal/Structure/TensorCotensor.lean",
+        98
+    ],
+    "_private.Nominal.Structure.TensorCotensor.0.cast_apply_eq": [
+        "Nominal/Structure/TensorCotensor.lean",
+        117
+    ],
+    "linearDistrib'": [
+        "Nominal/Structure/TensorCotensor.lean",
+        123
+    ],
+    "linearDistrib'_def": [
+        "Nominal/Structure/TensorCotensor.lean",
+        144
+    ],
+    "Finset.symmDiff_union_eq_of_disjoint": [
+        "Nominal/Structure/TensorCotensor.lean",
+        150
+    ],
+    "linearDistrib": [
+        "Nominal/Structure/TensorCotensor.lean",
+        158
+    ],
+    "linearDistrib_def": [
+        "Nominal/Structure/TensorCotensor.lean",
+        205
+    ],
+    "linearDistrib_injective": [
+        "Nominal/Structure/TensorCotensor.lean",
+        216
+    ],
+    "mixor": [
+        "Nominal/Structure/TensorCotensor.lean",
+        288
+    ],
+    "mixor_injective": [
+        "Nominal/Structure/TensorCotensor.lean",
+        297
+    ]
+}
