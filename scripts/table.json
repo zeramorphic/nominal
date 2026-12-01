@@ -1087,85 +1087,89 @@
         "Nominal/Basic/Support.lean",
         116
     ],
-    "LinearMap.mkOfSuppSubset": [
+    "LinearMap.mkOfInjective": [
         "Nominal/Basic/Support.lean",
         121
     ],
+    "LinearMap.mkOfSuppSubset": [
+        "Nominal/Basic/Support.lean",
+        131
+    ],
     "LinearMap.mkOfSuppEq": [
         "Nominal/Basic/Support.lean",
-        130
+        140
     ],
     "LinearMap.mkOfSuppEq_map": [
         "Nominal/Basic/Support.lean",
-        139
+        149
     ],
     "supp_apply_subset": [
         "Nominal/Basic/Support.lean",
-        145
+        155
     ],
     "supp_apply_eq": [
         "Nominal/Basic/Support.lean",
-        150
+        160
     ],
     "supp_name_eq": [
         "Nominal/Basic/Support.lean",
-        158
+        168
     ],
     "Finset.supp_eq": [
         "Nominal/Basic/Support.lean",
-        163
+        173
     ],
     "Finset.biUnion_supp_name": [
         "Nominal/Basic/Support.lean",
-        169
+        179
     ],
     "Finset.supp_name_eq": [
         "Nominal/Basic/Support.lean",
-        174
+        184
     ],
     "supports_name_iff": [
         "Nominal/Basic/Support.lean",
-        180
+        190
     ],
     "Finset.supports_iff": [
         "Nominal/Basic/Support.lean",
-        185
+        195
     ],
     "Support.apply": [
         "Nominal/Basic/Support.lean",
-        195
+        205
     ],
     "Support.mem_apply_iff": [
         "Nominal/Basic/Support.lean",
-        201
+        211
     ],
     "Supports.lift": [
         "Nominal/Basic/Support.lean",
-        209
+        219
     ],
     "Supports.apply_iff": [
         "Nominal/Basic/Support.lean",
-        215
+        225
     ],
     "Support.lift": [
         "Nominal/Basic/Support.lean",
-        221
+        231
     ],
     "Support.mem_lift": [
         "Nominal/Basic/Support.lean",
-        228
+        238
     ],
     "Finsupp.apply": [
         "Nominal/Basic/Support.lean",
-        234
+        244
     ],
     "Finsupp.lift": [
         "Nominal/Basic/Support.lean",
-        241
+        251
     ],
     "Finsupp.liftNominal": [
         "Nominal/Basic/Support.lean",
-        248
+        258
     ],
     "Supports": [
         "Nominal/Basic/Supports.lean",
