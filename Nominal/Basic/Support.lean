@@ -267,3 +267,17 @@ def Finsupp.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 
 def Finsupp.liftNominal [Infinite 𝔸] [HasPerm 𝔸 α] [Nominal 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] (f : F)
     {x : α} (t : Finset 𝔸) (h : supp (f x) = t) : Finsupp 𝔸 x :=
   Finsupp.lift ((Nominal.finsupp (f x)).change t h)
+
+/-- The *transposition lemma*. -/
+def Finsupp.transposition {α : Sort*} [MulPerm 𝔸 α] (t : α → Finset 𝔸)
+    (h₁ : ∀ π : Finperm 𝔸, ∀ x : α, π ⬝ t x = t (π ⬝ x))
+    (h₂ : ∀ x : α, ∀ a ∉ t x, ∀ b ∉ t x, .swap a b ⬝ x = x)
+    (x : α) : Finsupp 𝔸 x where
+  supp := t x
+  supports π hπ := by
+    induction π using Finperm.swap_induction_left with
+    | one => rw [one_perm]
+    | swap π a b ha₁ ha₂ ih =>
+      rw [mul_perm]
+      sorry
+  isBot := sorry

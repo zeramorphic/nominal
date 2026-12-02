@@ -36,6 +36,11 @@ instance : EquivLike (Finperm α) α α where
 theorem mem_support_iff (π : Finperm α) : ∀ a, a ∈ π.support ↔ π a ≠ a :=
   π.mem_support_iff'
 
+theorem apply_mem_support (π : Finperm α) (x : α) (h : x ∈ π.support) :
+    π x ∈ π.support := by
+  rw [mem_support_iff] at h ⊢
+  rwa [ne_eq, EmbeddingLike.apply_eq_iff_eq, ← ne_eq]
+
 @[ext]
 theorem ext {π₁ π₂ : Finperm α} (h : ∀ a, π₁ a = π₂ a) : π₁ = π₂ :=
   DFunLike.ext π₁ π₂ h
@@ -316,6 +321,108 @@ theorem swap_induction_left [DecidableEq α] (p : Finperm α → Prop)
     rwa [inv_inv] at this
   · aesop
   · aesop
+
+def subtype (π : Finperm α) (p : α → Prop) (hp : ∀ x ∈ π.support, p x) :
+    Finperm {x : α // p x} where
+  toFun x := ⟨π x.val, by
+    by_cases h : x.val ∈ π.support
+    · apply hp
+      exact apply_mem_support π x h
+    · rw [mem_support_iff, ne_eq, not_not] at h
+      rw [h]
+      exact x.prop⟩
+  invFun x := ⟨π.symm x.val, by
+    by_cases h : x.val ∈ π.symm.support
+    · apply hp
+      exact apply_mem_support π.symm x h
+    · rw [mem_support_iff, ne_eq, not_not] at h
+      rw [h]
+      exact x.prop⟩
+  left_inv _ := Subtype.val_injective (π.left_inv _)
+  right_inv _ := Subtype.val_injective (π.right_inv _)
+  support := π.support.attach.map ⟨λ x ↦ ⟨x.val, hp x.val x.prop⟩, λ x y h ↦ by aesop⟩
+  mem_support_iff' := by
+    rintro ⟨a, ha⟩
+    simp only [Finset.mem_map, Finset.mem_attach, true_and, Subtype.exists, mem_support_iff, ne_eq,
+      Subtype.mk.injEq]
+    constructor
+    · rintro ⟨b, hb, ⟨⟩⟩
+      exact hb
+    · rintro ha'
+      exact ⟨a, ha', rfl⟩
+
+def unsubtype {p : α → Prop} (π : Finperm {x : α // p x}) [DecidablePred p] :
+    Finperm α where
+  toFun x := if h : p x then π ⟨x, h⟩ else x
+  invFun x := if h : p x then π.symm ⟨x, h⟩ else x
+  left_inv x := by
+    dsimp only
+    split_ifs with h₁ h₂
+    · exact congr_arg Subtype.val (π.left_inv ⟨x, h₁⟩)
+    · cases h₂ (π ⟨x, h₁⟩).prop
+    · rfl
+  right_inv x := by
+    dsimp only
+    split_ifs with h₁ h₂
+    · exact congr_arg Subtype.val (π.right_inv ⟨x, h₁⟩)
+    · cases h₂ (π.symm ⟨x, h₁⟩).prop
+    · rfl
+  support := π.support.map ⟨Subtype.val, Subtype.val_injective⟩
+  mem_support_iff' := by
+    intro x
+    simp only [Finset.mem_map, mem_support_iff, ne_eq, Function.Embedding.coeFn_mk, Subtype.exists,
+      exists_and_right, exists_eq_right, dite_eq_right_iff, not_forall]
+    constructor
+    · rintro ⟨hx, h⟩
+      use hx
+      contrapose h
+      apply Subtype.coe_injective
+      exact h
+    · aesop
+
+theorem unsubtype_1 (p : α → Prop) [DecidablePred p] :
+    unsubtype (Finperm.refl {x : α // p x}) = Finperm.refl _ := by
+  ext
+  simp [Finperm.refl, Finperm.unsubtype]
+
+@[elab_as_elim]
+theorem swap_induction_outside [DecidableEq α] (p : Finperm α → Prop) (s : Finset α)
+    (one : p 1) (swap : ∀ π, ∀ a ∉ s, ∀ b ∉ s, p π → p (π * swap a b)) :
+    ∀ π, π.support ∩ s = ∅ → p π := by
+  intro π hπ
+  have := swap_induction_right (α := {x : α // x ∉ s})
+    (λ π ↦ p π.unsubtype) ?_ ?_ (π.subtype (λ x ↦ x ∉ s) ?_)
+  · convert this
+    ext a
+    suffices a ∈ s → π a = a by simpa [subtype, unsubtype]
+    intro ha
+    rw [← Finset.disjoint_iff_inter_eq_empty, Finset.disjoint_iff_ne] at hπ
+    simp only [mem_support_iff, ne_eq, Finset.forall_mem_not_eq] at hπ
+    grind
+  · convert one
+    exact unsubtype_1 _
+  · intro ρ a b ha hb hρ
+    convert swap ρ.unsubtype a a.prop b b.prop hρ
+    ext c
+    by_cases h : c ∈ s
+    · suffices Finperm.swap a.val b.val c = c by simp [unsubtype, h, this]
+      apply swap_apply_of_ne_of_ne
+      · rintro rfl
+        cases a.prop h
+      · rintro rfl
+        cases b.prop h
+    · by_cases ha : c = a
+      · simp [unsubtype, ha, a.prop, b.prop]
+      by_cases hb : c = b
+      · simp [unsubtype, hb, a.prop, b.prop]
+      simp only [unsubtype, coe_mul, Function.comp_apply, dite_not, mk_apply, coe_fn_mk, h,
+        ↓reduceDIte, swap_apply_of_ne_of_ne ha hb]
+      congr
+      apply swap_apply_of_ne_of_ne <;>
+      · rintro rfl
+        contradiction
+  · rw [← Finset.disjoint_iff_inter_eq_empty, Finset.disjoint_iff_ne] at hπ
+    grind
 
 theorem mul_swap [DecidableEq α] (π : Finperm α) (a b : α) :
     π * swap a b = swap (π a) (π b) * π := by
