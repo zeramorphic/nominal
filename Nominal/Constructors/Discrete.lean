@@ -67,13 +67,13 @@ protected theorem IsDiscrete.supports {α : Sort*} [HasPerm 𝔸 α] [IsDiscrete
   simp
 
 @[simp]
-protected theorem IsDiscrete.supp_eq [Infinite 𝔸] {α : Sort*} [Nominal 𝔸 α] [IsDiscrete 𝔸 α]
+protected theorem IsDiscrete.supp_eq [Infinite 𝔸] {α : Type*} [Nominal 𝔸 α] [IsDiscrete 𝔸 α]
     (x : α) : supp (𝔸 := 𝔸) x = ∅ := by
   rw [← Finset.subset_empty]
   exact supp_subset _ (IsDiscrete.supports x ∅)
 
 @[simp]
-protected theorem IsDiscrete.fresh_left {α β : Sort*} [HasPerm 𝔸 α] [HasPerm 𝔸 β] [IsDiscrete 𝔸 α]
+protected theorem IsDiscrete.fresh_left {α β : Type*} [HasPerm 𝔸 α] [HasPerm 𝔸 β] [IsDiscrete 𝔸 α]
     (x : α) (y : β) : x #[𝔸] y ↔ Nonempty (Support 𝔸 y) := by
   constructor
   · rintro ⟨s, t, h⟩
@@ -82,7 +82,7 @@ protected theorem IsDiscrete.fresh_left {α β : Sort*} [HasPerm 𝔸 α] [HasPe
     exact ⟨⟨∅, IsDiscrete.supports x ∅⟩, t, by simp⟩
 
 @[simp]
-protected theorem Discrete.fresh_right {α β : Sort*} [HasPerm 𝔸 α] [HasPerm 𝔸 β] [IsDiscrete 𝔸 β]
+protected theorem Discrete.fresh_right {α β : Type*} [HasPerm 𝔸 α] [HasPerm 𝔸 β] [IsDiscrete 𝔸 β]
     (x : α) (y : β) : x #[𝔸] y ↔ Nonempty (Support 𝔸 x) := by
   constructor
   · rintro ⟨s, t, h⟩
@@ -91,7 +91,7 @@ protected theorem Discrete.fresh_right {α β : Sort*} [HasPerm 𝔸 α] [HasPer
     exact ⟨s, ⟨∅, IsDiscrete.supports y ∅⟩, by simp⟩
 
 @[expose]
-def PUnit.terminal {α : Sort*} [HasPerm 𝔸 α] :
+def PUnit.terminal {α : Type*} [HasPerm 𝔸 α] :
     α →ₑ[𝔸] PUnit where
   toFun x := .unit
   map_perm' := by simp

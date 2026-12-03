@@ -8,7 +8,7 @@ public section
 # Freshness
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α α' β β' : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α α' β β' : Type*}
 
 /-- `x` is *fresh for* `y` when their supports are disjoint.
 We write this in a slightly convoluted way to ensure that this is defined

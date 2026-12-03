@@ -1,8 +1,9 @@
 module
 
+public import Mathlib.CategoryTheory.Monad.Comonadicity
 public import Nominal.Constructors.Junk
+public import Nominal.Category.Limits
 public import Nominal.Category.Monoidal
-public import Nominal.Structure.SepMonoid
 
 @[expose] public section
 
@@ -15,7 +16,8 @@ and with linear maps.
 
 open CategoryTheory ConcreteCategory
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸]
+universe u u₀ u₁ u₂ v₁ v₂
+variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 
 @[simps]
 def linForget : LinearCat 𝔸 ⥤ NominalCat 𝔸 where
@@ -56,11 +58,6 @@ def junkAdj : linForget (𝔸 := 𝔸) ⊣ junk where
     · rfl
     · simp
       change Junk.junk (Junk.map Junk.val (Junk.unit x)) = Junk.junk x
-      -- erw [LinearCat.hom_ofHom, LinearCat.hom_ofHom, NominalCat.hom_ofHom, Junk.map_junk,
-      --   Junk.unit_val x, Junk.unit_junk x, Finset.union_empty, Junk.supp_eq]
-      -- have := x.fresh
-      -- simp only [Nominal.fresh_iff, Finset.supp_eq, Finset.biUnion_supp_name,
-      --   Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, not_and] at this
       ext a
       erw [Junk.map_junk]
       simp only [Junk.unit_val, Junk.unit_junk, Finset.union_empty, Finset.mem_sdiff]
@@ -79,3 +76,55 @@ instance : (junk (𝔸 := 𝔸)).LaxMonoidal :=
   junkAdj.rightAdjointLaxMonoidal
 
 instance : (junkAdj (𝔸 := 𝔸)).IsMonoidal where
+
+def NominalCat.connectedLimit_isLimit
+    {J : Type v₁} [Inhabited J] [Category.{v₂} J] [IsConnected J]
+    (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸) :
+    Limits.IsLimit (linForget.mapCone (LinearCat.limit.{u} K)) where
+  lift s := ⟨λ x ↦ ⟨supp (s.π.app default x), λ j ↦ s.π.app j x,
+        λ j₁ j₂ f ↦ EquivariantMap.ext_iff.mp (NominalCat.hom_ext_iff.mp (s.w f)) x,
+        λ j ↦ by
+          refine Finset.eq_of_veq (congrArg Finset.val
+            (CategoryTheory.induct_on_objects
+              (p := {j : J | supp (𝔸 := 𝔸) (s.π.app j x) = supp (s.π.app default x)})
+              rfl ?_ j))
+          intro j₁ j₂ f
+          simp only [Functor.comp_obj, Functor.const_obj_obj, Set.mem_ofPred_eq, ← s.w f,
+            Functor.comp_map, linForget_map]
+          change _ ↔ supp (K.map f _) = _
+          erw [supp_apply_eq (K.map f).hom ((s.π.app j₁).hom' x)]
+          rfl⟩,
+      λ π x ↦ by aesop⟩
+  fac s j := rfl
+  uniq s m h := by
+    ext x : 2
+    apply LinearCat.Limit.ext
+    · change (m x).supp' = supp (s.π.app default x)
+      rw [((m x).get'_supp default).symm]
+      rw [← h]
+      rfl
+    · intro j
+      change (m x).get' j = (hom (s.π.app j)) x
+      rw [← h j]
+      rfl
+
+instance instPreservesConnectedLimits
+    (J : Type v₁) [Category.{v₂} J] [IsConnected J] :
+    Limits.PreservesLimitsOfShape J (linForget.{u₀, max u u₀ v₁ v₂} (𝔸 := 𝔸)) where
+  preservesLimit {K} :=
+    Limits.preservesLimit_of_preserves_limit_cone (t := LinearCat.limit.{u} K)
+    (LinearCat.limit_isLimit K)
+    (letI : Inhabited J := ⟨Classical.arbitrary J⟩; NominalCat.connectedLimit_isLimit K)
+
+instance : (linForget (𝔸 := 𝔸)).ReflectsIsomorphisms where
+  reflects {A B} := by
+    rintro ⟨f⟩ ⟨g, hg₁, hg₂⟩
+    rw [NominalCat.Hom.ext_iff, EquivariantMap.ext_iff] at hg₁ hg₂
+    exact (LinearCat.mkIso (𝔸 := 𝔸) ⟨f.toEquivariantMap, g, hg₁, hg₂⟩).isIso_hom
+
+instance : Comonad.PreservesLimitOfIsCoreflexivePair (linForget.{u₀, max u u₀} (𝔸 := 𝔸)) where
+  out _ _ _ _ _ :=
+    (instPreservesConnectedLimits (J := Limits.WalkingParallelPair) (𝔸 := 𝔸)).preservesLimit
+
+instance : ComonadicLeftAdjoint (linForget (𝔸 := 𝔸)) :=
+  Comonad.comonadicOfHasPreservesCoreflexiveEqualizersOfReflectsIsomorphisms junkAdj

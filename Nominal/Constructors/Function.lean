@@ -13,7 +13,7 @@ The structure on equivariant and linear maps is discrete, precisely
 because the elements are already equivariant.
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}
 
 instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : MulPerm 𝔸 (α → β) where
   perm π f x := π ⬝ f (π⁻¹ ⬝ x)

@@ -2,6 +2,8 @@ module
 
 public import Nominal.Constructors.Function
 public import Nominal.Constructors.Tensor
+public import Nominal.Modal.Equivariant
+public import Nominal.Modal.Discrete
 
 @[expose]
 public section
@@ -13,13 +15,13 @@ In this file, we define the nominal set that internalises `α →ₗ[𝔸] β` i
 of nominal sets and linear maps.
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Type*}
 
 /-- The type of internal linear maps from `α` to `β`.
 This is always a nominal set, even when `α` and `β` are not. Therefore, we use a somewhat
 convoluted definition to ensure that this is always well-defined. -/
 structure InternalLinearMap (𝔸 : Type*) [DecidableEq 𝔸]
-    (α β : Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] where
+    (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] where
   supp' : Finset 𝔸
   toFun (x : α) : x #[𝔸] supp' → β
   map_perm' (x : α) (π : Finperm 𝔸) (hπ : ∀ a ∈ supp', π a = a)
@@ -307,3 +309,38 @@ def InternalLinearMap.precomp [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 
 def InternalLinearMap.postcomp [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     (f : β →ₗ[𝔸] γ) : (α →ᵢₗ[𝔸] β) →ₗ[𝔸] α →ᵢₗ[𝔸] γ :=
   curryEquiv (eval.trans f)
+
+/-!
+## Equivariant elements
+-/
+
+def InternalLinearMap.eqvEquiv [Nominal 𝔸 α] [Nominal 𝔸 β] :
+    Eqv 𝔸 (α →ᵢₗ[𝔸] β) ≃[𝔸] Discrete (α →ₗ[𝔸] β) where
+  toFun f := ⟨{
+    toFun x := f.val x (by simp [Nominal.fresh_iff, f.supp_val])
+    map_perm' π x := f.val.map_perm x π (by simp) _
+    supports_of_map_supports' x s hs := by
+      rw [supports_iff] at hs ⊢
+      simp only [supp_apply_eq, Eqv.supp_val, Finset.empty_subset, sup_of_le_right] at hs
+      exact hs
+  }⟩
+  invFun f := ⟨{
+      supp' := ∅
+      toFun x _ := f.ofDisc x
+      map_perm' _ _ _ _ _ := EquivariantClass.map_perm _ _ _
+      supports_of_map_supports' x _ s hs := by
+        rw [supports_iff] at hs ⊢
+        rwa [_root_.supp_apply_eq] at hs
+      supp'_subset_of_map_supports' _ _ s _ := Finset.empty_subset s
+    },
+    by rw [equivariant_iff]; rfl⟩
+  left_inv := by
+    rintro ⟨⟨s, h₁, h₂, h₃, h₄⟩, h₅⟩
+    simp only [equivariant_iff, supp_mk_eq] at h₅
+    cases h₅
+    simp
+  right_inv := by
+    rintro ⟨f⟩
+    ext
+    simp
+  map_perm' := by aesop

@@ -6,9 +6,9 @@ public import Nominal.Constructors.List
 # Labellings of supports
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {α β γ δ : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {α β γ δ : Type*}
 
-structure Labelled (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸] (α : Sort*) [MulPerm 𝔸 α] where
+structure Labelled (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸] (α : Type*) [MulPerm 𝔸 α] where
   val' : α
   atoms' : List 𝔸
   atoms'_nodup : atoms'.Nodup

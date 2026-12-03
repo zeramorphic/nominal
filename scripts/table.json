@@ -43,241 +43,261 @@
         "Nominal/Basic/Finperm.lean",
         35
     ],
-    "Finperm.ext": [
+    "Finperm.apply_mem_support": [
         "Nominal/Basic/Finperm.lean",
         38
     ],
-    "Finperm.toEquiv_apply": [
+    "Finperm.ext": [
         "Nominal/Basic/Finperm.lean",
-        42
+        43
     ],
-    "Finperm.toEquiv_symm": [
+    "Finperm.toEquiv_apply": [
         "Nominal/Basic/Finperm.lean",
         47
     ],
-    "Finperm.ofSubset": [
+    "Finperm.toEquiv_symm": [
         "Nominal/Basic/Finperm.lean",
         52
     ],
-    "Finperm.ofSubset_support_subset": [
+    "Finperm.ofSubset": [
         "Nominal/Basic/Finperm.lean",
-        58
+        57
     ],
-    "Finperm.refl": [
+    "Finperm.ofSubset_support_subset": [
         "Nominal/Basic/Finperm.lean",
         63
     ],
+    "Finperm.refl": [
+        "Nominal/Basic/Finperm.lean",
+        68
+    ],
     "Finperm.symm": [
         "Nominal/Basic/Finperm.lean",
-        69
+        74
     ],
     "Finperm.trans": [
         "Nominal/Basic/Finperm.lean",
-        77
+        82
     ],
     "Finperm.instGroupOfDecidableEq": [
         "Nominal/Basic/Finperm.lean",
-        86
+        91
     ],
     "Finperm.one_apply": [
         "Nominal/Basic/Finperm.lean",
-        98
+        103
     ],
     "Finperm.mul_apply": [
         "Nominal/Basic/Finperm.lean",
-        102
+        107
     ],
     "Finperm.coe_one": [
         "Nominal/Basic/Finperm.lean",
-        106
+        111
     ],
     "Finperm.coe_mul": [
         "Nominal/Basic/Finperm.lean",
-        111
+        116
     ],
     "Finperm.one_support": [
         "Nominal/Basic/Finperm.lean",
-        116
+        121
     ],
     "Finperm.mul_support_subset": [
         "Nominal/Basic/Finperm.lean",
-        121
+        126
     ],
     "Finperm.inv_apply_self": [
         "Nominal/Basic/Finperm.lean",
-        130
+        135
     ],
     "Finperm.apply_inv_self": [
         "Nominal/Basic/Finperm.lean",
-        135
+        140
     ],
     "Finperm.inv_apply_eq_iff_eq": [
         "Nominal/Basic/Finperm.lean",
-        140
+        145
     ],
     "Finperm.inv_support": [
         "Nominal/Basic/Finperm.lean",
-        144
+        149
     ],
     "Finperm.mk_apply": [
         "Nominal/Basic/Finperm.lean",
-        149
+        154
     ],
     "Finperm.mk_inv_apply": [
         "Nominal/Basic/Finperm.lean",
-        154
+        159
     ],
     "Finperm.copy": [
         "Nominal/Basic/Finperm.lean",
-        160
+        165
     ],
     "Finperm.coe_copy": [
         "Nominal/Basic/Finperm.lean",
-        171
+        176
     ],
     "Finperm.swap": [
         "Nominal/Basic/Finperm.lean",
-        177
+        182
     ],
     "Finperm.swap_apply_def": [
         "Nominal/Basic/Finperm.lean",
-        182
+        187
     ],
     "Finperm.swap_apply_left": [
         "Nominal/Basic/Finperm.lean",
-        186
+        191
     ],
     "Finperm.swap_apply_right": [
         "Nominal/Basic/Finperm.lean",
-        191
+        196
     ],
     "Finperm.swap_apply_of_ne_of_ne": [
         "Nominal/Basic/Finperm.lean",
-        196
+        201
     ],
     "Finperm.swap_self": [
         "Nominal/Basic/Finperm.lean",
-        201
+        206
     ],
     "Finperm.swap_comm": [
         "Nominal/Basic/Finperm.lean",
-        208
+        213
     ],
     "Finperm.swap_swap": [
         "Nominal/Basic/Finperm.lean",
-        214
+        219
     ],
     "Finperm.swap_swap_apply": [
         "Nominal/Basic/Finperm.lean",
-        221
+        226
     ],
     "Finperm.swap_inv": [
         "Nominal/Basic/Finperm.lean",
-        226
+        231
     ],
     "Finperm.swap_triple": [
         "Nominal/Basic/Finperm.lean",
-        231
+        236
     ],
     "Finperm.swap_triple'": [
         "Nominal/Basic/Finperm.lean",
-        237
+        242
     ],
     "Finperm.swap_pair": [
         "Nominal/Basic/Finperm.lean",
-        243
+        248
     ],
     "Finperm.remove": [
         "Nominal/Basic/Finperm.lean",
-        247
+        252
     ],
     "Finperm.remove_apply": [
         "Nominal/Basic/Finperm.lean",
-        258
+        263
     ],
     "Finperm.remove_mul_eq": [
         "Nominal/Basic/Finperm.lean",
-        262
+        267
     ],
     "Finperm.remove_support_subset": [
         "Nominal/Basic/Finperm.lean",
-        267
+        272
     ],
     "Finperm.notMem_remove_support": [
         "Nominal/Basic/Finperm.lean",
-        271
+        276
     ],
     "Finperm.remove_support_ssubset": [
         "Nominal/Basic/Finperm.lean",
-        276
+        281
     ],
     "Finperm.swap_induction_right": [
         "Nominal/Basic/Finperm.lean",
-        284
+        289
     ],
     "Finperm.swap_induction_left": [
         "Nominal/Basic/Finperm.lean",
-        308
+        313
     ],
-    "Finperm.mul_swap": [
+    "Finperm.subtype": [
         "Nominal/Basic/Finperm.lean",
-        319
+        324
     ],
-    "Finperm.swap_mul": [
+    "Finperm.unsubtype": [
         "Nominal/Basic/Finperm.lean",
-        335
+        353
     ],
-    "Finperm.toPerm": [
-        "Nominal/Basic/Finperm.lean",
-        339
-    ],
-    "Finperm.toPerm_apply": [
-        "Nominal/Basic/Finperm.lean",
-        350
-    ],
-    "Finperm.swapsFun": [
-        "Nominal/Basic/Finperm.lean",
-        360
-    ],
-    "Finperm.swapsFun_involutive": [
-        "Nominal/Basic/Finperm.lean",
-        368
-    ],
-    "Finperm.swaps": [
+    "Finperm.unsubtype_1": [
         "Nominal/Basic/Finperm.lean",
         382
     ],
+    "Finperm.swap_induction_outside": [
+        "Nominal/Basic/Finperm.lean",
+        387
+    ],
+    "Finperm.mul_swap": [
+        "Nominal/Basic/Finperm.lean",
+        426
+    ],
+    "Finperm.swap_mul": [
+        "Nominal/Basic/Finperm.lean",
+        442
+    ],
+    "Finperm.toPerm": [
+        "Nominal/Basic/Finperm.lean",
+        446
+    ],
+    "Finperm.toPerm_apply": [
+        "Nominal/Basic/Finperm.lean",
+        457
+    ],
+    "Finperm.swapsFun": [
+        "Nominal/Basic/Finperm.lean",
+        467
+    ],
+    "Finperm.swapsFun_involutive": [
+        "Nominal/Basic/Finperm.lean",
+        475
+    ],
+    "Finperm.swaps": [
+        "Nominal/Basic/Finperm.lean",
+        489
+    ],
     "Finperm.swaps_inv": [
         "Nominal/Basic/Finperm.lean",
-        405
+        512
     ],
     "Finperm.swaps_support": [
         "Nominal/Basic/Finperm.lean",
-        410
+        517
     ],
     "Finperm.swaps_swaps": [
         "Nominal/Basic/Finperm.lean",
-        415
+        522
     ],
     "Finperm.swaps_eq_of_mem\u2081": [
         "Nominal/Basic/Finperm.lean",
-        421
+        528
     ],
     "Finperm.swaps_eq_of_mem\u2082": [
         "Nominal/Basic/Finperm.lean",
-        427
+        534
     ],
     "Finperm.swaps_eq_of_notMem": [
         "Nominal/Basic/Finperm.lean",
-        434
+        541
     ],
     "Finperm.Embedding.mk_apply": [
         "Nominal/Basic/Finperm.lean",
-        440
+        547
     ],
     "Finperm.Equiv.mk_apply": [
         "Nominal/Basic/Finperm.lean",
-        445
+        552
     ],
     "Fresh": [
         "Nominal/Basic/Fresh.lean",
@@ -1174,6 +1194,14 @@
     "Finsupp.liftNominal": [
         "Nominal/Basic/Support.lean",
         264
+    ],
+    "Finsupp.transpositionAux": [
+        "Nominal/Basic/Support.lean",
+        270
+    ],
+    "Finsupp.transposition": [
+        "Nominal/Basic/Support.lean",
+        284
     ],
     "Supports": [
         "Nominal/Basic/Supports.lean",
@@ -2605,135 +2633,139 @@
     ],
     "InternalLinearMap": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        17
+        19
     ],
     "_aux_Nominal_Constructors_InternalLinearMap___macroRules_InternalLinearMapNotation_1": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        32
+        34
     ],
     "InternalLinearMap.ext'": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        34
+        36
     ],
     "instMulPermInternalLinearMap": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        42
+        44
     ],
     "InternalLinearMap.supp''": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        71
+        73
     ],
     "instNominalInternalLinearMapOfInfinite": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        96
+        98
     ],
     "InternalLinearMap.supp_mk_eq": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        99
+        101
     ],
     "InternalLinearMap.coe": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        111
+        113
     ],
     "instCoeFunInternalLinearMapForallForallFresh": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        114
+        116
     ],
     "InternalLinearMap.apply_mk_eq": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        123
+        125
     ],
     "InternalLinearMap.ext": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        129
+        131
     ],
     "InternalLinearMap.map_perm_aux": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        135
+        137
     ],
     "InternalLinearMap.map_perm": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        142
+        144
     ],
     "InternalLinearMap.map_perm_aux'": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        148
+        150
     ],
     "InternalLinearMap.map_perm_rev": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        155
+        157
     ],
     "InternalLinearMap.perm_map": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        162
+        164
     ],
     "InternalLinearMap.supports_of_map_supports": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        168
+        170
     ],
     "InternalLinearMap.supp_subset_of_map_supports": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        175
+        177
     ],
     "InternalLinearMap.supports_apply": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        180
+        182
     ],
     "InternalLinearMap.supp_apply_eq": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        189
+        191
     ],
     "InternalLinearMap.eval": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        210
+        212
     ],
     "InternalLinearMap.curry": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        219
+        221
     ],
     "InternalLinearMap.curry_supp": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        244
+        246
     ],
     "InternalLinearMap.curry_apply": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        250
+        252
     ],
     "InternalLinearMap.uncurry": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        256
+        258
     ],
     "InternalLinearMap.uncurry_apply": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        261
+        263
     ],
     "InternalLinearMap.uncurry_curry": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        267
+        269
     ],
     "InternalLinearMap.curry_uncurry": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        273
+        275
     ],
     "InternalLinearMap.curryEquiv": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        279
+        281
     ],
     "InternalLinearMap.curryEquiv_apply": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        286
+        288
     ],
     "InternalLinearMap.curryEquiv_symm_apply": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        292
+        294
     ],
     "InternalLinearMap.precomp": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        302
+        304
     ],
     "InternalLinearMap.postcomp": [
         "Nominal/Constructors/InternalLinearMap.lean",
-        306
+        308
+    ],
+    "InternalLinearMap.eqvEquiv": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        316
     ],
     "InternalPi": [
         "Nominal/Constructors/InternalPi.lean",

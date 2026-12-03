@@ -20,7 +20,7 @@ universe u u₀
 
 variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 
-instance NominalCat.instMonoidalCategory : MonoidalCategory (NominalCat 𝔸) where
+instance NominalCat.instMonoidalCategory : MonoidalCategory (NominalCat.{max u u₀} 𝔸) where
   tensorObj α β := .of (α ⊗[𝔸] β)
   whiskerLeft α β γ f := ofHom (Tensor.secondₑ (𝔸 := 𝔸) f.hom)
   whiskerRight f α := ofHom (Tensor.firstₑ (𝔸 := 𝔸) f.hom)
@@ -40,7 +40,7 @@ theorem NominalCat.tensorObj {α β : NominalCat 𝔸} :
 
 @[simp]
 theorem NominalCat.tensorUnit :
-    𝟙_ (NominalCat.{u} 𝔸) = .of PUnit.{u + 1} :=
+    𝟙_ (NominalCat.{max u u₀} 𝔸) = .of PUnit :=
   rfl
 
 @[simp]
@@ -53,7 +53,7 @@ theorem NominalCat.whiskerRight {α β γ : NominalCat 𝔸} (f : β ⟶ γ) :
     (f ▷ α).hom = Tensor.firstₑ f.hom :=
   rfl
 
-instance LinearCat.instMonoidalCategory : MonoidalCategory (LinearCat 𝔸) where
+instance LinearCat.instMonoidalCategory : MonoidalCategory (LinearCat.{max u u₀} 𝔸) where
   tensorObj α β := .of (α ⊗[𝔸] β)
   whiskerLeft α β γ f := ofHom (Tensor.secondₗ (𝔸 := 𝔸) f.hom)
   whiskerRight f α := ofHom (Tensor.firstₗ (𝔸 := 𝔸) f.hom)
@@ -73,7 +73,7 @@ theorem LinearCat.tensorObj {α β : LinearCat 𝔸} :
 
 @[simp]
 theorem LinearCat.tensorUnit :
-    𝟙_ (LinearCat.{u} 𝔸) = .of PUnit.{u + 1} :=
+    𝟙_ (LinearCat.{max u u₀} 𝔸) = .of PUnit :=
   rfl
 
 @[simp]

@@ -11,9 +11,7 @@ Pullbacks in the categories of nominal sets with equivariant and with linear map
 are created in the same way as in Set.
 -/
 
--- TODO: Wide pullbacks.
-
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Type*}
 
 structure Pullback {F G : Type*} [FunLike F α γ] [FunLike G β γ]
     (f : F) (g : G) where

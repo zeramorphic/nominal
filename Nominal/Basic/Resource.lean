@@ -11,7 +11,7 @@ public import Nominal.Constructors.Function
 We define the notion of a *resource set*, and show that they are exactly equal to nominal sets.
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {α β : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {α β : Type*}
 
 class Resourced (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) [MulPerm 𝔸 α] where
   res : α → Finset 𝔸

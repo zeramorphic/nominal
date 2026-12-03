@@ -8,7 +8,7 @@ public import Nominal.Constructors.Discrete
 # Connected components
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*} [MulPerm 𝔸 α] [MulPerm 𝔸 β]
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*} [MulPerm 𝔸 α] [MulPerm 𝔸 β]
 
 structure Components' (𝔸 : Type*) (α : Sort*) where
   val : α
@@ -21,7 +21,7 @@ instance Components'.instSetoid : Setoid (Components' 𝔸 α) where
     · rintro x y ⟨π, hπ⟩; use π⁻¹; simp [← hπ]
     · rintro x y z ⟨π₁, hπ₁⟩ ⟨π₂, hπ₂⟩; use π₂ * π₁; simp [hπ₁, hπ₂]
 
-def Components (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) [MulPerm 𝔸 α] :=
+def Components (𝔸 : Type*) [DecidableEq 𝔸] (α : Type*) [MulPerm 𝔸 α] :=
   Quotient (Components'.instSetoid (𝔸 := 𝔸) (α := α))
 
 def Components.mk (x : α) : Components 𝔸 α :=
@@ -41,7 +41,7 @@ protected theorem Components.inductionOn {motive : Components 𝔸 α → Prop}
     (q : Components 𝔸 α) (h : (a : α) → motive (Components.mk a)) : motive q :=
   Quotient.inductionOn q (λ a ↦ h a.val)
 
-def Components.suppSize [Infinite 𝔸] {α : Sort*} [Nominal 𝔸 α] : Components 𝔸 α → ℕ :=
+def Components.suppSize [Infinite 𝔸] {α : Type*} [Nominal 𝔸 α] : Components 𝔸 α → ℕ :=
   Components.lift (λ x ↦ (supp (𝔸 := 𝔸) x).card)
     (by rintro a b ⟨π, rfl⟩; rw [map_perm, Finset.perm_card])
 

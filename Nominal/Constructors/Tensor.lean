@@ -12,11 +12,11 @@ In this file, we define the tensor product of nominal sets, consisting of pairs
 -/
 
 universe u
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ δ : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ δ : Type*}
 
 /-- The tensor product of nominal sets `α` and `β` consists of the
 pairs `x : α` and `y : β` where `x # y`. -/
-structure Tensor (𝔸 : Type*) [DecidableEq 𝔸] (α β : Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] where
+structure Tensor (𝔸 : Type*) [DecidableEq 𝔸] (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] where
   fst' : α
   snd' : β
   fresh' : fst' #[𝔸] snd'
@@ -314,7 +314,7 @@ def Tensor.mapEquiv  [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulP
 
 @[expose]
 def Tensor.leftUnit [Nominal 𝔸 α] :
-    PUnit.{u} ⊗[𝔸] α ≃[𝔸] α where
+    PUnit.{u + 1} ⊗[𝔸] α ≃[𝔸] α where
   toFun := snd
   invFun x := ⟨.unit, x, by simp⟩
   map_perm' := by simp
@@ -331,7 +331,7 @@ theorem Tensor.leftUnit_symm_snd [Nominal 𝔸 α] (x : α) :
 
 @[expose]
 def Tensor.rightUnit [Nominal 𝔸 α] :
-    α ⊗[𝔸] PUnit.{u} ≃[𝔸] α where
+    α ⊗[𝔸] PUnit.{u + 1} ≃[𝔸] α where
   toFun := fst
   invFun x := ⟨x, .unit, by simp⟩
   map_perm' := by simp

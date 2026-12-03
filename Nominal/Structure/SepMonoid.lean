@@ -12,9 +12,9 @@ A monoid object in the category of nominal sets and linear maps is called a *sep
 The key fact is that generalised abstraction `[α](-)` over a separated monoid is a monad.
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α : Type*}
 
-class SepMul (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) [MulPerm 𝔸 α] where
+class SepMul (𝔸 : Type*) [DecidableEq 𝔸] (α : Type*) [MulPerm 𝔸 α] where
   sepMul : α ⊗[𝔸] α →ₗ[𝔸] α
 
 export SepMul (sepMul)

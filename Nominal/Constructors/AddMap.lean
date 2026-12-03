@@ -11,7 +11,7 @@ In this file we construct the right adjoint to the additive product `α &[𝔸] 
 Its elements are called *additive maps*.
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {α β γ : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {α β γ : Type*}
   [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
 
 /-- The type of additive maps from `α` to `β`.
@@ -20,7 +20,7 @@ the `s`-supported elements of `α` to the `s`-supported elements of `β`.
 We could write this in such a way that `α` and `β` need not be nominal,
 but it's more of a hassle to do so. -/
 structure AddMap (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
-    (α β : Sort*) [Nominal 𝔸 α] [Nominal 𝔸 β] where
+    (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] where
   supp' : Finset 𝔸
   toFun (x : α) : supp x = supp' → β
   map_supp' (x : α) (hx : supp x = supp') :

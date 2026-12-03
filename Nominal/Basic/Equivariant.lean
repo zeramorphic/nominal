@@ -34,14 +34,14 @@ theorem Equivariant.supports {α : Sort*} [HasPerm 𝔸 α]
     Supports s x :=
   λ π _ ↦ hx π
 
-theorem Equivariant.supp_eq_empty [Infinite 𝔸] {α : Sort*} [Nominal 𝔸 α]
+theorem Equivariant.supp_eq_empty [Infinite 𝔸] {α : Type*} [Nominal 𝔸 α]
     {x : α} (hx : Equivariant 𝔸 x) :
     supp (𝔸 := 𝔸) x = ∅ := by
   rw [← Finset.subset_empty]
   apply supp_subset
   exact Equivariant.supports hx _
 
-theorem Equivariant.of_supp_eq_empty [Infinite 𝔸] {α : Sort*} [Nominal 𝔸 α]
+theorem Equivariant.of_supp_eq_empty [Infinite 𝔸] {α : Type*} [Nominal 𝔸 α]
     {x : α} (hx : supp (𝔸 := 𝔸) x = ∅) :
     Equivariant 𝔸 x := by
   intro π
@@ -49,6 +49,6 @@ theorem Equivariant.of_supp_eq_empty [Infinite 𝔸] {α : Sort*} [Nominal 𝔸 
   intro a ha
   grind
 
-theorem equivariant_iff [Infinite 𝔸] {α : Sort*} [Nominal 𝔸 α] {x : α} :
+theorem equivariant_iff [Infinite 𝔸] {α : Type*} [Nominal 𝔸 α] {x : α} :
     Equivariant 𝔸 x ↔ supp (𝔸 := 𝔸) x = ∅ :=
   ⟨Equivariant.supp_eq_empty, Equivariant.of_supp_eq_empty⟩

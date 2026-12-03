@@ -8,11 +8,11 @@ public section
 # Equivariant and linear maps
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Type*}
 
 open Finperm
 
-structure EquivariantMap.{v, w} (𝔸 : Type*) (α : Sort v) (β : Sort w)
+structure EquivariantMap.{v, w} (𝔸 : Type*) (α : Type v) (β : Type w)
     [HasPerm 𝔸 α] [HasPerm 𝔸 β] : Type (max v w) where
   /-- The underlying function. -/
   protected toFun : α → β
@@ -21,7 +21,7 @@ structure EquivariantMap.{v, w} (𝔸 : Type*) (α : Sort v) (β : Sort w)
 
 notation:25 (name := EquivariantMapNotation) α " →ₑ[" 𝔸:25 "] " β:0 => EquivariantMap 𝔸 α β
 
-structure LinearMap (𝔸 : Type*) (α β : Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
+structure LinearMap (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     extends EquivariantMap 𝔸 α β where
   /-- The proposition that this function reflects supports. -/
   protected supports_of_map_supports' : ∀ (x : α), ∀ (s : Finset 𝔸),
@@ -29,7 +29,7 @@ structure LinearMap (𝔸 : Type*) (α β : Sort*) [HasPerm 𝔸 α] [HasPerm �
 
 notation:25 (name := LinearMapNotation) α " →ₗ[" 𝔸:25 "] " β:0 => LinearMap 𝔸 α β
 
-structure LinearEquiv (𝔸 : Type*) (α β : Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] extends α →ₑ[𝔸] β, α ≃ β
+structure LinearEquiv (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] extends α →ₑ[𝔸] β, α ≃ β
 
 notation:25 (name := LinearEquivNotation) α " ≃[" 𝔸:25 "] " β:0 => LinearEquiv 𝔸 α β
 
@@ -217,7 +217,7 @@ theorem LinearEquiv.toLinearMap_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : �
 -/
 
 @[expose]
-def EquivariantMap.refl (α : Sort*) [HasPerm 𝔸 α] : α →ₑ[𝔸] α where
+def EquivariantMap.refl (α : Type*) [HasPerm 𝔸 α] : α →ₑ[𝔸] α where
   toFun := id
   map_perm' _ _ := rfl
 
@@ -255,7 +255,7 @@ theorem EquivariantMap.trans_def [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm �
   rfl
 
 @[expose]
-def LinearMap.refl (α : Sort*) [HasPerm 𝔸 α] : α →ₗ[𝔸] α where
+def LinearMap.refl (α : Type*) [HasPerm 𝔸 α] : α →ₗ[𝔸] α where
   supports_of_map_supports' _ _ := id
   __ := EquivariantMap.refl α
 

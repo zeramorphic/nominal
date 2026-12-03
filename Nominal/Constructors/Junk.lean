@@ -17,9 +17,9 @@ J (f : A -> B) (a, s) = (f a, |a| - |f a| + s)
 ```
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Type*}
 
-structure Junk (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) [MulPerm 𝔸 α] where
+structure Junk (𝔸 : Type*) [DecidableEq 𝔸] (α : Type*) [MulPerm 𝔸 α] where
   val' : α
   junk' : Finset 𝔸
   fresh' : val' #[𝔸] junk'

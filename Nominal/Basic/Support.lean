@@ -8,7 +8,7 @@ public section
 # The support map
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}
 
 @[expose]
 def Support.cast [MulPerm 𝔸 α] {x y : α} (s : Support 𝔸 x) (h : x = y) :
@@ -111,7 +111,7 @@ theorem supports_iff [Infinite 𝔸] [Nominal 𝔸 α] (x : α) {t : Finset 𝔸
     Supports t x ↔ supp x ⊆ t :=
   ⟨supp_subset x, (supp_supports x).mono⟩
 
-instance [Infinite 𝔸] {α : Sort*} [Nominal 𝔸 α] (x : α) : Inhabited (Support 𝔸 x) :=
+instance [Infinite 𝔸] {α : Type*} [Nominal 𝔸 α] (x : α) : Inhabited (Support 𝔸 x) :=
   ⟨⟨supp x, supp_supports x⟩⟩
 
 @[simp]
@@ -189,7 +189,7 @@ protected theorem Finset.supp_name_eq [Infinite 𝔸] :
   simp
 
 /-- `Finset 𝔸` is terminal in `Nom_=`. -/
-theorem eq_supp {α : Sort*} [Infinite 𝔸] [Nominal 𝔸 α] (f : α →ₗ[𝔸] Finset 𝔸) :
+theorem eq_supp {α : Type*} [Infinite 𝔸] [Nominal 𝔸 α] (f : α →ₗ[𝔸] Finset 𝔸) :
     f = supp := by
   ext x : 1
   rw [← supp_apply_eq (𝔸 := 𝔸) f x, Finset.supp_name_eq, LinearMap.refl_apply]
@@ -283,7 +283,8 @@ theorem Finsupp.transpositionAux {α : Sort*} [MulPerm 𝔸 α]
     exact ha₁ (hπ a ha₂)
 
 /-- The *transposition lemma*. -/
-def Finsupp.transposition [Infinite 𝔸] {α : Sort*} [MulPerm 𝔸 α]
+@[expose]
+def Finsupp.transposition [Infinite 𝔸] {α : Type*} [MulPerm 𝔸 α]
     {F : Type*} (t : F) [EquivariantClass F 𝔸 α (Finset 𝔸)]
     (h : ∀ x : α, ∀ a ∉ t x, ∀ b ∉ t x, .swap a b ⬝ x = x)
     (x : α) : Finsupp 𝔸 x where

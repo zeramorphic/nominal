@@ -18,7 +18,7 @@ Such objects are called [codiscrete objects](https://ncatlab.org/nlab/show/codis
 Note that this theory only works in the category with linear maps, not equivariant maps.
 -/
 
-variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Sort*}
+variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Type*}
 
 inductive Codiscrete (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*)
   | injVal : α → Codiscrete 𝔸 α
