@@ -8,7 +8,7 @@ public section
 /-!
 # Junk functor
 
-This file introduces the *junk* functor `J : Nom -> Lin`,
+This file introduces the *junk* functor `J : Nom -> Nom_=`,
 defined on objects by `J A = A ⊗ Finset 𝔸`, and defined on morphisms
 in such a way that equivariant maps are transported to linear maps.
 Concretely, it is defined by

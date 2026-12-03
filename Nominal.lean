@@ -12,6 +12,7 @@ import Nominal.Basic.Supports
 import Nominal.Category.CartesianMonoidal
 import Nominal.Category.FinBij
 import Nominal.Category.Junk
+import Nominal.Category.Lafont
 import Nominal.Category.Limits
 import Nominal.Category.Monoidal
 import Nominal.Category.Nominal

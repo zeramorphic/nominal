@@ -11,7 +11,7 @@ In this file, we define the right adjoint to the equivariant modality in the cat
 of nominal sets and linear functions. For each type `α`, this defines a type `Codiscrete 𝔸 α`
 such that
 ```
-Type(Eqv 𝔸 α, β) ≅ Lin(α, Codiscrete 𝔸 α)
+Type(Eqv 𝔸 α, β) ≅ Nom_=(α, Codiscrete 𝔸 α)
 ```
 Such objects are called [codiscrete objects](https://ncatlab.org/nlab/show/codiscrete+object).
 

@@ -1001,55 +1001,55 @@
     ],
     "CorestrictL.ext'": [
         "Nominal/Basic/Restrict.lean",
-        181
+        183
     ],
     "instMulPermCorestrictL": [
         "Nominal/Basic/Restrict.lean",
-        197
+        199
     ],
     "CorestrictL.supp''": [
         "Nominal/Basic/Restrict.lean",
-        214
+        216
     ],
     "instNominalCorestrictL": [
         "Nominal/Basic/Restrict.lean",
-        232
+        234
     ],
     "CorestrictL.perm_val": [
         "Nominal/Basic/Restrict.lean",
-        236
+        238
     ],
     "CorestrictL.e": [
         "Nominal/Basic/Restrict.lean",
-        241
+        243
     ],
     "CorestrictL.ext": [
         "Nominal/Basic/Restrict.lean",
-        245
+        247
     ],
     "CorestrictL.map": [
         "Nominal/Basic/Restrict.lean",
-        253
+        255
     ],
     "CorestrictL.unit": [
         "Nominal/Basic/Restrict.lean",
-        266
+        268
     ],
     "CorestrictL.counit": [
         "Nominal/Basic/Restrict.lean",
-        274
+        276
     ],
     "CorestrictL.counit_naturality": [
         "Nominal/Basic/Restrict.lean",
-        291
+        293
     ],
     "CorestrictL.left_triangle": [
         "Nominal/Basic/Restrict.lean",
-        300
+        302
     ],
     "CorestrictL.right_triangle": [
         "Nominal/Basic/Restrict.lean",
-        316
+        318
     ],
     "Support.cast": [
         "Nominal/Basic/Support.lean",
