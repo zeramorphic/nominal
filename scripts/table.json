@@ -1,4 +1,20 @@
 {
+    "getLeanLibs": [
+        "/mk_all.lean",
+        21
+    ],
+    "mkAllCLI": [
+        "/mk_all.lean",
+        39
+    ],
+    "mkAll": [
+        "/mk_all.lean",
+        105
+    ],
+    "main": [
+        "/mk_all.lean",
+        124
+    ],
     "Equivariant": [
         "Nominal/Basic/Equivariant.lean",
         12
@@ -1333,27 +1349,123 @@
     ],
     "linForget": [
         "Nominal/Category/Junk.lean",
-        19
+        22
     ],
     "junk": [
         "Nominal/Category/Junk.lean",
-        24
+        27
     ],
     "instMonoidalLinearCatNominalCatLinForget": [
         "Nominal/Category/Junk.lean",
-        31
+        34
     ],
     "junkAdj": [
         "Nominal/Category/Junk.lean",
-        37
+        40
     ],
     "instLaxMonoidalNominalCatLinearCatJunk": [
         "Nominal/Category/Junk.lean",
-        77
+        75
     ],
     "instIsMonoidalLinearCatNominalCatJunkAdj": [
         "Nominal/Category/Junk.lean",
+        78
+    ],
+    "NominalCat.connectedLimit_isLimit": [
+        "Nominal/Category/Junk.lean",
         80
+    ],
+    "instPreservesConnectedLimits": [
+        "Nominal/Category/Junk.lean",
+        111
+    ],
+    "instReflectsIsomorphismsLinearCatNominalCatLinForget": [
+        "Nominal/Category/Junk.lean",
+        119
+    ],
+    "instPreservesLimitOfIsCoreflexivePairLinearCatNominalCatLinForget": [
+        "Nominal/Category/Junk.lean",
+        125
+    ],
+    "instLinForgetComonadic": [
+        "Nominal/Category/Junk.lean",
+        129
+    ],
+    "LinearCat.Limit": [
+        "Nominal/Category/Limits.lean",
+        20
+    ],
+    "instMulPermLimit": [
+        "Nominal/Category/Limits.lean",
+        26
+    ],
+    "LinearCat.Limit.supp''": [
+        "Nominal/Category/Limits.lean",
+        32
+    ],
+    "instNominalLimit": [
+        "Nominal/Category/Limits.lean",
+        37
+    ],
+    "LinearCat.Limit.get": [
+        "Nominal/Category/Limits.lean",
+        53
+    ],
+    "LinearCat.limit": [
+        "Nominal/Category/Limits.lean",
+        57
+    ],
+    "LinearCat.Limit.ext": [
+        "Nominal/Category/Limits.lean",
+        67
+    ],
+    "LinearCat.limit_isLimit": [
+        "Nominal/Category/Limits.lean",
+        73
+    ],
+    "instHasLimitsLinearCat": [
+        "Nominal/Category/Limits.lean",
+        91
+    ],
+    "LinearCat.Colimit'": [
+        "Nominal/Category/Limits.lean",
+        94
+    ],
+    "LinearCat.ColimitRel": [
+        "Nominal/Category/Limits.lean",
+        99
+    ],
+    "LinearCat.Colimit": [
+        "Nominal/Category/Limits.lean",
+        102
+    ],
+    "instMulPermColimit": [
+        "Nominal/Category/Limits.lean",
+        104
+    ],
+    "LinearCat.Colimit'.perm_def": [
+        "Nominal/Category/Limits.lean",
+        114
+    ],
+    "LinearCat.Colimit.supp'": [
+        "Nominal/Category/Limits.lean",
+        119
+    ],
+    "instNominalColimit": [
+        "Nominal/Category/Limits.lean",
+        139
+    ],
+    "LinearCat.Colimit'.mk_supp": [
+        "Nominal/Category/Limits.lean",
+        143
+    ],
+    "LinearCat.colimit": [
+        "Nominal/Category/Limits.lean",
+        147
+    ],
+    "LinearCat.colimit_isColimit": [
+        "Nominal/Category/Limits.lean",
+        159
     ],
     "NominalCat.instMonoidalCategory": [
         "Nominal/Category/Monoidal.lean",
@@ -1459,173 +1571,181 @@
         "Nominal/Category/Nominal.lean",
         67
     ],
-    "NominalCat.Hom.hom": [
+    "instNominalObjNominalCatForgetEquivariantMapCarrier": [
         "Nominal/Category/Nominal.lean",
         71
     ],
+    "instNominalObjLinearCatForgetLinearMapCarrier": [
+        "Nominal/Category/Nominal.lean",
+        74
+    ],
+    "NominalCat.Hom.hom": [
+        "Nominal/Category/Nominal.lean",
+        77
+    ],
     "LinearCat.Hom.hom": [
         "Nominal/Category/Nominal.lean",
-        75
+        81
     ],
     "NominalCat.ofHom": [
         "Nominal/Category/Nominal.lean",
-        79
+        85
     ],
     "LinearCat.ofHom": [
         "Nominal/Category/Nominal.lean",
-        84
+        90
     ],
     "NominalCat.Hom.Simps.hom": [
         "Nominal/Category/Nominal.lean",
-        89
+        95
     ],
     "LinearCat.Hom.Simps.hom": [
         "Nominal/Category/Nominal.lean",
-        93
+        99
     ],
     "NominalCat.coe_id": [
         "Nominal/Category/Nominal.lean",
-        104
+        110
     ],
     "LinearCat.coe_id": [
         "Nominal/Category/Nominal.lean",
-        107
+        113
     ],
     "NominalCat.coe_comp": [
         "Nominal/Category/Nominal.lean",
-        110
+        116
     ],
     "LinearCat.coe_comp": [
         "Nominal/Category/Nominal.lean",
-        113
+        119
     ],
     "NominalCat.forget_map": [
         "Nominal/Category/Nominal.lean",
-        116
+        122
     ],
     "LinearCat.forget_map": [
         "Nominal/Category/Nominal.lean",
-        120
+        126
     ],
     "NominalCat.ext": [
         "Nominal/Category/Nominal.lean",
-        124
+        130
     ],
     "LinearCat.ext": [
         "Nominal/Category/Nominal.lean",
-        128
+        134
     ],
     "NominalCat.coe_of": [
         "Nominal/Category/Nominal.lean",
-        133
+        139
     ],
     "LinearCat.coe_of": [
         "Nominal/Category/Nominal.lean",
-        136
+        142
     ],
     "NominalCat.hom_id": [
         "Nominal/Category/Nominal.lean",
-        138
+        144
     ],
     "LinearCat.hom_id": [
         "Nominal/Category/Nominal.lean",
-        141
+        147
     ],
     "NominalCat.id_apply": [
         "Nominal/Category/Nominal.lean",
-        145
+        151
     ],
     "LinearCat.id_apply": [
         "Nominal/Category/Nominal.lean",
-        149
+        155
     ],
     "NominalCat.hom_comp": [
         "Nominal/Category/Nominal.lean",
-        152
+        158
     ],
     "LinearCat.hom_comp": [
         "Nominal/Category/Nominal.lean",
-        156
+        162
     ],
     "NominalCat.comp_apply": [
         "Nominal/Category/Nominal.lean",
-        161
+        167
     ],
     "LinearCat.comp_apply": [
         "Nominal/Category/Nominal.lean",
-        165
+        171
     ],
     "NominalCat.hom_ext": [
         "Nominal/Category/Nominal.lean",
-        168
+        174
     ],
     "LinearCat.hom_ext": [
         "Nominal/Category/Nominal.lean",
-        172
+        178
     ],
     "NominalCat.hom_ofHom": [
         "Nominal/Category/Nominal.lean",
-        176
+        182
     ],
     "LinearCat.hom_ofHom": [
         "Nominal/Category/Nominal.lean",
-        179
+        185
     ],
     "NominalCat.ofHom_hom": [
         "Nominal/Category/Nominal.lean",
-        182
+        188
     ],
     "LinearCat.ofHom_hom": [
         "Nominal/Category/Nominal.lean",
-        186
+        192
     ],
     "NominalCat.ofHom_id": [
         "Nominal/Category/Nominal.lean",
-        190
+        196
     ],
     "LinearCat.ofHom_id": [
         "Nominal/Category/Nominal.lean",
-        193
+        199
     ],
     "NominalCat.ofHom_comp": [
         "Nominal/Category/Nominal.lean",
-        196
+        202
     ],
     "LinearCat.ofHom_comp": [
         "Nominal/Category/Nominal.lean",
-        202
+        208
     ],
     "NominalCat.ofHom_apply": [
         "Nominal/Category/Nominal.lean",
-        208
+        214
     ],
     "LinearCat.ofHom_apply": [
         "Nominal/Category/Nominal.lean",
-        211
+        217
     ],
     "NominalCat.inv_hom_apply": [
         "Nominal/Category/Nominal.lean",
-        214
+        220
     ],
     "LinearCat.inv_hom_apply": [
         "Nominal/Category/Nominal.lean",
-        217
+        223
     ],
     "NominalCat.hom_inv_apply": [
         "Nominal/Category/Nominal.lean",
-        220
+        226
     ],
     "LinearCat.hom_inv_apply": [
         "Nominal/Category/Nominal.lean",
-        223
+        229
     ],
     "NominalCat.mkIso": [
         "Nominal/Category/Nominal.lean",
-        226
+        232
     ],
     "LinearCat.mkIso": [
         "Nominal/Category/Nominal.lean",
-        231
+        237
     ],
     "SuppEq": [
         "Nominal/Category/PshFinBij.lean",
@@ -3137,67 +3257,67 @@
     ],
     "Pullback": [
         "Nominal/Constructors/Pullback.lean",
-        17
+        15
     ],
     "instMulPermPullback": [
         "Nominal/Constructors/Pullback.lean",
-        23
+        21
     ],
     "Pullback.fst\u2091": [
         "Nominal/Constructors/Pullback.lean",
-        31
+        29
     ],
     "Pullback.fst\u2091_mk": [
         "Nominal/Constructors/Pullback.lean",
-        39
+        37
     ],
     "Pullback.snd\u2091": [
         "Nominal/Constructors/Pullback.lean",
-        46
+        44
     ],
     "Pullback.snd\u2091_mk": [
         "Nominal/Constructors/Pullback.lean",
-        54
+        52
     ],
     "Pullback.prop\u2091": [
         "Nominal/Constructors/Pullback.lean",
-        61
+        59
     ],
     "Pullback.ext\u2091": [
         "Nominal/Constructors/Pullback.lean",
-        67
+        65
     ],
     "Pullback.supports\u2091": [
         "Nominal/Constructors/Pullback.lean",
-        74
+        72
     ],
     "Pullback.fst\u2097": [
         "Nominal/Constructors/Pullback.lean",
-        84
+        82
     ],
     "Pullback.snd\u2097": [
         "Nominal/Constructors/Pullback.lean",
-        99
+        97
     ],
     "Pullback.fst\u2097_mk": [
         "Nominal/Constructors/Pullback.lean",
-        112
+        110
     ],
     "Pullback.snd\u2097_mk": [
         "Nominal/Constructors/Pullback.lean",
-        119
+        117
     ],
     "Pullback.prop\u2097": [
         "Nominal/Constructors/Pullback.lean",
-        126
+        124
     ],
     "Pullback.ext\u2097": [
         "Nominal/Constructors/Pullback.lean",
-        132
+        130
     ],
     "instNominalPullbackOfInfinite": [
         "Nominal/Constructors/Pullback.lean",
-        139
+        137
     ],
     "instMulPermSigma": [
         "Nominal/Constructors/Sigma.lean",

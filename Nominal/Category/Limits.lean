@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.CategoryTheory.Limits.Connected
+public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Nominal.Basic.Support
 public import Nominal.Category.Nominal
 
@@ -15,32 +15,28 @@ open CategoryTheory ConcreteCategory
 
 variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 
-structure LinearCat.Limit
-    {J : Type v₁} [Category.{v₂} J]
-    (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸) : Type (max u u₀ v₁ v₂) where
+variable {J : Type v₁} [Category.{v₂} J]
+    (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸)
+
+structure LinearCat.Limit : Type (max u u₀ v₁ v₂) where
   supp' : Finset 𝔸
   get' (j : J) : K.obj j
   hom' (j₁ j₂ : J) (f : j₁ ⟶ j₂) : K.map f (get' j₁) = get' j₂
   get'_supp (j : J) : supp (get' j) = supp'
 
-instance {J : Type v₁} [Category.{v₂} J]
-    (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸) :
-    MulPerm 𝔸 (LinearCat.Limit.{u} K) where
+instance : MulPerm 𝔸 (LinearCat.Limit.{u} K) where
   perm π x := ⟨π ⬝ x.supp', λ j ↦ π ⬝ x.get' j,
     λ j₁ j₂ f ↦ by rw [map_perm, x.hom'], λ j ↦ by rw [map_perm, x.get'_supp j]⟩
   one_perm := by aesop
   mul_perm := by aesop
 
-def LinearCat.Limit.supp'' {J : Type v₁} [Category.{v₂} J]
-    {K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸} :
+def LinearCat.Limit.supp'' :
     LinearCat.Limit.{u} K →ₑ[𝔸] Finset 𝔸 where
   toFun := supp'
   map_perm' := by aesop
 
-instance {J : Type v₁} [Category.{v₂} J]
-    (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸) :
-    Nominal 𝔸 (LinearCat.Limit.{u} K) where
-  finsupp := Finsupp.transposition LinearCat.Limit.supp''
+instance : Nominal 𝔸 (LinearCat.Limit.{u} K) where
+  finsupp := Finsupp.transposition (LinearCat.Limit.supp'' K)
     (by
       rintro ⟨s, f, hf⟩ a ha b hb
       simp only [LinearCat.Limit.supp'', EquivariantMap.mk_map] at ha hb
@@ -54,15 +50,12 @@ instance {J : Type v₁} [Category.{v₂} J]
         intro c hc
         rw [Finperm.swap_apply_of_ne_of_ne (by aesop) (by aesop)])
 
-def LinearCat.Limit.get {J : Type v₁} [Category.{v₂} J]
-    {K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸} (j : J) :
-    LinearCat.Limit.{u} K →ₗ[𝔸] K.obj j :=
+variable {K} in
+def LinearCat.Limit.get (j : J) : LinearCat.Limit.{u} K →ₗ[𝔸] K.obj j :=
   LinearMap.mkOfSuppEq ⟨λ x ↦ x.get' j, by aesop⟩
     (λ x ↦ by simp only [EquivariantMap.mk_map, x.get'_supp]; rfl)
 
-def LinearCat.limit
-    {J : Type v₁} [Category.{v₂} J] (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸) :
-    Limits.Cone K where
+def LinearCat.limit : Limits.Cone K where
   pt := ⟨LinearCat.Limit.{u} K⟩
   π := {
     app j := ⟨Limit.get j⟩
@@ -71,17 +64,14 @@ def LinearCat.limit
       exact (k.hom' j₁ j₂ f).symm
   }
 
+variable {K} in
 @[ext]
-theorem LinearCat.Limit.ext
-    {J : Type v₁} [Category.{v₂} J]
-    {K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸} (k₁ k₂ : LinearCat.Limit.{u} K)
+theorem LinearCat.Limit.ext (k₁ k₂ : LinearCat.Limit.{u} K)
     (h₁ : supp (𝔸 := 𝔸) k₁ = supp k₂) (h₂ : ∀ j, k₁.get j = k₂.get j) :
     k₁ = k₂ := by
   cases k₁; cases k₂; aesop
 
-def LinearCat.limit_isLimit
-    {J : Type v₁} [Category.{v₂} J] (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸) :
-    Limits.IsLimit (LinearCat.limit.{u} K) where
+def LinearCat.limit_isLimit : Limits.IsLimit (LinearCat.limit.{u} K) where
   lift s := ⟨LinearMap.mkOfSuppEq
     ⟨λ x ↦ ⟨supp x, λ j ↦ s.π.app j x,
         λ j₁ j₂ f ↦ LinearMap.ext_iff.mp (LinearCat.hom_ext_iff.mp (s.w f)) x,
@@ -101,3 +91,97 @@ def LinearCat.limit_isLimit
 
 instance : Limits.HasLimits (LinearCat.{max u u₀} 𝔸) where
   has_limits_of_shape _ _ := ⟨λ K ↦ ⟨LinearCat.limit K, LinearCat.limit_isLimit K⟩⟩
+
+@[ext]
+structure LinearCat.Colimit' : Type (max u u₀ v₁ v₂) where
+  j : J
+  x : K.obj j
+
+def LinearCat.ColimitRel (x y : Colimit'.{u} K) : Prop :=
+  ∃ f : x.j ⟶ y.j, K.map f x.x = y.x
+
+def LinearCat.Colimit := Quot (LinearCat.ColimitRel.{u} K)
+
+instance : MulPerm 𝔸 (LinearCat.Colimit.{u} K) where
+  perm π := Quot.map (λ x ↦ ⟨x.j, π ⬝ x.x⟩) (by rintro ⟨j₁, x₁⟩ ⟨j₂, x₂⟩ ⟨f, h⟩; use f; simp_all)
+  one_perm := by
+    rintro ⟨j, x⟩
+    aesop
+  mul_perm := by
+    rintro π₁ π₂ ⟨j, x⟩
+    aesop
+
+omit [Infinite 𝔸] in
+theorem LinearCat.Colimit'.perm_def (π : Finperm 𝔸) (x : Colimit.{u} K) :
+    π ⬝ x =
+    Quot.map (λ x ↦ ⟨x.j, π ⬝ x.x⟩) (by rintro ⟨j₁, x₁⟩ ⟨j₂, x₂⟩ ⟨f, h⟩; use f; simp_all) x :=
+  rfl
+
+def LinearCat.Colimit.supp' :
+    Colimit.{u} K →ₗ[𝔸] Finset 𝔸 where
+  toFun := Quot.lift (λ x ↦ supp x.x) (by rintro ⟨j₁, x₁⟩ ⟨j₂, x₂⟩ ⟨f, h⟩; rw [← h, supp_apply_eq])
+  map_perm' π x := by
+    induction x using Quot.induction_on with | h x =>
+    obtain ⟨j, x⟩ := x
+    erw [LinearCat.Colimit'.perm_def, Quot.map]
+    simp
+  supports_of_map_supports' x s hs := by
+    induction x using Quot.induction_on with | h x =>
+    simp only [Finset.supports_iff, supp_name_eq, Finset.singleton_subset_iff] at hs
+    obtain ⟨j, x⟩ := x
+    intro π hπ
+    erw [LinearCat.Colimit'.perm_def, Quot.map]
+    apply Quot.sound
+    use 𝟙 j
+    simp only [CategoryTheory.Functor.map_id, hom_id, map_perm, LinearMap.refl_apply]
+    apply supp_supports x π
+    aesop
+
+instance : Nominal 𝔸 (LinearCat.Colimit.{u} K) where
+  finsupp x := Finsupp.liftNominal
+    (LinearCat.Colimit.supp' K) (LinearCat.Colimit.supp' K x) (by simp)
+
+theorem LinearCat.Colimit'.mk_supp (x : Colimit'.{u} K) :
+    supp (𝔸 := 𝔸) (α := Colimit.{u} K) (Quot.mk _ x) = supp x.x :=
+  rfl
+
+def LinearCat.colimit : Limits.Cocone K where
+  pt := ⟨LinearCat.Colimit.{u} K⟩
+  ι := {
+    app j := ⟨LinearMap.mkOfSuppEq ⟨λ x ↦ Quot.mk _ ⟨j, x⟩, by aesop⟩ (by aesop)⟩
+    naturality {j₁ j₂} f := by
+      ext x
+      symm
+      apply Quot.sound
+      use f
+      rfl
+  }
+
+def LinearCat.colimit_isColimit : Limits.IsColimit (LinearCat.colimit.{u} K) where
+  desc s := ⟨LinearMap.mkOfSuppEq ⟨Quot.lift (λ x ↦ s.ι.app x.j x.x)
+      (by
+        rintro ⟨j₁, x₁⟩ ⟨j₂, x₂⟩ ⟨f, h⟩
+        simp only [Functor.const_obj_obj] at h ⊢
+        rw [← h]
+        simp only [NatTrans.naturality_apply, Functor.const_obj_obj, Functor.const_obj_map, hom_id,
+          LinearMap.refl_apply]),
+      (by
+        intro π x
+        induction x using Quot.induction_on with | h x =>
+        obtain ⟨j, x⟩ := x
+        erw [Colimit'.perm_def, Quot.map]
+        simp)⟩
+    (by
+      intro x
+      induction x using Quot.induction_on with | h x =>
+      obtain ⟨j, x⟩ := x
+      change supp x = supp (s.ι.app j x)
+      rw [supp_apply_eq])⟩
+  fac := by aesop
+  uniq s m h := by
+    ext x : 2
+    induction x using Quot.induction_on with | h x =>
+    obtain ⟨j, x⟩ := x
+    change _ = s.ι.app j x
+    rw [← h]
+    rfl

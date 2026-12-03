@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.Connected
 public import Mathlib.CategoryTheory.Monad.Comonadicity
 public import Nominal.Constructors.Junk
 public import Nominal.Category.Limits
@@ -126,5 +127,5 @@ instance : Comonad.PreservesLimitOfIsCoreflexivePair (linForget.{u₀, max u u�
   out _ _ _ _ _ :=
     (instPreservesConnectedLimits (J := Limits.WalkingParallelPair) (𝔸 := 𝔸)).preservesLimit
 
-instance : ComonadicLeftAdjoint (linForget (𝔸 := 𝔸)) :=
+instance instLinForgetComonadic : ComonadicLeftAdjoint (linForget (𝔸 := 𝔸)) :=
   Comonad.comonadicOfHasPreservesCoreflexiveEqualizersOfReflectsIsomorphisms junkAdj

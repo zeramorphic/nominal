@@ -69,6 +69,12 @@ instance LinearCat.instConcreteCategory : ConcreteCategory (LinearCat 𝔸) (· 
   hom := Hom.hom'
   ofHom := Hom.mk
 
+instance {X : NominalCat 𝔸} : Nominal 𝔸 ((forget (NominalCat 𝔸)).obj X) :=
+  X.str
+
+instance {X : LinearCat 𝔸} : Nominal 𝔸 ((forget (LinearCat 𝔸)).obj X) :=
+  X.str
+
 /-- Turn a morphism in `NominalCat` back into an `EquivariantMap`. -/
 abbrev NominalCat.Hom.hom {X Y : NominalCat 𝔸} (f : Hom X Y) :=
   ConcreteCategory.hom (C := NominalCat 𝔸) f
