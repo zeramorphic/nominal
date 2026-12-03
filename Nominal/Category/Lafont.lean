@@ -87,8 +87,78 @@ def CComon.forget (𝒞 : Type*) [Category 𝒞] [MonoidalCategory 𝒞] [Braide
   map f := f.hom
 
 class Lafont (𝒞 : Type*) [Category 𝒞]
-    [MonoidalCategory 𝒞] [SymmetricCategory 𝒞] [MonoidalClosed 𝒞] : Prop where
+    [MonoidalCategory 𝒞] [BraidedCategory 𝒞] [MonoidalClosed 𝒞] : Prop where
   comonAdj : (CComon.forget 𝒞).IsLeftAdjoint
 
+instance (A : Type (max u u₀)) : CComonStr (LinearCat.of (𝔸 := 𝔸) (_root_.Discrete A)) where
+  counit := ⟨⟨λ _ ↦ PUnit.unit, by aesop⟩, by aesop⟩
+  comul := ⟨⟨λ x ↦ ⟨x, x, by aesop⟩, by aesop⟩, by aesop⟩
+
+instance (A : CComon (LinearCat.{max u₀ u} 𝔸)) : _root_.IsDiscrete 𝔸 A.A := by
+  constructor
+  intro π x
+  have := supp_apply_eq A.str.counit.hom x
+  simp only [LinearCat.tensorUnit, IsDiscrete.supp_eq] at this
+  apply supp_supports
+  simp [← this]
+
+def diag (A : LinearCat.{max u₀ u} 𝔸) [IsDiscrete 𝔸 A] : A ⟶ A ⊗ A :=
+  ⟨{
+    toFun x := ⟨x, x, (IsDiscrete.fresh_left _ _).mpr ⟨_, supp_supports _⟩⟩
+    map_perm' := by simp
+    supports_of_map_supports' := by simp
+  }⟩
+
+@[simp]
+theorem LinearCat.Δ_eq (A : CComon (LinearCat.{max u₀ u} 𝔸)) :
+    Δ[A.A] = diag A.A := by
+  apply Hom.ext
+  apply LinearMap.ext
+  intro x
+  apply Tensor.ext
+  · simp only [tensorObj, diag, LinearMap.mk_map, EquivariantMap.mk_map, Tensor.fst_mk]
+    exact congr_arg Tensor.fst (LinearMap.ext_iff.mp (Hom.ext_iff.mp A.str.comul_counit) x)
+  · simp only [tensorObj, diag, LinearMap.mk_map, EquivariantMap.mk_map, Tensor.snd_mk]
+    exact congr_arg Tensor.snd (LinearMap.ext_iff.mp (Hom.ext_iff.mp A.str.counit_comul) x)
+
+def LinearCat.ccomonEquiv : CComon (LinearCat.{max u₀ u} 𝔸) ≌ Type (max u u₀) where
+  functor := CComon.forget (LinearCat.{max u₀ u} 𝔸) ⋙ forget (LinearCat.{max u₀ u} 𝔸)
+  inverse := {
+    obj A := ⟨⟨_root_.Discrete A⟩⟩
+    map f := ⟨⟨Discrete.map f.hom.toFun⟩, by aesop, by aesop⟩
+  }
+  unitIso := NatIso.ofComponents
+    (λ A ↦ {
+      hom := {
+        hom := (LinearCat.mkIso (α := ⟨_root_.Discrete A.A⟩) Discrete.discreteEquiv).inv,
+        isComonHom_hom := ⟨by aesop, by erw [Δ_eq, Δ_eq]; rfl⟩
+      }
+      inv := {
+        hom := (LinearCat.mkIso (α := ⟨_root_.Discrete A.A⟩) Discrete.discreteEquiv).hom,
+        isComonHom_hom := ⟨by aesop, by erw [Δ_eq, Δ_eq]; rfl⟩
+      }
+    })
+    (by aesop)
+  counitIso := NatIso.ofComponents
+    (λ A ↦ Equiv.toIso Discrete.equiv)
+    (by aesop)
+  functor_unitIso_comp := by aesop
+
+def LinearCat.discrete : Type (max u₀ u) ⥤ LinearCat.{max u₀ u} 𝔸 where
+  obj α := ⟨_root_.Discrete α⟩
+  map {X Y} f := ⟨Discrete.map (𝔸 := 𝔸) f⟩
+
+instance : (LinearCat.discrete.{u₀, u} (𝔸 := 𝔸)).IsLeftAdjoint where
+  exists_rightAdjoint := sorry
+
+def LinearCat.ccomonEquivIso :
+    (LinearCat.ccomonEquiv.{u₀, u}.inverse ⋙ CComon.forget (LinearCat 𝔸)) ≅
+    LinearCat.discrete :=
+  Iso.refl _
+
 instance : Lafont (LinearCat 𝔸) where
-  comonAdj := sorry
+  comonAdj :=
+    (Functor.isLeftAdjoint_comp_iff_right
+      (LinearCat.ccomonEquiv (𝔸 := 𝔸)).inverse
+      (CComon.forget (LinearCat 𝔸))).mp
+    (Functor.isLeftAdjoint_of_iso LinearCat.ccomonEquivIso.symm)

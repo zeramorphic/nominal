@@ -1391,6 +1391,102 @@
         "Nominal/Category/Junk.lean",
         129
     ],
+    "CComonStr": [
+        "Nominal/Category/Lafont.lean",
+        19
+    ],
+    "_aux_Nominal_Category_Lafont___macroRules_term\u0394_1": [
+        "Nominal/Category/Lafont.lean",
+        30
+    ],
+    "\u00ab_aux_Nominal_Category_Lafont___macroRules_term\u0394[_]_1\u00bb": [
+        "Nominal/Category/Lafont.lean",
+        31
+    ],
+    "_aux_Nominal_Category_Lafont___macroRules_term\u03b5_1": [
+        "Nominal/Category/Lafont.lean",
+        32
+    ],
+    "\u00ab_aux_Nominal_Category_Lafont___macroRules_term\u03b5[_]_1\u00bb": [
+        "Nominal/Category/Lafont.lean",
+        33
+    ],
+    "CComon": [
+        "Nominal/Category/Lafont.lean",
+        35
+    ],
+    "instCComonStrA": [
+        "Nominal/Category/Lafont.lean",
+        39
+    ],
+    "IsComonHom": [
+        "Nominal/Category/Lafont.lean",
+        43
+    ],
+    "CComon.Hom": [
+        "Nominal/Category/Lafont.lean",
+        51
+    ],
+    "instIsComonHomHom": [
+        "Nominal/Category/Lafont.lean",
+        57
+    ],
+    "CComon.Hom.id": [
+        "Nominal/Category/Lafont.lean",
+        61
+    ],
+    "CComon.Hom.comp": [
+        "Nominal/Category/Lafont.lean",
+        67
+    ],
+    "instCategoryCComon": [
+        "Nominal/Category/Lafont.lean",
+        77
+    ],
+    "CComon.forget": [
+        "Nominal/Category/Lafont.lean",
+        83
+    ],
+    "Lafont": [
+        "Nominal/Category/Lafont.lean",
+        88
+    ],
+    "instCComonStrLinearCatOfDiscrete": [
+        "Nominal/Category/Lafont.lean",
+        92
+    ],
+    "instIsDiscreteCarrierALinearCat": [
+        "Nominal/Category/Lafont.lean",
+        96
+    ],
+    "diag": [
+        "Nominal/Category/Lafont.lean",
+        104
+    ],
+    "LinearCat.\u0394_eq": [
+        "Nominal/Category/Lafont.lean",
+        111
+    ],
+    "LinearCat.ccomonEquiv": [
+        "Nominal/Category/Lafont.lean",
+        123
+    ],
+    "LinearCat.discrete": [
+        "Nominal/Category/Lafont.lean",
+        146
+    ],
+    "instIsLeftAdjointLinearCatDiscrete": [
+        "Nominal/Category/Lafont.lean",
+        150
+    ],
+    "LinearCat.ccomonEquivIso": [
+        "Nominal/Category/Lafont.lean",
+        153
+    ],
+    "instLafontLinearCat": [
+        "Nominal/Category/Lafont.lean",
+        158
+    ],
     "LinearCat.Limit": [
         "Nominal/Category/Limits.lean",
         20
@@ -2719,7 +2815,7 @@
         "Nominal/Constructors/Discrete.lean",
         74
     ],
-    "Discrete.fresh_right": [
+    "IsDiscrete.fresh_right": [
         "Nominal/Constructors/Discrete.lean",
         83
     ],
@@ -3806,6 +3902,14 @@
     "Discrete.map": [
         "Nominal/Modal/Discrete.lean",
         20
+    ],
+    "Discrete.equiv": [
+        "Nominal/Modal/Discrete.lean",
+        26
+    ],
+    "Discrete.discreteEquiv": [
+        "Nominal/Modal/Discrete.lean",
+        32
     ],
     "Eqv": [
         "Nominal/Modal/Equivariant.lean",

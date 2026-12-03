@@ -82,7 +82,7 @@ protected theorem IsDiscrete.fresh_left {α β : Type*} [HasPerm 𝔸 α] [HasPe
     exact ⟨⟨∅, IsDiscrete.supports x ∅⟩, t, by simp⟩
 
 @[simp]
-protected theorem Discrete.fresh_right {α β : Type*} [HasPerm 𝔸 α] [HasPerm 𝔸 β] [IsDiscrete 𝔸 β]
+protected theorem IsDiscrete.fresh_right {α β : Type*} [HasPerm 𝔸 α] [HasPerm 𝔸 β] [IsDiscrete 𝔸 β]
     (x : α) (y : β) : x #[𝔸] y ↔ Nonempty (Support 𝔸 x) := by
   constructor
   · rintro ⟨s, t, h⟩
