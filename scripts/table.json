@@ -1475,17 +1475,29 @@
         "Nominal/Category/Lafont.lean",
         146
     ],
-    "instIsLeftAdjointLinearCatDiscrete": [
+    "instIsDiscreteCarrierObjLinearCatDiscrete": [
         "Nominal/Category/Lafont.lean",
         150
     ],
+    "LinearCat.eqv": [
+        "Nominal/Category/Lafont.lean",
+        154
+    ],
+    "LinearCat.eqvAdjL": [
+        "Nominal/Category/Lafont.lean",
+        158
+    ],
+    "instIsLeftAdjointLinearCatDiscrete": [
+        "Nominal/Category/Lafont.lean",
+        174
+    ],
     "LinearCat.ccomonEquivIso": [
         "Nominal/Category/Lafont.lean",
-        153
+        177
     ],
     "instLafontLinearCat": [
         "Nominal/Category/Lafont.lean",
-        158
+        182
     ],
     "LinearCat.Limit": [
         "Nominal/Category/Limits.lean",

@@ -148,8 +148,32 @@ def LinearCat.discrete : Type (max u₀ u) ⥤ LinearCat.{max u₀ u} 𝔸 where
   obj α := ⟨_root_.Discrete α⟩
   map {X Y} f := ⟨Discrete.map (𝔸 := 𝔸) f⟩
 
+instance {α : Type (max u₀ u)} :
+    _root_.IsDiscrete 𝔸 ((LinearCat.discrete (𝔸 := 𝔸)).obj α) :=
+  inferInstanceAs (_root_.IsDiscrete 𝔸 (_root_.Discrete α))
+
+def LinearCat.eqv : LinearCat.{max u₀ u} 𝔸 ⥤ Type (max u₀ u) where
+  obj α := Eqv 𝔸 α
+  map {X Y} f := TypeCat.ofHom (Eqv.map f.hom)
+
+def LinearCat.eqvAdjL : discrete.{u₀, u} ⊣ eqv (𝔸 := 𝔸) where
+  unit := {
+    app α := TypeCat.ofHom (λ x ↦ ⟨.disc x, IsDiscrete.equivariant _⟩)
+  }
+  counit := {
+    app α := ⟨LinearMap.mkOfSuppEq
+      ⟨λ x ↦ x.ofDisc.val, by
+        intro π x
+        simp only [Functor.id_obj, Functor.comp_obj, IsDiscrete.perm_eq]
+        symm
+        apply supp_supports
+        erw [Eqv.supp_val]
+        simp⟩
+      (by intro x; erw [Eqv.supp_val]; simp)⟩
+  }
+
 instance : (LinearCat.discrete.{u₀, u} (𝔸 := 𝔸)).IsLeftAdjoint where
-  exists_rightAdjoint := sorry
+  exists_rightAdjoint := ⟨LinearCat.eqv, ⟨LinearCat.eqvAdjL⟩⟩
 
 def LinearCat.ccomonEquivIso :
     (LinearCat.ccomonEquiv.{u₀, u}.inverse ⋙ CComon.forget (LinearCat 𝔸)) ≅
