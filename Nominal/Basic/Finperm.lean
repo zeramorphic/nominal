@@ -386,9 +386,9 @@ theorem unsubtype_1 (p : α → Prop) [DecidablePred p] :
   simp [Finperm.refl, Finperm.unsubtype]
 
 @[elab_as_elim]
-theorem swap_induction_outside [DecidableEq α] (p : Finperm α → Prop) (s : Finset α)
+theorem swap_induction_outside [DecidableEq α] (s : Finset α) (p : Finperm α → Prop)
     (one : p 1) (swap : ∀ π, ∀ a ∉ s, ∀ b ∉ s, p π → p (π * swap a b)) :
-    ∀ π, π.support ∩ s = ∅ → p π := by
+    ∀ π, (h : π.support ∩ s = ∅) → p π := by
   intro π hπ
   have := swap_induction_right (α := {x : α // x ∉ s})
     (λ π ↦ p π.unsubtype) ?_ ?_ (π.subtype (λ x ↦ x ∉ s) ?_)

@@ -268,16 +268,29 @@ def Finsupp.liftNominal [Infinite 𝔸] [HasPerm 𝔸 α] [Nominal 𝔸 β] {F :
     {x : α} (t : Finset 𝔸) (h : supp (f x) = t) : Finsupp 𝔸 x :=
   Finsupp.lift ((Nominal.finsupp (f x)).change t h)
 
+theorem Finsupp.transpositionAux {α : Sort*} [MulPerm 𝔸 α]
+    {F : Type*} (t : F) [EquivariantClass F 𝔸 α (Finset 𝔸)]
+    (h : ∀ x : α, ∀ a ∉ t x, ∀ b ∉ t x, .swap a b ⬝ x = x) (x : α) :
+    Supports (t x) x := by
+  intro π hπ
+  refine Finperm.swap_induction_outside (t x) (p := λ π ↦ π ⬝ x = x) ?_ ?_ π ?_
+  · rw [one_perm]
+  · intro π a ha b hb hπ
+    rw [mul_perm, h x a ha b hb, hπ]
+  · rw [← Finset.disjoint_iff_inter_eq_empty, Finset.disjoint_iff_ne]
+    rintro a ha₁ _ ha₂ rfl
+    rw [π.mem_support_iff] at ha₁
+    exact ha₁ (hπ a ha₂)
+
 /-- The *transposition lemma*. -/
-def Finsupp.transposition {α : Sort*} [MulPerm 𝔸 α] (t : α → Finset 𝔸)
-    (h₁ : ∀ π : Finperm 𝔸, ∀ x : α, π ⬝ t x = t (π ⬝ x))
-    (h₂ : ∀ x : α, ∀ a ∉ t x, ∀ b ∉ t x, .swap a b ⬝ x = x)
+def Finsupp.transposition [Infinite 𝔸] {α : Sort*} [MulPerm 𝔸 α]
+    {F : Type*} (t : F) [EquivariantClass F 𝔸 α (Finset 𝔸)]
+    (h : ∀ x : α, ∀ a ∉ t x, ∀ b ∉ t x, .swap a b ⬝ x = x)
     (x : α) : Finsupp 𝔸 x where
   supp := t x
-  supports π hπ := by
-    induction π using Finperm.swap_induction_left with
-    | one => rw [one_perm]
-    | swap π a b ha₁ ha₂ ih =>
-      rw [mul_perm]
-      sorry
-  isBot := sorry
+  supports := transpositionAux t h x
+  isBot := by
+    rintro ⟨s, hs⟩
+    have := hs.apply t
+    simp only [Finset.supports_iff (𝔸 := 𝔸), supp_name_eq, Finset.singleton_subset_iff] at this
+    exact this
