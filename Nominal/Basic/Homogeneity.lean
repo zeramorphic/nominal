@@ -251,6 +251,19 @@ theorem Finperm.exists_combine {𝔸 : Type*} [DecidableEq 𝔸]
   convert combine_apply_of_notMem (h₁ := h₁) (h₂ := h₂)
   simp
 
+omit [LinearOrder 𝔸] in
+theorem Finperm.exists_swaps [DecidableEq 𝔸] {a b c d : 𝔸} (h : a ≠ b) (h' : c ≠ d) :
+    ∃ π : Finperm 𝔸,
+    π a = c ∧ π b = d ∧ ∀ e ∉ ({a, b, c, d} : Finset 𝔸), π e = e := by
+  obtain ⟨π, h₁, h₂⟩ := Finperm.exists_of_inj (s := {a, b}) (t := {c, d})
+      ⟨λ x ↦ if x = a then ⟨c, by simp⟩ else ⟨d, by simp⟩, λ _ ↦ by aesop⟩
+  refine ⟨π, ?_, ?_, by aesop⟩
+  · rw [h₁ a (by simp)]
+    erw [Function.Embedding.coeFn_mk]
+    simp
+  · rw [h₁ b (by simp)]
+    erw [Function.Embedding.coeFn_mk, ite_eq_right (by aesop)]
+
 /-!
 ## Freshening
 -/

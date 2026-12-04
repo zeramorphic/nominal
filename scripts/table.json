@@ -515,53 +515,57 @@
         "Nominal/Basic/Homogeneity.lean",
         240
     ],
+    "Finperm.exists_swaps": [
+        "Nominal/Basic/Homogeneity.lean",
+        254
+    ],
     "CInfinite": [
-        "Nominal/Basic/Homogeneity.lean",
-        257
-    ],
-    "nonempty_cInfinite": [
-        "Nominal/Basic/Homogeneity.lean",
-        262
-    ],
-    "instInfinite_nominal": [
         "Nominal/Basic/Homogeneity.lean",
         270
     ],
+    "nonempty_cInfinite": [
+        "Nominal/Basic/Homogeneity.lean",
+        275
+    ],
+    "instInfinite_nominal": [
+        "Nominal/Basic/Homogeneity.lean",
+        283
+    ],
     "CInfinite.stream": [
         "Nominal/Basic/Homogeneity.lean",
-        276
+        289
     ],
     "CInfinite.stream_notMem": [
         "Nominal/Basic/Homogeneity.lean",
-        281
+        294
     ],
     "CInfinite.stream_injective": [
         "Nominal/Basic/Homogeneity.lean",
-        287
+        300
     ],
     "CInfinite.freshen": [
         "Nominal/Basic/Homogeneity.lean",
-        301
+        314
     ],
     "CInfinite.freshenEquiv": [
         "Nominal/Basic/Homogeneity.lean",
-        305
+        318
     ],
     "CInfinite.freshen_disjoint": [
         "Nominal/Basic/Homogeneity.lean",
-        310
+        323
     ],
     "Finperm.freshen": [
         "Nominal/Basic/Homogeneity.lean",
-        318
+        331
     ],
     "Finperm.freshen_notMem_of_mem": [
         "Nominal/Basic/Homogeneity.lean",
-        323
+        336
     ],
     "Finperm.freshen_apply_of_not_mem": [
         "Nominal/Basic/Homogeneity.lean",
-        332
+        345
     ],
     "EquivariantMap": [
         "Nominal/Basic/Map.lean",
@@ -3778,6 +3782,30 @@
     "Tensor.symm_symm": [
         "Nominal/Constructors/Tensor.lean",
         418
+    ],
+    "Examples.atom\u2080": [
+        "Nominal/Examples/Tensor.lean",
+        12
+    ],
+    "Examples.atom\u2081": [
+        "Nominal/Examples/Tensor.lean",
+        13
+    ],
+    "Examples.atomPair": [
+        "Nominal/Examples/Tensor.lean",
+        15
+    ],
+    "Examples.Tensor.ne": [
+        "Nominal/Examples/Tensor.lean",
+        18
+    ],
+    "Examples.Tensor.one_orbit": [
+        "Nominal/Examples/Tensor.lean",
+        23
+    ],
+    "Examples.Tensor.atoms_atoms": [
+        "Nominal/Examples/Tensor.lean",
+        29
     ],
     "Codiscrete": [
         "Nominal/Modal/Codiscrete.lean",

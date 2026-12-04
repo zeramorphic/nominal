@@ -37,6 +37,7 @@ import Nominal.Constructors.Pullback
 import Nominal.Constructors.Sigma
 import Nominal.Constructors.Sum
 import Nominal.Constructors.Tensor
+import Nominal.Examples.Tensor
 import Nominal.Modal.Codiscrete
 import Nominal.Modal.Components
 import Nominal.Modal.Discrete
