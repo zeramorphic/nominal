@@ -42,6 +42,7 @@ import Nominal.Modal.Components
 import Nominal.Modal.Discrete
 import Nominal.Modal.Equivariant
 import Nominal.Structure.AddProdCotensor
+import Nominal.Structure.Equations
 import Nominal.Structure.Hermite
 import Nominal.Structure.SepMonoid
 import Nominal.Structure.TensorCotensor

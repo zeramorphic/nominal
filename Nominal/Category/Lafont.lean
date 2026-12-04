@@ -1,5 +1,8 @@
 module
 
+public import Mathlib.CategoryTheory.Monad.Adjunction
+public import Mathlib.CategoryTheory.Monad.Kleisli
+public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 public import Nominal.Category.Limits
 public import Nominal.Category.Monoidal
 
@@ -28,10 +31,14 @@ class CComonStr {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedC
   comul_assoc (A) : comul ≫ A ◁ comul = comul ≫ (comul ▷ A) ≫ (α_ A A A).hom := by cat_disch
   cocomm (A) : comul ≫ (β_ A A).hom = comul := by cat_disch
 
-notation "Δ" => CComonStr.comul
-notation "Δ[" M "]" => CComonStr.comul (A := M)
-notation "ε" => CComonStr.counit
-notation "ε[" M "]" => CComonStr.counit (A := M)
+namespace CComon
+
+scoped notation "Δ" => CComonStr.comul
+scoped notation "Δ[" M "]" => CComonStr.comul (A := M)
+scoped notation "ε" => CComonStr.counit
+scoped notation "ε[" M "]" => CComonStr.counit (A := M)
+
+end CComon
 
 structure CComon (𝒞 : Type*) [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory 𝒞] where
   A : 𝒞
@@ -41,6 +48,7 @@ instance {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory
     {M : CComon 𝒞} : CComonStr M.A :=
   M.str
 
+open scoped CComon in
 class IsComonHom {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory 𝒞]
     {M N : 𝒞} [CComonStr M] [CComonStr N] (f : M ⟶ N) : Prop where
   hom_counit (f) : f ≫ ε = ε := by cat_disch
@@ -109,6 +117,7 @@ def diag (A : LinearCat.{max u₀ u} 𝔸) [IsDiscrete 𝔸 A] : A ⟶ A ⊗ A :
     supports_of_map_supports' := by simp
   }⟩
 
+open scoped CComon in
 @[simp]
 theorem LinearCat.Δ_eq (A : CComon (LinearCat.{max u₀ u} 𝔸)) :
     Δ[A.A] = diag A.A := by
@@ -172,13 +181,96 @@ def LinearCat.eqvAdjL : discrete.{u₀, u} ⊣ eqv (𝔸 := 𝔸) where
       (by intro x; erw [Eqv.supp_val]; simp)⟩
   }
 
+instance : _root_.IsDiscrete 𝔸 ↑(𝟙_ (LinearCat 𝔸)) where
+  perm_eq _ _ := rfl
+
+instance : (LinearCat.discrete.{u₀, u} (𝔸 := 𝔸)).Monoidal :=
+  Functor.CoreMonoidal.toMonoidal {
+    εIso := LinearCat.mkIso (_root_.Discrete.discreteEquiv.symm)
+    μIso A B := LinearCat.mkIso {
+      toFun x := ⟨x.fst.ofDisc, x.snd.ofDisc⟩
+      invFun x := ⟨.disc x.ofDisc.fst, .disc x.ofDisc.snd,
+        (IsDiscrete.fresh_left _ _).mpr ⟨_, supp_supports _⟩⟩
+      map_perm' := by aesop
+    }
+  }
+
+instance : (LinearCat.eqv.{u₀, u} (𝔸 := 𝔸)).Monoidal :=
+  Functor.CoreMonoidal.toMonoidal {
+    εIso := Equiv.toIso {
+      toFun _ := ⟨PUnit.unit, by simp⟩
+      invFun _ := PUnit.unit
+    }
+    μIso A B := Equiv.toIso {
+      toFun x := ⟨
+        ⟨x.fst.val, x.snd.val,
+          by rw [Nominal.fresh_iff, x.fst.prop.supp_eq_empty, Finset.empty_inter]⟩,
+        λ π ↦ Tensor.ext _ _ (by simp [x.fst.prop π]) (by simp [x.snd.prop π])⟩
+      invFun x := ⟨
+        ⟨x.val.fst, λ π ↦ congr_arg Tensor.fst (x.prop π)⟩,
+        ⟨x.val.snd, λ π ↦ congr_arg Tensor.snd (x.prop π)⟩⟩
+    }
+  }
+
+instance : (LinearCat.eqvAdjL.{u₀, u} (𝔸 := 𝔸)).IsMonoidal where
+
 instance : (LinearCat.discrete.{u₀, u} (𝔸 := 𝔸)).IsLeftAdjoint where
   exists_rightAdjoint := ⟨LinearCat.eqv, ⟨LinearCat.eqvAdjL⟩⟩
+
+@[simps]
+def LinearCat.eqvComonad : Comonad (LinearCat.{u} (𝔸 := 𝔸)) where
+  obj α := ⟨Eqv 𝔸 α⟩
+  map {X Y} f := ⟨Eqv.map f.hom⟩
+  ε := ⟨λ A ↦ ⟨Eqv.val⟩, by aesop⟩
+  δ := ⟨λ A ↦ ⟨Eqv.dup⟩, by aesop⟩
+
+instance {α : LinearCat 𝔸} :
+    _root_.IsDiscrete 𝔸 ((LinearCat.eqvComonad (𝔸 := 𝔸)).obj α) :=
+  inferInstanceAs (_root_.IsDiscrete 𝔸 (Eqv 𝔸 α))
+
+def LinearCat.eqvIso : LinearCat.eqvAdjL.toComonad ≅ LinearCat.eqvComonad (𝔸 := 𝔸) :=
+  ComonadIso.mk (NatIso.ofComponents
+    (λ A ↦ LinearCat.mkIso (_root_.Discrete.discreteEquiv (α := Eqv 𝔸 A)))
+    (by aesop))
+
+instance : Coreflective (LinearCat.discrete.{u₀, u} (𝔸 := 𝔸)) where
+  map_injective {A B} f g h := by
+    apply ConcreteCategory.hom_ext
+    intro x
+    exact congr_arg (λ y ↦ (y.hom (.disc x)).ofDisc) h
+  map_surjective {A B} f := ⟨TypeCat.ofHom (λ a ↦ (f (.disc a)).ofDisc), by aesop⟩
+  R := LinearCat.eqv
+  adj := LinearCat.eqvAdjL
+
+instance instComonadicLeftAdjointDiscrete :
+    ComonadicLeftAdjoint (LinearCat.discrete.{u₀, u} (𝔸 := 𝔸)) :=
+  inferInstance
 
 def LinearCat.ccomonEquivIso :
     (LinearCat.ccomonEquiv.{u₀, u}.inverse ⋙ CComon.forget (LinearCat 𝔸)) ≅
     LinearCat.discrete :=
   Iso.refl _
+
+def LinearCat.cokleisliEquiv :
+    Cokleisli (LinearCat.eqvComonad.{u₀, u} (𝔸 := 𝔸)) ≌ Type u where
+  functor := {
+    obj A := Eqv 𝔸 A.of
+    map f := TypeCat.ofHom (λ a ↦ Eqv.map f.of.hom (Eqv.dup a))
+  }
+  inverse := {
+    obj A := Cokleisli.mk _ ⟨_root_.Discrete A⟩
+    map f := ⟨⟨Eqv.equiv.toLinearMap.trans (Discrete.map f)⟩⟩
+  }
+  unitIso := NatIso.ofComponents
+    (λ A ↦ {
+      hom := ⟨⟨Discrete.discreteEquiv.symm.toLinearMap⟩⟩
+      inv := ⟨⟨Eqv.val.trans (Discrete.discreteEquiv.toLinearMap.trans Eqv.val)⟩⟩
+    }) (by aesop)
+  counitIso := NatIso.ofComponents
+    (λ A ↦ Equiv.toIso {
+      toFun x := x.val.ofDisc
+      invFun x := ⟨.disc x, by simp⟩
+    }) (by aesop)
 
 instance : Lafont (LinearCat 𝔸) where
   comonAdj :=

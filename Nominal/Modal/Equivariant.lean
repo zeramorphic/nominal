@@ -64,3 +64,10 @@ def Eqv.dup [HasPerm 𝔸 α] :
   toFun x := ⟨x, by simp⟩
   map_perm' := by simp
   supports_of_map_supports' := by simp
+
+@[expose]
+def Eqv.equiv [HasPerm 𝔸 α] [IsDiscrete 𝔸 α] :
+    Eqv 𝔸 α ≃[𝔸] α where
+  toFun x := x.val
+  invFun x := ⟨x, by simp⟩
+  map_perm' := by simp
