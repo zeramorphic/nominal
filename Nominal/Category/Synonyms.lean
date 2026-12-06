@@ -56,3 +56,55 @@ theorem Cart.trans_def {X Y Z : Cart α} (f : X ⟶ Y) (g : Y ⟶ Z) :
 def Cart.mkIso {X Y : Cart α} (f : X.ofCart ≅ Y.ofCart) : X ≅ Y where
   hom := cart f.hom
   inv := cart f.inv
+
+/-!
+## Cotensor
+-/
+
+@[ext]
+structure Cot (α : Sort*) where
+  cot ::
+  ofCot : α
+
+omit [Category α] in
+@[simp]
+theorem Cot.ofCot_mk (X : α) :
+    (⟨X⟩ : Cot α).ofCot = X :=
+  rfl
+
+instance : Category (Cot α) where
+  Hom X Y := Cot (X.ofCot ⟶ Y.ofCot)
+  id X := .cot (𝟙 X.ofCot)
+  comp f g := .cot (f.ofCot ≫ g.ofCot)
+
+@[simp]
+theorem Cot.hom_def {X Y : Cot α} :
+    (X ⟶ Y) = Cot (X.ofCot ⟶ Y.ofCot) :=
+  rfl
+
+@[ext]
+theorem Cot.hom_ext {X Y : Cot α} {f g : X ⟶ Y}
+    (h : f.ofCot = g.ofCot) : f = g :=
+  Cot.ext h
+
+@[simp]
+theorem Cot.id_def (X : Cot α) :
+    𝟙 X = .cot (𝟙 X.ofCot) :=
+  rfl
+
+@[simp]
+theorem Cot.trans_def {X Y Z : Cot α} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    f ≫ g = .cot (f.ofCot ≫ g.ofCot) :=
+  rfl
+
+@[simps]
+def Cot.mkIso {X Y : Cot α} (f : X.ofCot ≅ Y.ofCot) : X ≅ Y where
+  hom := cot f.hom
+  inv := cot f.inv
+
+@[simps]
+def Cot.ofIso {X Y : Cot α} (f : X ≅ Y) : X.ofCot ≅ Y.ofCot where
+  hom := f.hom.ofCot
+  inv := f.inv.ofCot
+  hom_inv_id := congr_arg Cot.ofCot f.hom_inv_id
+  inv_hom_id := congr_arg Cot.ofCot f.inv_hom_id
