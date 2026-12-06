@@ -1385,103 +1385,171 @@
     ],
     "Grade": [
         "Nominal/Category/Graded.lean",
-        22
+        25
+    ],
+    "Grade.compl": [
+        "Nominal/Category/Graded.lean",
+        28
     ],
     "Grade.Hom": [
         "Nominal/Category/Graded.lean",
-        25
+        31
     ],
     "instCategoryGrade": [
         "Nominal/Category/Graded.lean",
-        29
+        35
     ],
     "Grade.mkIso": [
         "Nominal/Category/Graded.lean",
-        34
+        40
     ],
     "instMonoidalCategoryGrade": [
         "Nominal/Category/Graded.lean",
-        39
+        45
     ],
     "Graded": [
         "Nominal/Category/Graded.lean",
-        50
+        56
     ],
     "instMulPermGraded": [
         "Nominal/Category/Graded.lean",
-        55
+        61
     ],
     "Graded.perm_val": [
         "Nominal/Category/Graded.lean",
-        60
+        66
     ],
     "Graded.supp'": [
         "Nominal/Category/Graded.lean",
-        65
+        71
     ],
     "instNominalGraded": [
         "Nominal/Category/Graded.lean",
-        74
+        80
     ],
     "Graded.supp_def": [
         "Nominal/Category/Graded.lean",
-        77
+        83
     ],
     "Graded.map": [
         "Nominal/Category/Graded.lean",
-        81
+        87
     ],
     "Graded.hom": [
         "Nominal/Category/Graded.lean",
-        88
+        94
     ],
     "graded": [
         "Nominal/Category/Graded.lean",
-        94
+        100
     ],
     "Graded.unitEquiv": [
         "Nominal/Category/Graded.lean",
-        103
+        110
     ],
     "Graded.compEquiv": [
         "Nominal/Category/Graded.lean",
-        109
+        116
     ],
     "gradedMonoidal": [
         "Nominal/Category/Graded.lean",
-        126
+        133
     ],
     "CategoryTheory.comonadEquiv": [
         "Nominal/Category/Graded.lean",
-        132
+        139
     ],
     "instMonoidalOppositeFunctorFunctorOpUnopEquiv_nominal": [
         "Nominal/Category/Graded.lean",
-        161
+        168
     ],
     "instMonoidalFunctorOppositeInverseOpUnopEquiv_nominal": [
         "Nominal/Category/Graded.lean",
-        172
+        179
     ],
     "instIsMonoidalOppositeFunctorOpUnopEquiv_nominal": [
         "Nominal/Category/Graded.lean",
-        183
+        190
     ],
     "CategoryTheory.Comonad.comonadComonEquiv": [
         "Nominal/Category/Graded.lean",
-        193
+        200
     ],
     "instComonObjGrade": [
         "Nominal/Category/Graded.lean",
-        198
+        205
     ],
     "comonGradeEquiv": [
         "Nominal/Category/Graded.lean",
-        202
+        209
     ],
     "gradeComonad": [
         "Nominal/Category/Graded.lean",
-        214
+        221
+    ],
+    "addProd": [
+        "Nominal/Category/Graded.lean",
+        224
+    ],
+    "gradeToLinearCat": [
+        "Nominal/Category/Graded.lean",
+        232
+    ],
+    "graded'": [
+        "Nominal/Category/Graded.lean",
+        236
+    ],
+    "Graded.equiv": [
+        "Nominal/Category/Graded.lean",
+        239
+    ],
+    "gradeIso": [
+        "Nominal/Category/Graded.lean",
+        260
+    ],
+    "GradedR": [
+        "Nominal/Category/Graded.lean",
+        275
+    ],
+    "instMulPermGradedR": [
+        "Nominal/Category/Graded.lean",
+        284
+    ],
+    "GradedR.perm_val": [
+        "Nominal/Category/Graded.lean",
+        294
+    ],
+    "GradedR.supp'": [
+        "Nominal/Category/Graded.lean",
+        300
+    ],
+    "instNominalGradedR": [
+        "Nominal/Category/Graded.lean",
+        317
+    ],
+    "GradedR.map": [
+        "Nominal/Category/Graded.lean",
+        320
+    ],
+    "GradedR.hom": [
+        "Nominal/Category/Graded.lean",
+        340
+    ],
+    "gradedR": [
+        "Nominal/Category/Graded.lean",
+        360
+    ],
+    "Graded.unit": [
+        "Nominal/Category/Graded.lean",
+        390
+    ],
+    "Graded.counit": [
+        "Nominal/Category/Graded.lean",
+        412
+    ],
+    "gradeAdjoint": [
+        "Nominal/Category/Graded.lean",
+        418
     ],
     "linForget": [
         "Nominal/Category/Junk.lean",
@@ -3830,6 +3898,18 @@
     "Sum.supp_inr": [
         "Nominal/Constructors/Sum.lean",
         81
+    ],
+    "Sum.map\u2097": [
+        "Nominal/Constructors/Sum.lean",
+        86
+    ],
+    "Sum.map\u2097_inl": [
+        "Nominal/Constructors/Sum.lean",
+        94
+    ],
+    "Sum.map\u2097_inr": [
+        "Nominal/Constructors/Sum.lean",
+        100
     ],
     "Tensor": [
         "Nominal/Constructors/Tensor.lean",

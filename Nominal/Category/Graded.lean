@@ -4,8 +4,11 @@ public import Mathlib.CategoryTheory.Monad.EquivMon
 public import Mathlib.CategoryTheory.Monoidal.Comon_
 public import Mathlib.CategoryTheory.Monoidal.End
 public import Mathlib.CategoryTheory.Monoidal.Functor
+public import Mathlib.Data.Part
 public import Nominal.Basic.Support
 public import Nominal.Category.Nominal
+public import Nominal.Constructors.AddProd
+public import Nominal.Constructors.Sum
 
 @[expose] public section
 
@@ -22,6 +25,9 @@ attribute [local instance] endofunctorMonoidalCategory
 
 structure Grade where
   set : Set ℕ
+
+def Grade.compl (S : Grade) : Grade where
+  set := S.setᶜ
 
 @[ext]
 structure Grade.Hom (S T : Grade) : Type where
@@ -92,6 +98,7 @@ def Graded.hom {S T : Grade} {α : Type*} [Nominal 𝔸 α] (h : S ⟶ T) :
     ⟨λ x ↦ ⟨x.val, h.h x.supp_card⟩, λ π hπ ↦ Graded.ext (by simp)⟩
     (by simp [Graded.supp_def])
 
+@[simps]
 def graded : Grade ⥤ LinearCat 𝔸 ⥤ LinearCat 𝔸 where
   obj S := {
     obj A := ⟨Graded 𝔸 S A⟩
@@ -214,3 +221,228 @@ def comonGradeEquiv : Comon Grade ≌ Grade where
 
 def gradeComonad : Grade ⥤ Comonad (LinearCat 𝔸) :=
     comonGradeEquiv.inverse ⋙ (graded (𝔸 := 𝔸)).mapComon ⋙ Comonad.comonadComonEquiv.inverse
+
+@[simps]
+def addProd : LinearCat.{u} 𝔸 ⥤ LinearCat.{u} 𝔸 ⥤ LinearCat.{u} 𝔸 where
+  obj A := {
+    obj B := ⟨A &[𝔸] B⟩
+    map f := ⟨AddProd.second f.hom⟩
+  }
+  map f := { app B := ⟨AddProd.first f.hom⟩ }
+
+def gradeToLinearCat : Grade ⥤ LinearCat 𝔸 where
+  obj S := (graded.obj S).obj ⟨Finset 𝔸⟩
+  map f := (graded.map f).app _
+
+def graded' : Grade ⥤ LinearCat.{u₀} 𝔸 ⥤ LinearCat.{u₀} 𝔸 :=
+  gradeToLinearCat ⋙ addProd
+
+def Graded.equiv {S : Grade} {α : Type*} [Nominal 𝔸 α] :
+    Graded 𝔸 S α ≃[𝔸] Graded 𝔸 S (Finset 𝔸) &[𝔸] α where
+  toFun x := {
+    fst' := ⟨supp x.val, by simp only [Finset.supp_name_eq]; exact x.supp_card⟩
+    snd' := x.val
+    supports_iff_supports' := by intro s; simp [supports_iff, supp_def]
+  }
+  invFun x := {
+    val := x.snd
+    supp_card := by rw [← AddProd.supp_eq_snd, AddProd.supp_eq_fst]; exact x.fst.supp_card
+  }
+  left_inv := by intro; rfl
+  right_inv x := by
+    apply AddProd.ext
+    · apply Graded.ext
+      simp only [AddProd.fst_mk]
+      rw [← AddProd.supp_eq_snd, AddProd.supp_eq_fst, x.fst.supp_def, Finset.supp_name_eq]
+      rfl
+    · rfl
+  map_perm' := by aesop
+
+@[simps!]
+def gradeIso : graded (𝔸 := 𝔸) ≅ graded' :=
+  NatIso.ofComponents (λ S ↦ NatIso.ofComponents
+    (λ A ↦ LinearCat.mkIso Graded.equiv)
+    (by
+      intro A B f
+      ext x
+      obtain ⟨x, h⟩ := x
+      apply AddProd.ext _ _ _ (by rfl)
+      apply Graded.ext
+      change supp _ = supp _
+      erw [supp_apply_eq]))
+    (by aesop)
+
+variable (𝔸) in
+/-- This type is kept as constructively simple as we can make it,
+avoiding as much type dependency as possible. -/
+@[ext]
+structure GradedR (S : Grade) (α : Type*) [Nominal 𝔸 α] where
+  set : Finset 𝔸
+  val : Part α
+  val_prop : val.Dom ↔ set.card ∈ S.set
+  supp_val : ∀ h, supp (val.get h) = set
+
+instance {S : Grade} {α : Type*} [Nominal 𝔸 α] : MulPerm 𝔸 (GradedR 𝔸 S α) where
+  perm π x := {
+    set := π ⬝ x.set
+    val := ⟨x.val.Dom, λ h ↦ π ⬝ x.val.get h⟩
+    val_prop := by simp [x.val_prop]
+    supp_val := by simp [x.supp_val]
+  }
+  one_perm := by aesop
+  mul_perm := by aesop
+
+@[simp]
+theorem GradedR.perm_val {S : Grade} {α : Type*} [Nominal 𝔸 α]
+    (x : GradedR 𝔸 S α) (π : Finperm 𝔸) (h : x.val.Dom) :
+    (π ⬝ x).val.get h = π ⬝ x.val.get h :=
+  rfl
+
+def GradedR.supp' {S : Grade} {α : Type*} [Nominal 𝔸 α] :
+    GradedR 𝔸 S α →ₗ[𝔸] Finset 𝔸 where
+  toFun x := x.set
+  map_perm' := by aesop
+  supports_of_map_supports' := by
+    intro x s hs π hπ
+    ext : 1
+    · exact hs π hπ
+    · apply Part.ext'
+      · rfl
+      intro hπx hx
+      simp only [perm_val]
+      apply supp_supports
+      rw [x.supp_val]
+      rw [supports_iff] at hs
+      aesop
+
+instance {S : Grade} {α : Type*} [Nominal 𝔸 α] : Nominal 𝔸 (GradedR 𝔸 S α) where
+  finsupp x := Finsupp.liftNominal GradedR.supp' x.set (by simp [GradedR.supp'])
+
+@[simps!]
+def GradedR.map {S : Grade} {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β]
+    {F : Type*} [LinearClass F 𝔸 α β] (f : F) :
+    GradedR 𝔸 S α →ₗ[𝔸] GradedR 𝔸 S β :=
+  LinearMap.mkOfSuppEq
+    ⟨λ x ↦ {
+      set := x.set
+      val := x.val.map f
+      val_prop := by simp [x.val_prop]
+      supp_val h := by simp [x.supp_val, Part.map, supp_apply_eq]
+    },
+    by
+      rintro π ⟨s, v, h₁, h₂⟩
+      ext : 1
+      · rfl
+      apply Part.ext'
+      · rfl
+      · simp [Part.map]⟩
+    (λ _ ↦ rfl)
+
+@[simps!]
+def GradedR.hom {S T : Grade} {α : Type*} [Nominal 𝔸 α] (h : S ⟶ T) :
+    GradedR 𝔸 T α →ₗ[𝔸] GradedR 𝔸 S α :=
+  LinearMap.mkOfSuppEq
+    ⟨λ x ↦ {
+      set := x.set
+      val := ⟨x.set.card ∈ S.set, λ hx ↦ x.val.get (by rw [val_prop]; exact h.h hx)⟩
+      val_prop := Iff.rfl
+      supp_val h' := by rw [x.supp_val]
+    },
+    by
+      rintro π ⟨s, v, h₁, h₂⟩
+      ext : 1
+      · rfl
+      apply Part.ext'
+      · change (π ⬝ s).card ∈ S.set ↔ s.card ∈ S.set
+        simp only [Finset.perm_card]
+      · simp⟩
+    (λ _ ↦ rfl)
+
+def gradedR : Gradeᵒᵖ ⥤ LinearCat 𝔸 ⥤ LinearCat 𝔸 where
+  obj S := {
+    obj A := ⟨GradedR 𝔸 S.unop A⟩
+    map {A B} f := ⟨GradedR.map f.hom⟩
+  }
+  map {S T} f := {
+    app A := ⟨GradedR.hom f.unop⟩
+  }
+  map_id S := by
+    ext A x : 4
+    change GradedR.hom (𝟙 _) x = x
+    ext : 1
+    · rfl
+    · apply Part.ext'
+      · rw [GradedR.val_prop, GradedR.val_prop]
+        rfl
+      · intros
+        rfl
+  map_comp f g := by
+    ext A x : 4
+    simp
+    change GradedR.hom (g.unop ≫ f.unop) x = GradedR.hom g.unop (GradedR.hom f.unop x)
+    ext : 1
+    · rfl
+    · apply Part.ext'
+      · rw [GradedR.val_prop, GradedR.val_prop]
+        rfl
+      · intros
+        rfl
+
+@[simps!]
+def Graded.unit (S : Grade) (α : Type*) [Nominal 𝔸 α] :
+    α →ₗ[𝔸] GradedR 𝔸 S (Graded 𝔸 S α) :=
+  LinearMap.mkOfSuppEq
+    ⟨λ x ↦ {
+      set := supp x
+      val := ⟨(supp (𝔸 := 𝔸) x).card ∈ S.set, λ h ↦ ⟨x, h⟩⟩
+      val_prop := Iff.rfl
+      supp_val _ := rfl
+    },
+    λ π x ↦ by
+      ext : 1
+      · change supp (π ⬝ x) = π ⬝ supp x
+        simp
+      · apply Part.ext'
+        · rw [GradedR.val_prop, GradedR.val_prop]
+          change (supp (π ⬝ x)).card ∈ _ ↔ (π ⬝ supp x).card ∈ _
+          simp
+        · intros
+          rfl⟩
+    (λ _ ↦ rfl)
+
+def Graded.counit (S : Grade) (α : Type*) [Nominal 𝔸 α] :
+    Graded 𝔸 S (GradedR 𝔸 S α) →ₗ[𝔸] α :=
+  LinearMap.mkOfSuppEq
+    ⟨λ x ↦ x.val.val.get (by rw [x.val.val_prop]; exact x.supp_card), λ π x ↦ rfl⟩
+    (λ x ↦ by rw [x.supp_def, EquivariantMap.mk_map, x.val.supp_val]; rfl)
+
+def gradeAdjoint (S : Grade) : (graded (𝔸 := 𝔸)).obj S ⊣ gradedR.obj (.op S) where
+  unit := {
+    app A := ⟨Graded.unit S A⟩
+    naturality {A B} f := by
+      ext x
+      change Graded.unit S B (f x) = GradedR.map (Graded.map f.hom) (Graded.unit S A x)
+      apply GradedR.ext
+      · simp [supp_apply_eq]
+      · apply Part.ext'
+        · simp [supp_apply_eq]
+        · intro h₁ h₂
+          ext
+          erw [Graded.unit_toFun_val_get_val]
+  }
+  counit := {
+    app A := ⟨Graded.counit S A⟩
+  }
+  right_triangle_components A := by
+    ext x
+    change GradedR.map (Graded.counit S A) (Graded.unit S (GradedR 𝔸 S A) x) = x
+    apply GradedR.ext
+    · simp only [GradedR.map_toFun_set]
+      erw [Graded.unit_toFun_set]
+    · apply Part.ext'
+      · simp
+        erw [Graded.unit_toFun_val_Dom]
+        rw [x.val_prop]
+        rfl
+      · intro h₁ h₂
+        erw [GradedR.map_toFun_val_get]

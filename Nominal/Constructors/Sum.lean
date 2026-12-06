@@ -83,3 +83,23 @@ theorem Sum.supp_inl [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (x : α
 theorem Sum.supp_inr [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (x : β) :
     supp (𝔸 := 𝔸) (Sum.inr (α := α) x) = supp x :=
   rfl
+
+@[expose]
+def Sum.mapₗ [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] [Nominal 𝔸 δ]
+    {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G) :
+    α ⊕ γ →ₗ[𝔸] β ⊕ δ where
+  toFun := Sum.map f g
+  map_perm' := by aesop
+  supports_of_map_supports' := by rintro (x | x) <;> simp [supports_iff, supp_apply_eq]
+
+@[simp]
+theorem Sum.mapₗ_inl [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] [Nominal 𝔸 δ]
+    {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G) (x : α) :
+    mapₗ f g (.inl x) = .inl (f x) :=
+  rfl
+
+@[simp]
+theorem Sum.mapₗ_inr [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] [Nominal 𝔸 δ]
+    {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 γ δ] (f : F) (g : G) (x : γ) :
+    mapₗ f g (.inr x) = .inr (g x) :=
+  rfl
