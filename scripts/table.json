@@ -1383,6 +1383,106 @@
         "Nominal/Category/FinBij.lean",
         140
     ],
+    "Grade": [
+        "Nominal/Category/Graded.lean",
+        22
+    ],
+    "Grade.Hom": [
+        "Nominal/Category/Graded.lean",
+        25
+    ],
+    "instCategoryGrade": [
+        "Nominal/Category/Graded.lean",
+        29
+    ],
+    "Grade.mkIso": [
+        "Nominal/Category/Graded.lean",
+        34
+    ],
+    "instMonoidalCategoryGrade": [
+        "Nominal/Category/Graded.lean",
+        39
+    ],
+    "Graded": [
+        "Nominal/Category/Graded.lean",
+        50
+    ],
+    "instMulPermGraded": [
+        "Nominal/Category/Graded.lean",
+        55
+    ],
+    "Graded.perm_val": [
+        "Nominal/Category/Graded.lean",
+        60
+    ],
+    "Graded.supp'": [
+        "Nominal/Category/Graded.lean",
+        65
+    ],
+    "instNominalGraded": [
+        "Nominal/Category/Graded.lean",
+        74
+    ],
+    "Graded.supp_def": [
+        "Nominal/Category/Graded.lean",
+        77
+    ],
+    "Graded.map": [
+        "Nominal/Category/Graded.lean",
+        81
+    ],
+    "Graded.hom": [
+        "Nominal/Category/Graded.lean",
+        88
+    ],
+    "graded": [
+        "Nominal/Category/Graded.lean",
+        94
+    ],
+    "Graded.unitEquiv": [
+        "Nominal/Category/Graded.lean",
+        103
+    ],
+    "Graded.compEquiv": [
+        "Nominal/Category/Graded.lean",
+        109
+    ],
+    "gradedMonoidal": [
+        "Nominal/Category/Graded.lean",
+        126
+    ],
+    "CategoryTheory.comonadEquiv": [
+        "Nominal/Category/Graded.lean",
+        132
+    ],
+    "instMonoidalOppositeFunctorFunctorOpUnopEquiv_nominal": [
+        "Nominal/Category/Graded.lean",
+        161
+    ],
+    "instMonoidalFunctorOppositeInverseOpUnopEquiv_nominal": [
+        "Nominal/Category/Graded.lean",
+        172
+    ],
+    "instIsMonoidalOppositeFunctorOpUnopEquiv_nominal": [
+        "Nominal/Category/Graded.lean",
+        183
+    ],
+    "CategoryTheory.Comonad.comonadComonEquiv": [
+        "Nominal/Category/Graded.lean",
+        193
+    ],
+    "instComonObjGrade": [
+        "Nominal/Category/Graded.lean",
+        198
+    ],
+    "comonGradeEquiv": [
+        "Nominal/Category/Graded.lean",
+        202
+    ],
+    "gradeComonad": [
+        "Nominal/Category/Graded.lean",
+        214
+    ],
     "linForget": [
         "Nominal/Category/Junk.lean",
         22
