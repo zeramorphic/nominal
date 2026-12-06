@@ -3783,6 +3783,14 @@
         "Nominal/Constructors/Tensor.lean",
         418
     ],
+    "Examples.addMapEquiv": [
+        "Nominal/Examples/Implications.lean",
+        15
+    ],
+    "Examples.eqvInternalLinearMapEquiv": [
+        "Nominal/Examples/Implications.lean",
+        19
+    ],
     "Examples.atom\u2080": [
         "Nominal/Examples/Tensor.lean",
         12
