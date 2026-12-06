@@ -518,6 +518,11 @@ theorem Cotensor.assoc_mk [CInfinite 𝔸] [LinearOrder 𝔸]
     assoc (mk 𝔸 (mk 𝔸 x y) z) = mk 𝔸 x (mk 𝔸 y z) :=
   Cotensor.assoc'_mk h
 
+theorem Cotensor.assoc_symm_mk [CInfinite 𝔸] [LinearOrder 𝔸]
+    {x : α} {y : β} {z : γ} (h : supp (𝔸 := 𝔸) x ∩ supp y ∩ supp z = ∅) :
+    assoc.symm (mk 𝔸 x (mk 𝔸 y z)) = (mk 𝔸 (mk 𝔸 x y) z) := by
+  rw [← Cotensor.assoc_mk h, LinearEquiv.symm_apply_apply]
+
 @[expose]
 def Cotensor.leftUnit : PUnit ⅋[𝔸] α ≃[𝔸] α where
   toFun := lift Prod.snd (by

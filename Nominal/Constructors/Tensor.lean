@@ -361,6 +361,12 @@ def Tensor.assoc [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm �
   }
   map_perm' := by aesop
 
+theorem Tensor.assoc_mk [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+    (x : α) (y : β) (z : γ) (hxy : x #[𝔸] y) (hz : (Tensor.mk x y hxy) #[𝔸] z) :
+    assoc ⟨⟨x, y, hxy⟩, z, hz⟩ =
+      ⟨x, ⟨y, z, hz.apply_left Tensor.snd⟩, by have := hz.apply_left Tensor.fst; aesop⟩ :=
+  rfl
+
 @[simp]
 theorem Tensor.assoc_fst [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     (x : (α ⊗[𝔸] β) ⊗[𝔸] γ) :

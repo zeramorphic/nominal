@@ -214,6 +214,39 @@ theorem linearDistrib_def [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
         (Cotensor.freshen (𝔸 := 𝔸) (b, c) (supp a)).snd := by
   rfl
 
+theorem linearDistrib_eq_aux [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
+    [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
+    {a : α} {b : β} {c : γ} (h : a #[𝔸] b) (h' : a #[𝔸] c) :
+    a #[𝔸] Cotensor.mk 𝔸 b c := by
+  rw [Nominal.fresh_iff] at h h' ⊢
+  rw [← Finset.disjoint_iff_inter_eq_empty, Finset.disjoint_iff_ne] at h h' ⊢
+  rintro x hxa _ hxb rfl
+  rw [Cotensor.supp_mk, Finset.mem_symmDiff] at hxb
+  obtain (hxb | hxb) := hxb
+  · exact h x hxa x hxb.1 rfl
+  · exact h' x hxa x hxb.1 rfl
+
+theorem linearDistrib_eq [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
+    [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
+    (a : α) (b : β) (c : γ) (hab : a #[𝔸] b) (hac : a #[𝔸] c) :
+    linearDistrib (𝔸 := 𝔸) ⟨a, Cotensor.mk 𝔸 b c, linearDistrib_eq_aux hab hac⟩ =
+    Cotensor.mk 𝔸 ⟨a, b, hab⟩ c := by
+  rw [linearDistrib_def]
+  symm
+  simp only [Nominal.fresh_iff, Finset.eq_empty_iff_forall_notMem, Finset.mem_inter,
+    not_and] at hab hac
+  apply Cotensor.sound (Finperm.freshen (supp b ∩ supp c) (supp b ∪ supp c ∪ supp a))
+  · intro x hx
+    simp only [Tensor.supp_eq, Tensor.fst_mk, Tensor.snd_mk, Finset.mem_symmDiff, Finset.mem_union,
+      not_or] at hx
+    rw [Finperm.freshen_apply_of_not_mem] <;> grind
+  · simp only [Finset.union_assoc, Tensor.perm_mk, Cotensor.freshen,
+      Prod.perm_mk, Tensor.mk.injEq, and_true]
+    apply supp_supports
+    intro x hx
+    rw [Finperm.freshen_apply_of_not_mem] <;> grind
+  · simp [Cotensor.freshen]
+
 theorem linearDistrib_injective [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}
     [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ] :
     Function.Injective (linearDistrib (𝔸 := 𝔸) (α := α) (β := β) (γ := γ)) := by

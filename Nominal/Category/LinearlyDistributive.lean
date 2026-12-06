@@ -88,6 +88,9 @@ open CategoryTheory ConcreteCategory
 
 variable {𝔸 : Type u₀} [CInfinite 𝔸] [LinearOrder 𝔸]
 
+namespace Cotensor
+
+@[simps]
 instance : MonoidalCategory (Cot (LinearCat.{u} 𝔸)) where
   tensorObj A B := Cot.cot ⟨A.ofCot ⅋[𝔸] B.ofCot⟩
   tensorUnit := Cot.cot ⟨PUnit⟩
@@ -96,24 +99,146 @@ instance : MonoidalCategory (Cot (LinearCat.{u} 𝔸)) where
   associator A B C := Cot.mkIso (LinearCat.mkIso Cotensor.assoc)
   leftUnitor A := Cot.mkIso (LinearCat.mkIso Cotensor.leftUnit)
   rightUnitor A := Cot.mkIso (LinearCat.mkIso Cotensor.rightUnit)
-  tensorHom_comp_tensorHom := sorry
-  associator_naturality := sorry
-  pentagon := sorry
-  leftUnitor_naturality := sorry
-  rightUnitor_naturality := sorry
-  triangle := sorry
+  tensorHom f g := Cot.cot ⟨Cotensor.map f.ofCot.hom g.ofCot.hom⟩
+  tensorHom_def := by intros; ext x; induction x using Cotensor.inductionOn; rfl
+  id_tensorHom_id := by intros; ext x; induction x using Cotensor.inductionOn; rfl
+  tensorHom_comp_tensorHom := by intros; ext x; induction x using Cotensor.inductionOn; rfl
+  associator_naturality {A₁ A₂ A₃ B₁ B₂ B₃} f g h := by
+    ext x
+    induction x using Cotensor.inductionOn with | h x z =>
+    induction x using Cotensor.inductionFresh (𝔸 := 𝔸) (supp z) with | h x y hz =>
+    rw [Finset.disjoint_iff_inter_eq_empty] at hz
+    erw [Cotensor.assoc_mk]
+    · simp
+      erw [Cotensor.assoc_mk (by grind)]
+      rfl
+    · rw [supp_apply_eq, supp_apply_eq, supp_apply_eq]
+      grind
+  pentagon A B C D := by
+    ext x
+    induction x using Cotensor.inductionOn with | h x w =>
+    induction x using Cotensor.inductionFresh (𝔸 := 𝔸) (supp w) with | h x z hw =>
+    induction x using Cotensor.inductionFresh (𝔸 := 𝔸) (supp w ∪ supp z) with | h x y hz =>
+    change Cotensor.second Cotensor.assoc.toLinearMap
+      (Cotensor.assoc (Cotensor.first Cotensor.assoc.toLinearMap _)) =
+      Cotensor.assoc (Cotensor.assoc _)
+    simp only [Cot.ofCot_mk, Cotensor.supp_mk, Finset.disjoint_iff_inter_eq_empty,
+      Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, Finset.mem_symmDiff, not_and,
+      disjoint_sup_left] at hw hz
+    erw [Cotensor.assoc_mk, Cotensor.assoc_mk, Cotensor.first_mk,
+      Cotensor.assoc_mk, Cotensor.assoc_mk, Cotensor.second_mk, Cotensor.assoc_mk]
+    · grind
+    · simp only [Cotensor.supp_mk, Finset.inter_assoc, Finset.eq_empty_iff_forall_notMem,
+        Finset.mem_inter, Finset.mem_symmDiff, not_and]
+      grind
+    · grind
+    · simp only [Cotensor.supp_mk, Finset.inter_assoc, Finset.eq_empty_iff_forall_notMem,
+        Finset.mem_inter, Finset.mem_symmDiff, not_and]
+      grind
+    · simp only [Cotensor.supp_mk, Finset.inter_assoc, Finset.eq_empty_iff_forall_notMem,
+        Finset.mem_inter, Finset.mem_symmDiff, not_and]
+      grind
+  leftUnitor_naturality := by intros; ext x; induction x using Cotensor.inductionOn; rfl
+  rightUnitor_naturality := by intros; ext x; induction x using Cotensor.inductionOn; rfl
+  triangle A B := by
+    ext x
+    induction x using Cotensor.inductionOn with | h x z =>
+    induction x using Cotensor.inductionOn with | h x y =>
+    simp only [Cot.ofCot_mk, Cot.mkIso_hom_ofCot, LinearCat.mkIso_hom, hom_ofHom, Cot.trans_def,
+      LinearCat.hom_comp, LinearMap.trans_def, LinearClass.trans_apply,
+      LinearEquiv.toLinearMap_apply]
+    erw [Cotensor.assoc_mk (by simp)]
+    rfl
+
+end Cotensor
+
+open Cotensor
 
 instance : SymmetricCategory (Cot (LinearCat.{u} 𝔸)) where
   braiding A B := Cot.mkIso (LinearCat.mkIso Cotensor.symm)
-  braiding_naturality_left := sorry
-  braiding_naturality_right := sorry
-  hexagon_forward := sorry
-  hexagon_reverse := sorry
-  symmetry := sorry
+  braiding_naturality_left := by intros; ext x; induction x using Cotensor.inductionOn; rfl
+  braiding_naturality_right := by intros; ext x; induction x using Cotensor.inductionOn; rfl
+  hexagon_forward A B C := by
+    ext x
+    induction x using Cotensor.inductionOn with | h x z =>
+    induction x using Cotensor.inductionFresh (𝔸 := 𝔸) (supp z) with | h x y hz =>
+    rw [Finset.disjoint_iff_inter_eq_empty] at hz
+    simp only [tensorObj_ofCot_coe, associator_def, Cot.ofCot_mk, Cot.trans_def,
+      Cot.mkIso_hom_ofCot, LinearCat.mkIso_hom, LinearCat.hom_comp, hom_ofHom, LinearMap.trans_def,
+      LinearClass.trans_apply, LinearEquiv.toLinearMap_apply, whiskerRight_ofCot_hom,
+      whiskerLeft_ofCot_hom, Cotensor.first_mk, Cotensor.symm_mk]
+    rw [Cotensor.assoc_mk (by grind), Cotensor.symm_mk, Cotensor.assoc_mk (by grind),
+      Cotensor.assoc_mk (by grind), Cotensor.second_mk,
+      LinearEquiv.toLinearMap_apply, Cotensor.symm_mk]
+  hexagon_reverse A B C := by
+    ext x
+    induction x using Cotensor.inductionOn with | h x y =>
+    induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x) with | h y z hx =>
+    rw [Finset.disjoint_iff_inter_eq_empty] at hx
+    simp only [tensorObj_ofCot_coe, associator_def, Cot.ofCot_mk, Cot.trans_def,
+      Cot.mkIso_hom_ofCot, LinearCat.mkIso_hom, Cot.mkIso_inv_ofCot, LinearCat.mkIso_inv,
+      LinearCat.hom_comp, hom_ofHom, LinearMap.trans_def, LinearClass.trans_apply,
+      LinearEquiv.toLinearMap_apply, whiskerLeft_ofCot_hom, whiskerRight_ofCot_hom,
+      Cotensor.second_mk, Cotensor.symm_mk]
+    rw [Cotensor.assoc_symm_mk (by grind), Cotensor.symm_mk, Cotensor.assoc_symm_mk (by grind),
+      Cotensor.assoc_symm_mk (by grind), Cotensor.first_mk,
+      LinearEquiv.toLinearMap_apply, Cotensor.symm_mk]
+  symmetry := by intros; ext x; induction x using Cotensor.inductionOn; rfl
 
 instance : LinearlyDistributive (LinearCat 𝔸) where
   distributor A B C := ⟨linearDistrib⟩
-  distributor_leftUnitor := sorry
-  distributor_rightUnitor := sorry
-  distributor_assocTensor := sorry
-  distributor_assocCotensor := sorry
+  distributor_leftUnitor {A B} := by
+    ext x
+    obtain ⟨x, y, h⟩ := x
+    induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x) with | h y z hx =>
+    simp only [tensorObj_ofCot_coe, Cot.ofCot_mk, LinearCat.tensorUnit, LinearCat.tensorObj,
+      LinearCat.hom_comp, whiskerRight_ofCot_hom, LinearMap.trans_def, LinearClass.trans_apply]
+    erw [linearDistrib_eq]; rfl
+    · simp
+    · simp
+  distributor_rightUnitor {A B} := by
+    ext x
+    obtain ⟨x, y, h⟩ := x
+    induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x) with | h y z hx =>
+    simp only [LinearCat.tensorObj, tensorObj_ofCot_coe, Cot.ofCot_mk, tensorUnit_ofCot_coe,
+      Cot.ofIso_hom, rightUnitor_def, Cot.mkIso_hom_ofCot, LinearCat.mkIso_hom, LinearCat.hom_comp,
+      hom_ofHom, LinearMap.trans_def, LinearClass.trans_apply, LinearEquiv.toLinearMap_apply,
+      LinearCat.whiskerLeft, Tensor.secondₗ_mk, Cotensor.rightUnit_mk]
+    erw [linearDistrib_eq]; rfl
+    simp
+  distributor_assocTensor {A B C D} := by
+    ext x
+    obtain ⟨⟨x, y, hxy⟩, z, hz⟩ := x
+    induction z using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x ∪ supp y) with | h z w hzw =>
+    simp only [Nominal.fresh_iff, Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, not_and,
+      LinearCat.tensorObj, tensorObj_ofCot_coe, Cot.ofCot_mk, Tensor.supp_eq, Tensor.fst_mk,
+      Tensor.snd_mk, Cotensor.supp_mk, Finset.mem_union, Finset.mem_symmDiff, not_or,
+      Decidable.not_not, disjoint_sup_left, Finset.disjoint_iff_inter_eq_empty] at hxy hz hzw
+    change Cotensor.first Tensor.assoc.toLinearMap (linearDistrib ⟨Tensor.mk x y _, Cotensor.mk 𝔸 z w, _⟩) =
+      linearDistrib (Tensor.secondₗ linearDistrib (Tensor.assoc ⟨Tensor.mk x y _, Cotensor.mk 𝔸 z w, _⟩))
+    rw [Tensor.assoc_mk, Tensor.secondₗ_mk, linearDistrib_eq, Cotensor.first_mk,
+      LinearEquiv.toLinearMap_apply, Tensor.assoc_mk]
+    have := linearDistrib_eq (𝔸 := 𝔸) y z w ?_ ?_
+    simp_rw [this]
+    rw [linearDistrib_eq]
+    all_goals
+    · simp only [Nominal.fresh_iff, Tensor.supp_eq, Tensor.fst, EquivariantMap.mk_map, Tensor.snd,
+        Finset.eq_empty_iff_forall_notMem]
+      grind
+  distributor_assocCotensor {A B C D} := by
+    ext x
+    obtain ⟨x, y, h⟩ := x
+    induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x) with | h y w hx =>
+    induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x ∪ supp w) with | h y z hw =>
+    simp only [tensorObj_ofCot_coe, Cot.ofCot_mk, Nominal.fresh_iff, Cotensor.supp_mk,
+      Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, Finset.mem_symmDiff, not_or, not_and,
+      Decidable.not_not, not_imp, disjoint_sup_left, Finset.disjoint_iff_inter_eq_empty] at h hw hx
+    change Cotensor.assoc (Cotensor.first linearDistrib (linearDistrib ⟨x, Cotensor.mk 𝔸 (Cotensor.mk 𝔸 y z) w, _⟩)) =
+      linearDistrib ⟨x, Cotensor.assoc (Cotensor.mk 𝔸 (Cotensor.mk 𝔸 y z) w), _⟩
+    have := Cotensor.assoc_mk (𝔸 := 𝔸) (x := y) (y := z) (z := w) ?_
+    simp_rw [this]
+    rw [linearDistrib_eq, linearDistrib_eq, Cotensor.first_mk, linearDistrib_eq, Cotensor.assoc_mk]
+    all_goals
+    · simp only [Nominal.fresh_iff, Tensor.supp_eq, Tensor.fst, EquivariantMap.mk_map, Tensor.snd,
+        Finset.eq_empty_iff_forall_notMem, Cotensor.supp_mk, Finset.mem_symmDiff, Finset.mem_inter]
+      grind

@@ -15,6 +15,7 @@ import Nominal.Category.Graded
 import Nominal.Category.Junk
 import Nominal.Category.Lafont
 import Nominal.Category.Limits
+import Nominal.Category.LinearlyDistributive
 import Nominal.Category.Monoidal
 import Nominal.Category.Nominal
 import Nominal.Category.PshFinBij

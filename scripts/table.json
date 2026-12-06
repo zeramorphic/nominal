@@ -1751,6 +1751,86 @@
         "Nominal/Category/Limits.lean",
         159
     ],
+    "AltMonoidalCategory.tensorObj": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        19
+    ],
+    "AltMonoidalCategory.whiskerLeft": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        22
+    ],
+    "AltMonoidalCategory.whiskerRight": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        25
+    ],
+    "AltMonoidalCategory.tensorHom": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        28
+    ],
+    "AltMonoidalCategory.tensorUnit": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        32
+    ],
+    "AltMonoidalCategory.associator": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        35
+    ],
+    "AltMonoidalCategory.leftUnitor": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        38
+    ],
+    "AltMonoidalCategory.rightUnitor": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        41
+    ],
+    "AltMonoidalCategory._aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u214b__1": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        44
+    ],
+    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u25c1'__1\u00bb": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        45
+    ],
+    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u25b7'__1\u00bb": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        46
+    ],
+    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u2297\u2098'__1\u00bb": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        47
+    ],
+    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\ud835\udfd9'__1\u00bb": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        48
+    ],
+    "AltMonoidalCategory._aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\u03b1'_1": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        49
+    ],
+    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\u03bb'_1\u00bb": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        50
+    ],
+    "AltMonoidalCategory._aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\u03c1'_1": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        51
+    ],
+    "LinearlyDistributive": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        57
+    ],
+    "Cotensor.instMonoidalCategoryCotLinearCat": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        92
+    ],
+    "instSymmetricCategoryCotLinearCat": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        156
+    ],
+    "instLinearlyDistributiveLinearCat": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        187
+    ],
     "NominalCat.instMonoidalCategory": [
         "Nominal/Category/Monoidal.lean",
         22
@@ -2206,6 +2286,42 @@
     "Cart.mkIso": [
         "Nominal/Category/Synonyms.lean",
         54
+    ],
+    "Cot": [
+        "Nominal/Category/Synonyms.lean",
+        63
+    ],
+    "Cot.ofCot_mk": [
+        "Nominal/Category/Synonyms.lean",
+        69
+    ],
+    "instCategoryCot": [
+        "Nominal/Category/Synonyms.lean",
+        74
+    ],
+    "Cot.hom_def": [
+        "Nominal/Category/Synonyms.lean",
+        79
+    ],
+    "Cot.hom_ext": [
+        "Nominal/Category/Synonyms.lean",
+        84
+    ],
+    "Cot.id_def": [
+        "Nominal/Category/Synonyms.lean",
+        89
+    ],
+    "Cot.trans_def": [
+        "Nominal/Category/Synonyms.lean",
+        94
+    ],
+    "Cot.mkIso": [
+        "Nominal/Category/Synonyms.lean",
+        99
+    ],
+    "Cot.ofIso": [
+        "Nominal/Category/Synonyms.lean",
+        104
     ],
     "AddMap": [
         "Nominal/Constructors/AddMap.lean",
@@ -2775,57 +2891,61 @@
         "Nominal/Constructors/Cotensor.lean",
         515
     ],
-    "Cotensor.leftUnit": [
+    "Cotensor.assoc_symm_mk": [
         "Nominal/Constructors/Cotensor.lean",
         520
     ],
-    "Cotensor.leftUnit_mk": [
+    "Cotensor.leftUnit": [
         "Nominal/Constructors/Cotensor.lean",
-        532
+        525
     ],
-    "Cotensor.leftUnit_symm": [
+    "Cotensor.leftUnit_mk": [
         "Nominal/Constructors/Cotensor.lean",
         537
     ],
-    "Cotensor.rightUnit": [
+    "Cotensor.leftUnit_symm": [
         "Nominal/Constructors/Cotensor.lean",
         542
     ],
-    "Cotensor.rightUnit_mk": [
+    "Cotensor.rightUnit": [
         "Nominal/Constructors/Cotensor.lean",
-        554
+        547
     ],
-    "Cotensor.rightUnit_symm": [
+    "Cotensor.rightUnit_mk": [
         "Nominal/Constructors/Cotensor.lean",
         559
     ],
-    "Cotensor.pentagon": [
+    "Cotensor.rightUnit_symm": [
         "Nominal/Constructors/Cotensor.lean",
         564
     ],
+    "Cotensor.pentagon": [
+        "Nominal/Constructors/Cotensor.lean",
+        569
+    ],
     "Cotensor.triangle": [
         "Nominal/Constructors/Cotensor.lean",
-        579
+        584
     ],
     "Cotensor.leftSuppSize": [
         "Nominal/Constructors/Cotensor.lean",
-        585
+        590
     ],
     "Cotensor.leftSuppSize_def": [
         "Nominal/Constructors/Cotensor.lean",
-        588
+        593
     ],
     "Cotensor.rightSuppSize": [
         "Nominal/Constructors/Cotensor.lean",
-        593
+        598
     ],
     "Cotensor.rightSuppSize_def": [
         "Nominal/Constructors/Cotensor.lean",
-        596
+        601
     ],
     "Cotensor.commutesSigma": [
         "Nominal/Constructors/Cotensor.lean",
-        601
+        606
     ],
     "CotensorMap": [
         "Nominal/Constructors/CotensorMap.lean",
@@ -3883,45 +4003,49 @@
         "Nominal/Constructors/Tensor.lean",
         348
     ],
-    "Tensor.assoc_fst": [
+    "Tensor.assoc_mk": [
         "Nominal/Constructors/Tensor.lean",
         363
     ],
-    "Tensor.assoc_fst_snd": [
+    "Tensor.assoc_fst": [
         "Nominal/Constructors/Tensor.lean",
         369
     ],
-    "Tensor.assoc_snd_snd": [
+    "Tensor.assoc_fst_snd": [
         "Nominal/Constructors/Tensor.lean",
         375
     ],
-    "Tensor.assoc_symm_fst_fst": [
+    "Tensor.assoc_snd_snd": [
         "Nominal/Constructors/Tensor.lean",
         381
     ],
-    "Tensor.assoc_symm_snd_fst": [
+    "Tensor.assoc_symm_fst_fst": [
         "Nominal/Constructors/Tensor.lean",
         387
     ],
-    "Tensor.assoc_symm_snd": [
+    "Tensor.assoc_symm_snd_fst": [
         "Nominal/Constructors/Tensor.lean",
         393
     ],
-    "Tensor.symm": [
+    "Tensor.assoc_symm_snd": [
         "Nominal/Constructors/Tensor.lean",
         399
     ],
-    "Tensor.symm_fst": [
+    "Tensor.symm": [
         "Nominal/Constructors/Tensor.lean",
-        406
+        405
     ],
-    "Tensor.symm_snd": [
+    "Tensor.symm_fst": [
         "Nominal/Constructors/Tensor.lean",
         412
     ],
-    "Tensor.symm_symm": [
+    "Tensor.symm_snd": [
         "Nominal/Constructors/Tensor.lean",
         418
+    ],
+    "Tensor.symm_symm": [
+        "Nominal/Constructors/Tensor.lean",
+        424
     ],
     "Examples.addMapEquiv": [
         "Nominal/Examples/Implications.lean",
@@ -4523,16 +4647,24 @@
         "Nominal/Structure/TensorCotensor.lean",
         205
     ],
-    "linearDistrib_injective": [
+    "linearDistrib_eq_aux": [
         "Nominal/Structure/TensorCotensor.lean",
         216
     ],
+    "linearDistrib_eq": [
+        "Nominal/Structure/TensorCotensor.lean",
+        228
+    ],
+    "linearDistrib_injective": [
+        "Nominal/Structure/TensorCotensor.lean",
+        249
+    ],
     "mixor": [
         "Nominal/Structure/TensorCotensor.lean",
-        288
+        321
     ],
     "mixor_injective": [
         "Nominal/Structure/TensorCotensor.lean",
-        297
+        330
     ]
 }
