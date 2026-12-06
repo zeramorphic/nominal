@@ -11,6 +11,7 @@ import Nominal.Basic.Support
 import Nominal.Basic.Supports
 import Nominal.Category.CartesianMonoidal
 import Nominal.Category.FinBij
+import Nominal.Category.Graded
 import Nominal.Category.Junk
 import Nominal.Category.Lafont
 import Nominal.Category.Limits
