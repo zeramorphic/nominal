@@ -426,3 +426,8 @@ theorem Tensor.symm_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β]
 theorem Tensor.symm_symm [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
     (symm (α := α) (β := β)).symm = symm (𝔸 := 𝔸) (β := α) (α := β) :=
   rfl
+
+theorem Tensor.symm_mk [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β]
+    (x : α) (y : β) (hxy : x #[𝔸] y) :
+    symm ⟨x, y, hxy⟩ = ⟨y, x, hxy.symm⟩ :=
+  rfl

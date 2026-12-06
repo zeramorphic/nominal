@@ -1783,53 +1783,77 @@
         "Nominal/Category/LinearlyDistributive.lean",
         41
     ],
-    "AltMonoidalCategory._aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u214b__1": [
+    "AltMonoidalCategory.braiding": [
         "Nominal/Category/LinearlyDistributive.lean",
         44
     ],
-    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u25c1'__1\u00bb": [
-        "Nominal/Category/LinearlyDistributive.lean",
-        45
-    ],
-    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u25b7'__1\u00bb": [
-        "Nominal/Category/LinearlyDistributive.lean",
-        46
-    ],
-    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u2297\u2098'__1\u00bb": [
-        "Nominal/Category/LinearlyDistributive.lean",
-        47
-    ],
-    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\ud835\udfd9'__1\u00bb": [
+    "AltMonoidalCategory._aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u214b__1": [
         "Nominal/Category/LinearlyDistributive.lean",
         48
     ],
-    "AltMonoidalCategory._aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\u03b1'_1": [
+    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u25c1'__1\u00bb": [
         "Nominal/Category/LinearlyDistributive.lean",
         49
     ],
-    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\u03bb'_1\u00bb": [
+    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u25b7'__1\u00bb": [
         "Nominal/Category/LinearlyDistributive.lean",
         50
     ],
-    "AltMonoidalCategory._aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\u03c1'_1": [
+    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term_\u2297\u2098'__1\u00bb": [
         "Nominal/Category/LinearlyDistributive.lean",
         51
     ],
+    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\ud835\udfd9'__1\u00bb": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        52
+    ],
+    "AltMonoidalCategory._aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\u03b1'_1": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        53
+    ],
+    "AltMonoidalCategory.\u00ab_aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\u03bb'_1\u00bb": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        54
+    ],
+    "AltMonoidalCategory._aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\u03c1'_1": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        55
+    ],
+    "AltMonoidalCategory._aux_Nominal_Category_LinearlyDistributive___macroRules_AltMonoidalCategory_term\u03b2'_1": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        56
+    ],
     "LinearlyDistributive": [
         "Nominal/Category/LinearlyDistributive.lean",
-        57
+        62
+    ],
+    "Mix": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        90
+    ],
+    "Isomix": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        106
     ],
     "Cotensor.instMonoidalCategoryCotLinearCat": [
         "Nominal/Category/LinearlyDistributive.lean",
-        92
+        119
     ],
     "instSymmetricCategoryCotLinearCat": [
         "Nominal/Category/LinearlyDistributive.lean",
-        156
+        181
     ],
     "instLinearlyDistributiveLinearCat": [
         "Nominal/Category/LinearlyDistributive.lean",
-        187
+        212
+    ],
+    "instMixLinearCat": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        271
+    ],
+    "instIsomixLinearCat": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        284
     ],
     "NominalCat.instMonoidalCategory": [
         "Nominal/Category/Monoidal.lean",
@@ -4046,6 +4070,10 @@
     "Tensor.symm_symm": [
         "Nominal/Constructors/Tensor.lean",
         424
+    ],
+    "Tensor.symm_mk": [
+        "Nominal/Constructors/Tensor.lean",
+        429
     ],
     "Examples.addMapEquiv": [
         "Nominal/Examples/Implications.lean",

@@ -42,6 +42,10 @@ abbrev leftUnitor : ∀ X : 𝒞, tensorObj (tensorUnit 𝒞) X ≅ X :=
 abbrev rightUnitor : ∀ X : 𝒞, tensorObj X (tensorUnit 𝒞) ≅ X :=
   λ X ↦ Cot.ofIso (MonoidalCategoryStruct.rightUnitor (Cot.cot X))
 
+abbrev braiding {𝒞 : Type*} [Category 𝒞] [MonoidalCategory (Cot 𝒞)] [BraidedCategory (Cot 𝒞)] :
+    ∀ X Y : 𝒞, tensorObj X Y ≅ tensorObj Y X :=
+  λ X Y ↦ Cot.ofIso (BraidedCategory.braiding (Cot.cot X) (Cot.cot Y))
+
 scoped infixr:70 " ⅋ " => tensorObj
 scoped infixr:81 " ◁' " => whiskerLeft
 scoped infixl:81 " ▷' " => whiskerRight
@@ -50,6 +54,7 @@ scoped notation "𝟙' " C:arg => tensorUnit C
 scoped notation "α'" => associator
 scoped notation "λ'" => leftUnitor
 scoped notation "ρ'" => rightUnitor
+scoped notation "β'" => braiding
 
 end AltMonoidalCategory
 
@@ -82,6 +87,28 @@ class LinearlyDistributive (𝒞 : Type*)
   distributor_assocCotensor {A B C D : 𝒞} :
     distributor A (B ⅋ C) D ≫ (distributor A B C ▷' D) ≫ (α' (A ⊗ B) C D).hom =
     (A ◁ (α' B C D).hom) ≫ distributor A B (C ⅋ D)
+
+/-- Definition 6.2 from
+"Proof Theory for Full Intuitionistic Linear Logic, Bilinear Logic, and Mix Categories",
+Cockett and Seely, 1997. -/
+class Mix (𝒞 : Type*)
+    [Category 𝒞] [MonoidalCategory 𝒞] [MonoidalCategory (Cot 𝒞)]
+    [SymmetricCategory 𝒞] [SymmetricCategory (Cot 𝒞)]
+    [LinearlyDistributive 𝒞] where
+  mix (𝒞) : 𝟙' 𝒞 ⟶ 𝟙_ 𝒞
+  mix_property {A B : 𝒞} :
+    (A ◁ (λ' B).inv) ≫ (A ◁ (mix ▷' B)) ≫
+    LinearlyDistributive.distributor A (𝟙_ 𝒞) B ≫ ((ρ_ A).hom ▷' B) =
+    ((ρ' A).inv ▷ B) ≫ ((A ◁' mix) ▷ B) ≫
+    (β_ (A ⅋ 𝟙_ 𝒞) B).hom ≫ (B ◁ (β' A (𝟙_ 𝒞)).hom) ≫
+    LinearlyDistributive.distributor B (𝟙_ 𝒞) A ≫
+    (β' (B ⊗ 𝟙_ 𝒞) A).hom ≫ (A ◁' (ρ_ B).hom)
+
+/-- Definition 6.5 from ibid. -/
+class Isomix (𝒞 : Type*)
+    [Category 𝒞] [MonoidalCategory 𝒞] [MonoidalCategory (Cot 𝒞)]
+    [SymmetricCategory 𝒞] [SymmetricCategory (Cot 𝒞)] [LinearlyDistributive 𝒞] [Mix 𝒞] : Prop where
+  mix_isIso : IsIso (Mix.mix 𝒞)
 
 universe u u₀
 open CategoryTheory ConcreteCategory
@@ -152,8 +179,6 @@ instance : MonoidalCategory (Cot (LinearCat.{u} 𝔸)) where
 
 end Cotensor
 
-open Cotensor
-
 instance : SymmetricCategory (Cot (LinearCat.{u} 𝔸)) where
   braiding A B := Cot.mkIso (LinearCat.mkIso Cotensor.symm)
   braiding_naturality_left := by intros; ext x; induction x using Cotensor.inductionOn; rfl
@@ -163,10 +188,10 @@ instance : SymmetricCategory (Cot (LinearCat.{u} 𝔸)) where
     induction x using Cotensor.inductionOn with | h x z =>
     induction x using Cotensor.inductionFresh (𝔸 := 𝔸) (supp z) with | h x y hz =>
     rw [Finset.disjoint_iff_inter_eq_empty] at hz
-    simp only [tensorObj_ofCot_coe, associator_def, Cot.ofCot_mk, Cot.trans_def,
+    simp only [Cotensor.tensorObj_ofCot_coe, Cotensor.associator_def, Cot.ofCot_mk, Cot.trans_def,
       Cot.mkIso_hom_ofCot, LinearCat.mkIso_hom, LinearCat.hom_comp, hom_ofHom, LinearMap.trans_def,
-      LinearClass.trans_apply, LinearEquiv.toLinearMap_apply, whiskerRight_ofCot_hom,
-      whiskerLeft_ofCot_hom, Cotensor.first_mk, Cotensor.symm_mk]
+      LinearClass.trans_apply, LinearEquiv.toLinearMap_apply, Cotensor.whiskerRight_ofCot_hom,
+      Cotensor.whiskerLeft_ofCot_hom, Cotensor.first_mk, Cotensor.symm_mk]
     rw [Cotensor.assoc_mk (by grind), Cotensor.symm_mk, Cotensor.assoc_mk (by grind),
       Cotensor.assoc_mk (by grind), Cotensor.second_mk,
       LinearEquiv.toLinearMap_apply, Cotensor.symm_mk]
@@ -175,10 +200,10 @@ instance : SymmetricCategory (Cot (LinearCat.{u} 𝔸)) where
     induction x using Cotensor.inductionOn with | h x y =>
     induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x) with | h y z hx =>
     rw [Finset.disjoint_iff_inter_eq_empty] at hx
-    simp only [tensorObj_ofCot_coe, associator_def, Cot.ofCot_mk, Cot.trans_def,
+    simp only [Cotensor.tensorObj_ofCot_coe, Cotensor.associator_def, Cot.ofCot_mk, Cot.trans_def,
       Cot.mkIso_hom_ofCot, LinearCat.mkIso_hom, Cot.mkIso_inv_ofCot, LinearCat.mkIso_inv,
       LinearCat.hom_comp, hom_ofHom, LinearMap.trans_def, LinearClass.trans_apply,
-      LinearEquiv.toLinearMap_apply, whiskerLeft_ofCot_hom, whiskerRight_ofCot_hom,
+      LinearEquiv.toLinearMap_apply, Cotensor.whiskerLeft_ofCot_hom, Cotensor.whiskerRight_ofCot_hom,
       Cotensor.second_mk, Cotensor.symm_mk]
     rw [Cotensor.assoc_symm_mk (by grind), Cotensor.symm_mk, Cotensor.assoc_symm_mk (by grind),
       Cotensor.assoc_symm_mk (by grind), Cotensor.first_mk,
@@ -191,8 +216,8 @@ instance : LinearlyDistributive (LinearCat 𝔸) where
     ext x
     obtain ⟨x, y, h⟩ := x
     induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x) with | h y z hx =>
-    simp only [tensorObj_ofCot_coe, Cot.ofCot_mk, LinearCat.tensorUnit, LinearCat.tensorObj,
-      LinearCat.hom_comp, whiskerRight_ofCot_hom, LinearMap.trans_def, LinearClass.trans_apply]
+    simp only [Cotensor.tensorObj_ofCot_coe, Cot.ofCot_mk, LinearCat.tensorUnit, LinearCat.tensorObj,
+      LinearCat.hom_comp, Cotensor.whiskerRight_ofCot_hom, LinearMap.trans_def, LinearClass.trans_apply]
     erw [linearDistrib_eq]; rfl
     · simp
     · simp
@@ -200,8 +225,8 @@ instance : LinearlyDistributive (LinearCat 𝔸) where
     ext x
     obtain ⟨x, y, h⟩ := x
     induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x) with | h y z hx =>
-    simp only [LinearCat.tensorObj, tensorObj_ofCot_coe, Cot.ofCot_mk, tensorUnit_ofCot_coe,
-      Cot.ofIso_hom, rightUnitor_def, Cot.mkIso_hom_ofCot, LinearCat.mkIso_hom, LinearCat.hom_comp,
+    simp only [LinearCat.tensorObj, Cotensor.tensorObj_ofCot_coe, Cot.ofCot_mk, Cotensor.tensorUnit_ofCot_coe,
+      Cot.ofIso_hom, Cotensor.rightUnitor_def, Cot.mkIso_hom_ofCot, LinearCat.mkIso_hom, LinearCat.hom_comp,
       hom_ofHom, LinearMap.trans_def, LinearClass.trans_apply, LinearEquiv.toLinearMap_apply,
       LinearCat.whiskerLeft, Tensor.secondₗ_mk, Cotensor.rightUnit_mk]
     erw [linearDistrib_eq]; rfl
@@ -211,7 +236,7 @@ instance : LinearlyDistributive (LinearCat 𝔸) where
     obtain ⟨⟨x, y, hxy⟩, z, hz⟩ := x
     induction z using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x ∪ supp y) with | h z w hzw =>
     simp only [Nominal.fresh_iff, Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, not_and,
-      LinearCat.tensorObj, tensorObj_ofCot_coe, Cot.ofCot_mk, Tensor.supp_eq, Tensor.fst_mk,
+      LinearCat.tensorObj, Cotensor.tensorObj_ofCot_coe, Cot.ofCot_mk, Tensor.supp_eq, Tensor.fst_mk,
       Tensor.snd_mk, Cotensor.supp_mk, Finset.mem_union, Finset.mem_symmDiff, not_or,
       Decidable.not_not, disjoint_sup_left, Finset.disjoint_iff_inter_eq_empty] at hxy hz hzw
     change Cotensor.first Tensor.assoc.toLinearMap (linearDistrib ⟨Tensor.mk x y _, Cotensor.mk 𝔸 z w, _⟩) =
@@ -230,10 +255,11 @@ instance : LinearlyDistributive (LinearCat 𝔸) where
     obtain ⟨x, y, h⟩ := x
     induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x) with | h y w hx =>
     induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x ∪ supp w) with | h y z hw =>
-    simp only [tensorObj_ofCot_coe, Cot.ofCot_mk, Nominal.fresh_iff, Cotensor.supp_mk,
+    simp only [Cotensor.tensorObj_ofCot_coe, Cot.ofCot_mk, Nominal.fresh_iff, Cotensor.supp_mk,
       Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, Finset.mem_symmDiff, not_or, not_and,
       Decidable.not_not, not_imp, disjoint_sup_left, Finset.disjoint_iff_inter_eq_empty] at h hw hx
-    change Cotensor.assoc (Cotensor.first linearDistrib (linearDistrib ⟨x, Cotensor.mk 𝔸 (Cotensor.mk 𝔸 y z) w, _⟩)) =
+    change Cotensor.assoc (Cotensor.first linearDistrib
+        (linearDistrib ⟨x, Cotensor.mk 𝔸 (Cotensor.mk 𝔸 y z) w, _⟩)) =
       linearDistrib ⟨x, Cotensor.assoc (Cotensor.mk 𝔸 (Cotensor.mk 𝔸 y z) w), _⟩
     have := Cotensor.assoc_mk (𝔸 := 𝔸) (x := y) (y := z) (z := w) ?_
     simp_rw [this]
@@ -242,3 +268,19 @@ instance : LinearlyDistributive (LinearCat 𝔸) where
     · simp only [Nominal.fresh_iff, Tensor.supp_eq, Tensor.fst, EquivariantMap.mk_map, Tensor.snd,
         Finset.eq_empty_iff_forall_notMem, Cotensor.supp_mk, Finset.mem_symmDiff, Finset.mem_inter]
       grind
+
+instance : Mix (LinearCat 𝔸) where
+  mix := 𝟙 _
+  mix_property {A B} := by
+    ext x
+    obtain ⟨x, y, h⟩ := x
+    simp
+    change Cotensor.first Tensor.rightUnit.toLinearMap (linearDistrib ⟨x, Cotensor.mk 𝔸 PUnit.unit y, _⟩) =
+      Cotensor.second _ (Cotensor.symm (linearDistrib (Tensor.secondₗ _ (Tensor.symm _))))
+    rw [Tensor.symm_mk, Tensor.secondₗ_mk]
+    conv in LinearClass.trans _ _ _ => change Cotensor.mk 𝔸 PUnit.unit x
+    rw [linearDistrib_eq _ _ _ (by simp) h, linearDistrib_eq _ _ _ (by simp) h.symm]
+    rfl
+
+instance : Isomix (LinearCat 𝔸) where
+  mix_isIso := IsIso.id _
