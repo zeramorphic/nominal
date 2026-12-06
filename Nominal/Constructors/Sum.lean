@@ -73,3 +73,13 @@ def Sum.mapEquiv {α' β' : Type*}
   left_inv x := by cases x <;> simp
   right_inv x := by cases x <;> simp
   map_perm' := by simp
+
+@[simp]
+theorem Sum.supp_inl [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (x : α) :
+    supp (𝔸 := 𝔸) (Sum.inl (β := β) x) = supp x :=
+  rfl
+
+@[simp]
+theorem Sum.supp_inr [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (x : β) :
+    supp (𝔸 := 𝔸) (Sum.inr (α := α) x) = supp x :=
+  rfl

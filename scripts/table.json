@@ -583,173 +583,201 @@
         "Nominal/Basic/Map.lean",
         29
     ],
-    "LinearEquiv": [
+    "LinearEmbedding": [
         "Nominal/Basic/Map.lean",
         31
     ],
+    "_aux_Nominal_Basic_Map___macroRules_LinearEmbeddingNotation_1": [
+        "Nominal/Basic/Map.lean",
+        34
+    ],
+    "LinearEquiv": [
+        "Nominal/Basic/Map.lean",
+        36
+    ],
     "_aux_Nominal_Basic_Map___macroRules_LinearEquivNotation_1": [
         "Nominal/Basic/Map.lean",
-        33
+        38
     ],
     "EquivariantClass": [
         "Nominal/Basic/Map.lean",
-        35
+        40
     ],
     "LinearClass": [
         "Nominal/Basic/Map.lean",
-        44
+        49
     ],
     "instEquivariantClassEquivariantMap": [
         "Nominal/Basic/Map.lean",
-        56
+        61
     ],
     "EquivariantMap.ext": [
         "Nominal/Basic/Map.lean",
-        62
+        67
     ],
     "EquivariantMap.mk_map": [
         "Nominal/Basic/Map.lean",
-        68
+        73
     ],
     "instLinearClassLinearMap": [
         "Nominal/Basic/Map.lean",
-        74
+        79
     ],
     "LinearMap.ext": [
         "Nominal/Basic/Map.lean",
-        84
+        89
     ],
     "LinearMap.mk_map": [
         "Nominal/Basic/Map.lean",
-        90
+        95
     ],
     "LinearMap.toEquivariantMap_apply": [
         "Nominal/Basic/Map.lean",
-        97
+        102
+    ],
+    "instLinearClassLinearEmbedding": [
+        "Nominal/Basic/Map.lean",
+        107
+    ],
+    "instEmbeddingLikeLinearEmbedding": [
+        "Nominal/Basic/Map.lean",
+        118
+    ],
+    "LinearEmbedding.ext": [
+        "Nominal/Basic/Map.lean",
+        122
     ],
     "Supports.apply": [
         "Nominal/Basic/Map.lean",
-        103
+        128
     ],
     "instEquivLikeLinearEquiv": [
         "Nominal/Basic/Map.lean",
-        109
+        134
     ],
     "instEquivariantClassLinearEquiv": [
         "Nominal/Basic/Map.lean",
-        119
+        144
     ],
     "LinearEquiv.refl": [
         "Nominal/Basic/Map.lean",
-        123
+        148
     ],
     "LinearEquiv.refl_apply": [
         "Nominal/Basic/Map.lean",
-        131
+        156
     ],
     "LinearEquiv.mk_apply": [
         "Nominal/Basic/Map.lean",
-        137
+        162
     ],
     "LinearEquiv.symm": [
         "Nominal/Basic/Map.lean",
-        143
+        168
     ],
     "LinearEquiv.refl_symm": [
         "Nominal/Basic/Map.lean",
-        154
+        179
     ],
     "LinearEquiv.toFun_eq_coe": [
         "Nominal/Basic/Map.lean",
-        160
+        185
     ],
     "LinearEquiv.invFun_eq_symm_coe": [
         "Nominal/Basic/Map.lean",
-        166
+        191
     ],
     "LinearEquiv.symm_apply_apply": [
         "Nominal/Basic/Map.lean",
-        172
+        197
     ],
     "LinearEquiv.apply_symm_apply": [
         "Nominal/Basic/Map.lean",
-        178
+        203
     ],
     "LinearEquiv.trans": [
         "Nominal/Basic/Map.lean",
-        183
+        208
     ],
     "instLinearClassLinearEquiv": [
         "Nominal/Basic/Map.lean",
-        192
+        217
     ],
     "LinearEquiv.toLinearMap": [
         "Nominal/Basic/Map.lean",
-        197
+        222
     ],
     "LinearEquiv.toEquivariantMap_apply": [
         "Nominal/Basic/Map.lean",
-        203
+        228
     ],
     "LinearEquiv.toLinearMap_apply": [
         "Nominal/Basic/Map.lean",
-        209
+        234
     ],
     "EquivariantMap.refl": [
         "Nominal/Basic/Map.lean",
-        218
+        243
     ],
     "EquivariantMap.refl_apply": [
         "Nominal/Basic/Map.lean",
-        224
+        249
     ],
     "EquivariantClass.trans": [
         "Nominal/Basic/Map.lean",
-        229
+        254
     ],
     "EquivariantClass.trans_apply": [
         "Nominal/Basic/Map.lean",
-        237
+        262
     ],
     "EquivariantMap.trans": [
         "Nominal/Basic/Map.lean",
-        244
+        269
     ],
     "EquivariantMap.trans_def": [
         "Nominal/Basic/Map.lean",
-        250
+        275
     ],
     "LinearMap.refl": [
         "Nominal/Basic/Map.lean",
-        256
+        281
     ],
     "LinearMap.refl_apply": [
         "Nominal/Basic/Map.lean",
-        262
+        287
     ],
     "LinearClass.trans": [
         "Nominal/Basic/Map.lean",
-        267
+        292
     ],
     "LinearClass.trans_apply": [
         "Nominal/Basic/Map.lean",
-        276
+        301
     ],
     "LinearClass.trans_symm": [
         "Nominal/Basic/Map.lean",
-        284
+        309
     ],
     "LinearClass.symm_trans": [
         "Nominal/Basic/Map.lean",
-        291
+        316
+    ],
+    "LinearEmbedding.trans": [
+        "Nominal/Basic/Map.lean",
+        322
+    ],
+    "LinearEmbedding.trans_apply": [
+        "Nominal/Basic/Map.lean",
+        331
     ],
     "LinearMap.trans": [
         "Nominal/Basic/Map.lean",
-        297
+        338
     ],
     "LinearMap.trans_def": [
         "Nominal/Basic/Map.lean",
-        303
+        344
     ],
     "Support": [
         "Nominal/Basic/Nominal.lean",
@@ -927,133 +955,137 @@
         "Nominal/Basic/Restrict.lean",
         19
     ],
-    "CorestrictR": [
+    "Restrict.embedding": [
         "Nominal/Basic/Restrict.lean",
         24
     ],
+    "CorestrictR": [
+        "Nominal/Basic/Restrict.lean",
+        30
+    ],
     "CorestrictR.ext'": [
         "Nominal/Basic/Restrict.lean",
-        29
+        35
     ],
     "instMulPermCorestrictR": [
         "Nominal/Basic/Restrict.lean",
-        41
+        47
     ],
     "CorestrictR.supp''": [
         "Nominal/Basic/Restrict.lean",
-        59
+        65
     ],
     "instNominalCorestrictR": [
         "Nominal/Basic/Restrict.lean",
-        75
+        81
     ],
     "CorestrictR.get": [
         "Nominal/Basic/Restrict.lean",
-        78
+        84
     ],
     "CorestrictR.supp_mk": [
         "Nominal/Basic/Restrict.lean",
-        82
+        88
     ],
     "CorestrictR.get_mk": [
         "Nominal/Basic/Restrict.lean",
-        88
+        94
     ],
     "CorestrictR.ext": [
         "Nominal/Basic/Restrict.lean",
-        94
+        100
     ],
     "CorestrictR.map": [
         "Nominal/Basic/Restrict.lean",
-        101
+        107
     ],
     "CorestrictR.map_get": [
         "Nominal/Basic/Restrict.lean",
-        110
+        116
     ],
     "CorestrictR.unit": [
         "Nominal/Basic/Restrict.lean",
-        116
+        122
     ],
     "CorestrictR.unit_get": [
         "Nominal/Basic/Restrict.lean",
-        131
+        137
     ],
     "CorestrictR.unit_naturality": [
         "Nominal/Basic/Restrict.lean",
-        137
+        143
     ],
     "CorestrictR.counit": [
         "Nominal/Basic/Restrict.lean",
-        146
+        152
     ],
     "CorestrictR.counit_naturality": [
         "Nominal/Basic/Restrict.lean",
-        150
+        156
     ],
     "CorestrictR.left_triangle": [
         "Nominal/Basic/Restrict.lean",
-        155
+        161
     ],
     "CorestrictR.right_triangle": [
         "Nominal/Basic/Restrict.lean",
-        162
+        168
     ],
     "CorestrictL": [
         "Nominal/Basic/Restrict.lean",
-        175
+        181
     ],
     "CorestrictL.ext'": [
         "Nominal/Basic/Restrict.lean",
-        183
+        189
     ],
     "instMulPermCorestrictL": [
         "Nominal/Basic/Restrict.lean",
-        199
+        205
     ],
     "CorestrictL.supp''": [
         "Nominal/Basic/Restrict.lean",
-        216
+        222
     ],
     "instNominalCorestrictL": [
         "Nominal/Basic/Restrict.lean",
-        234
+        240
     ],
     "CorestrictL.perm_val": [
         "Nominal/Basic/Restrict.lean",
-        238
+        244
     ],
     "CorestrictL.e": [
         "Nominal/Basic/Restrict.lean",
-        243
+        249
     ],
     "CorestrictL.ext": [
         "Nominal/Basic/Restrict.lean",
-        247
+        253
     ],
     "CorestrictL.map": [
         "Nominal/Basic/Restrict.lean",
-        255
+        261
     ],
     "CorestrictL.unit": [
         "Nominal/Basic/Restrict.lean",
-        268
+        274
     ],
     "CorestrictL.counit": [
         "Nominal/Basic/Restrict.lean",
-        276
+        282
     ],
     "CorestrictL.counit_naturality": [
         "Nominal/Basic/Restrict.lean",
-        293
+        299
     ],
     "CorestrictL.left_triangle": [
         "Nominal/Basic/Restrict.lean",
-        302
+        308
     ],
     "CorestrictL.right_triangle": [
         "Nominal/Basic/Restrict.lean",
-        318
+        324
     ],
     "Support.cast": [
         "Nominal/Basic/Support.lean",
@@ -3547,6 +3579,14 @@
         "Nominal/Constructors/Sum.lean",
         66
     ],
+    "Sum.supp_inl": [
+        "Nominal/Constructors/Sum.lean",
+        76
+    ],
+    "Sum.supp_inr": [
+        "Nominal/Constructors/Sum.lean",
+        81
+    ],
     "Tensor": [
         "Nominal/Constructors/Tensor.lean",
         16
@@ -3785,11 +3825,75 @@
     ],
     "Examples.addMapEquiv": [
         "Nominal/Examples/Implications.lean",
-        15
+        18
     ],
     "Examples.eqvInternalLinearMapEquiv": [
         "Nominal/Examples/Implications.lean",
-        19
+        22
+    ],
+    "Examples.twoAtoms": [
+        "Nominal/Examples/Implications.lean",
+        35
+    ],
+    "Examples.addMap_oneAtom": [
+        "Nominal/Examples/Implications.lean",
+        40
+    ],
+    "Examples.internalMap_oneAtom": [
+        "Nominal/Examples/Implications.lean",
+        46
+    ],
+    "Examples.addMap_twoAtoms": [
+        "Nominal/Examples/Implications.lean",
+        52
+    ],
+    "Examples.internalMap_twoAtoms": [
+        "Nominal/Examples/Implications.lean",
+        58
+    ],
+    "Examples.restrict_eqv": [
+        "Nominal/Examples/Implications.lean",
+        66
+    ],
+    "Examples.restrictEmptyDiscrete": [
+        "Nominal/Examples/Implications.lean",
+        74
+    ],
+    "Examples.nontrivialEmbedding": [
+        "Nominal/Examples/Implications.lean",
+        79
+    ],
+    "Examples.noEmbedding_addMap_internalEqv": [
+        "Nominal/Examples/Implications.lean",
+        85
+    ],
+    "Examples.noEmbedding_addMap_eqvInternal": [
+        "Nominal/Examples/Implications.lean",
+        99
+    ],
+    "Examples.noEmbedding_internalEqv_eqvInternal": [
+        "Nominal/Examples/Implications.lean",
+        109
+    ],
+    "Examples.noEmbedding_eqvInternal_addMap": [
+        "Nominal/Examples/Implications.lean",
+        119
+    ],
+    "Examples.noEmbedding_eqvInternal_internalEqv": [
+        "Nominal/Examples/Implications.lean",
+        135
+    ],
+    "Examples.noEmbedding_internalEqv_addMap": [
+        "Nominal/Examples/Implications.lean",
+        152
+    ],
+    "Examples.Incomparable": [
+        "Nominal/Examples/Implications.lean",
+        188
+    ],
+    "Examples.incomparable": [
+        "Nominal/Examples/Implications.lean",
+        195
     ],
     "Examples.atom\u2080": [
         "Nominal/Examples/Tensor.lean",

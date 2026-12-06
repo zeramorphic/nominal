@@ -22,6 +22,12 @@ def Restrict.map [Nominal 𝔸 α] [Nominal 𝔸 β]
   val := f x.val
   prop := by rw [supp_apply_eq]; exact x.prop
 
+def Restrict.embedding [Nominal 𝔸 α] [Nominal 𝔸 β]
+    {F : Type*} (f : F) [LinearClass F 𝔸 α β] [EmbeddingLike F α β] (s : Finset 𝔸) :
+    Restrict s α ↪ Restrict s β where
+  toFun := Restrict.map f
+  inj' _ _ h := Restrict.ext (EmbeddingLike.injective f (congr_arg Restrict.val h))
+
 structure CorestrictR (s : Finset 𝔸) (α : Type*) where
   supp' : Finset 𝔸
   get' : FinpermBij supp' s → α

@@ -29,6 +29,11 @@ structure LinearMap (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm �
 
 notation:25 (name := LinearMapNotation) α " →ₗ[" 𝔸:25 "] " β:0 => LinearMap 𝔸 α β
 
+structure LinearEmbedding (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
+    extends α →ₑ[𝔸] β, α ↪ β where
+
+notation:25 (name := LinearEmbeddingNotation) α " ↪[" 𝔸:25 "] " β:0 => LinearEmbedding 𝔸 α β
+
 structure LinearEquiv (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] extends α →ₑ[𝔸] β, α ≃ β
 
 notation:25 (name := LinearEquivNotation) α " ≃[" 𝔸:25 "] " β:0 => LinearEquiv 𝔸 α β
@@ -99,6 +104,26 @@ omit [DecidableEq 𝔸] in
 theorem LinearMap.toEquivariantMap_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (f : α →ₗ[𝔸] β) (x : α) :
     f.toEquivariantMap x = f x :=
   rfl
+
+instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : LinearClass (α ↪[𝔸] β) 𝔸 α β where
+  coe f := f.toFun
+  coe_injective := by
+    rintro ⟨f, hf⟩ ⟨g, hg⟩ h
+    cases EquivariantMap.ext (congr_fun h)
+    rfl
+  map_perm f := EquivariantMap.map_perm' f.toEquivariantMap
+  supports_of_map_supports f x s hs π hπ := by
+    have := hs π hπ
+    rwa [← f.map_perm', f.inj'.eq_iff] at this
+
+instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : EmbeddingLike (α ↪[𝔸] β) α β where
+  injective' f := f.inj'
+
+omit [DecidableEq 𝔸] in
+@[ext, aesop apply safe]
+theorem LinearEmbedding.ext [HasPerm 𝔸 α] [HasPerm 𝔸 β] {e₁ e₂ : α ↪[𝔸] β} (h : ∀ x, e₁ x = e₂ x) :
+    e₁ = e₂ :=
+  DFunLike.coe_injective (funext h)
 
 omit [DecidableEq 𝔸] in
 theorem Supports.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
@@ -294,6 +319,22 @@ theorem LinearClass.symm_trans [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     (f : LinearEquiv 𝔸 α β) :
     LinearClass.trans f.symm f = LinearMap.refl β := by
   ext; simp
+
+@[expose]
+def LinearEmbedding.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α β] [EmbeddingLike F α β] [EquivariantClass G 𝔸 β γ] [EmbeddingLike G β γ]
+    (f : F) (g : G) : α ↪[𝔸] γ where
+  toFun := g ∘ f
+  map_perm' π x := by simp
+  inj' x y h := EmbeddingLike.injective f (EmbeddingLike.injective g h)
+
+omit [DecidableEq 𝔸] in
+@[simp]
+theorem LinearEmbedding.trans_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α β] [EmbeddingLike F α β] [EquivariantClass G 𝔸 β γ] [EmbeddingLike G β γ]
+    (f : F) (g : G) (x : α) :
+    LinearEmbedding.trans f g x = g (f x) := by
+  rfl
 
 @[expose]
 def LinearMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
