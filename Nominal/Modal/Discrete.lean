@@ -25,6 +25,15 @@ def Discrete.map {α β : Type*} (f : α → β) : Discrete α →ₗ[𝔸] Disc
   supports_of_map_supports' := by simp
 
 @[expose]
+def Discrete.lift {α β : Type*} (e : α ≃ β) :
+    Discrete α ≃[𝔸] Discrete β where
+  toFun x := .disc (e x.ofDisc)
+  invFun x := .disc (e.symm x.ofDisc)
+  left_inv _ := by aesop
+  right_inv _ := by aesop
+  map_perm' _ _ := by rfl
+
+@[expose]
 def Discrete.equiv {α : Type*} :
     Discrete α ≃ α where
   toFun := Discrete.ofDisc

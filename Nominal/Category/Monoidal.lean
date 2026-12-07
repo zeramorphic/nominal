@@ -4,6 +4,7 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Nominal.Constructors.InternalLinearMap
 public import Nominal.Category.Nominal
+public import Nominal.Constructors.AddProd
 
 @[expose] public section
 
@@ -98,3 +99,11 @@ instance LinearCat.instClosed (α : LinearCat.{max u u₀} 𝔸) : Closed α whe
   }
 
 instance : MonoidalClosed (LinearCat 𝔸) where
+
+@[simps]
+def addProd : LinearCat.{u} 𝔸 ⥤ LinearCat.{u} 𝔸 ⥤ LinearCat.{u} 𝔸 where
+  obj A := {
+    obj B := ⟨A &[𝔸] B⟩
+    map f := ⟨AddProd.second f.hom⟩
+  }
+  map f := { app B := ⟨AddProd.first f.hom⟩ }

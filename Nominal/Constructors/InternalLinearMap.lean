@@ -344,3 +344,17 @@ def InternalLinearMap.eqvEquiv [Nominal 𝔸 α] [Nominal 𝔸 β] :
     ext
     simp
   map_perm' := by aesop
+
+instance [Nonempty α] [Nominal 𝔸 α] [Nominal 𝔸 β] [IsDiscrete 𝔸 α] [IsDiscrete 𝔸 β] :
+    IsDiscrete 𝔸 (α →ᵢₗ[𝔸] β) where
+  perm_eq π f := by
+    have x : α := Nonempty.some (inferInstanceAs (Nonempty α))
+    have := f.supp_apply_eq x (by simp)
+    simp only [IsDiscrete.supp_eq, Finset.empty_subset, sup_of_le_left] at this
+    apply supp_supports
+    simp [← this]
+
+def InternalLinearMap.eqvEquiv' [Nonempty α] [Nominal 𝔸 α] [Nominal 𝔸 β]
+    [IsDiscrete 𝔸 α] [IsDiscrete 𝔸 β] :
+    Eqv 𝔸 (α →ᵢₗ[𝔸] β) ≃[𝔸] (α →ᵢₗ[𝔸] β) :=
+  Eqv.equiv

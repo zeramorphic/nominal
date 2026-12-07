@@ -60,6 +60,20 @@ end AltMonoidalCategory
 
 open AltMonoidalCategory
 
+@[simps]
+def cotensor (𝒞 : Type*) [Category 𝒞] [MonoidalCategory (Cot 𝒞)] :
+    𝒞 × 𝒞 ⥤ 𝒞 where
+  obj X := X.fst ⅋ X.snd
+  map f := f.fst ⊗ₘ' f.snd
+  map_id X := congr_arg Cot.ofCot
+    ((tensor (Cot 𝒞)).map_id (Cot.cot X.fst, Cot.cot X.snd))
+  map_comp {X Y Z} f g := congr_arg Cot.ofCot
+    ((tensor (Cot 𝒞)).map_comp
+      (X := (Cot.cot X.fst, Cot.cot X.snd))
+      (Y := (Cot.cot Y.fst, Cot.cot Y.snd))
+      (Z := (Cot.cot Z.fst, Cot.cot Z.snd))
+      (Cot.cot f.fst, Cot.cot f.snd) (Cot.cot g.fst, Cot.cot g.snd))
+
 /--
 A *linearly distributive* category is one that admits two monoidal structures with a
 distribution between them. They are used to model full intuitionistic linear logic.

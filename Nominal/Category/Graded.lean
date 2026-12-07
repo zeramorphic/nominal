@@ -6,8 +6,7 @@ public import Mathlib.CategoryTheory.Monoidal.End
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.Data.Part
 public import Nominal.Basic.Support
-public import Nominal.Category.Nominal
-public import Nominal.Constructors.AddProd
+public import Nominal.Category.Monoidal
 public import Nominal.Constructors.Sum
 
 @[expose] public section
@@ -221,14 +220,6 @@ def comonGradeEquiv : Comon Grade ≌ Grade where
 
 def gradeComonad : Grade ⥤ Comonad (LinearCat 𝔸) :=
     comonGradeEquiv.inverse ⋙ (graded (𝔸 := 𝔸)).mapComon ⋙ Comonad.comonadComonEquiv.inverse
-
-@[simps]
-def addProd : LinearCat.{u} 𝔸 ⥤ LinearCat.{u} 𝔸 ⥤ LinearCat.{u} 𝔸 where
-  obj A := {
-    obj B := ⟨A &[𝔸] B⟩
-    map f := ⟨AddProd.second f.hom⟩
-  }
-  map f := { app B := ⟨AddProd.first f.hom⟩ }
 
 def gradeToLinearCat : Grade ⥤ LinearCat 𝔸 where
   obj S := (graded.obj S).obj ⟨Finset 𝔸⟩

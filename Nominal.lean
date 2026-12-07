@@ -10,6 +10,7 @@ import Nominal.Basic.Restrict
 import Nominal.Basic.Support
 import Nominal.Basic.Supports
 import Nominal.Category.CartesianMonoidal
+import Nominal.Category.Equations
 import Nominal.Category.FinBij
 import Nominal.Category.Graded
 import Nominal.Category.Junk

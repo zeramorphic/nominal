@@ -1303,6 +1303,94 @@
         "Nominal/Category/CartesianMonoidal.lean",
         63
     ],
+    "LinearCat.eqvTensor": [
+        "Nominal/Category/Equations.lean",
+        18
+    ],
+    "tensorEquivAddProd": [
+        "Nominal/Category/Equations.lean",
+        26
+    ],
+    "LinearCat.eqvTensor_eqvAddProd": [
+        "Nominal/Category/Equations.lean",
+        33
+    ],
+    "AddProd.eqvEquiv": [
+        "Nominal/Category/Equations.lean",
+        41
+    ],
+    "LinearCat.eqvAddProd": [
+        "Nominal/Category/Equations.lean",
+        52
+    ],
+    "tensorEquivCotensor": [
+        "Nominal/Category/Equations.lean",
+        60
+    ],
+    "LinearCat.tensorEquivCotensor": [
+        "Nominal/Category/Equations.lean",
+        70
+    ],
+    "sum": [
+        "Nominal/Category/Equations.lean",
+        78
+    ],
+    "Sum.eqvEquiv": [
+        "Nominal/Category/Equations.lean",
+        93
+    ],
+    "LinearCat.eqvSum": [
+        "Nominal/Category/Equations.lean",
+        105
+    ],
+    "LinearCat.Discrete": [
+        "Nominal/Category/Equations.lean",
+        114
+    ],
+    "LinearCat.NonemptyDiscrete": [
+        "Nominal/Category/Equations.lean",
+        118
+    ],
+    "instIsDiscreteCarrierObjLinearCatDiscrete_1": [
+        "Nominal/Category/Equations.lean",
+        121
+    ],
+    "instNonemptyCarrierObjLinearCatNonemptyDiscrete": [
+        "Nominal/Category/Equations.lean",
+        125
+    ],
+    "instIsDiscreteCarrierObjLinearCatNonemptyDiscrete": [
+        "Nominal/Category/Equations.lean",
+        129
+    ],
+    "LinearCat.internal1": [
+        "Nominal/Category/Equations.lean",
+        133
+    ],
+    "LinearCat.internal2": [
+        "Nominal/Category/Equations.lean",
+        144
+    ],
+    "LinearMap.equiv": [
+        "Nominal/Category/Equations.lean",
+        157
+    ],
+    "LinearCat.internal3": [
+        "Nominal/Category/Equations.lean",
+        162
+    ],
+    "addMap": [
+        "Nominal/Category/Equations.lean",
+        176
+    ],
+    "LinearCat.internal4Aux": [
+        "Nominal/Category/Equations.lean",
+        186
+    ],
+    "LinearCat.internal4": [
+        "Nominal/Category/Equations.lean",
+        195
+    ],
     "FinpermBij'": [
         "Nominal/Category/FinBij.lean",
         11
@@ -1385,171 +1473,167 @@
     ],
     "Grade": [
         "Nominal/Category/Graded.lean",
-        25
+        24
     ],
     "Grade.compl": [
         "Nominal/Category/Graded.lean",
-        28
+        27
     ],
     "Grade.Hom": [
         "Nominal/Category/Graded.lean",
-        31
+        30
     ],
     "instCategoryGrade": [
         "Nominal/Category/Graded.lean",
-        35
+        34
     ],
     "Grade.mkIso": [
         "Nominal/Category/Graded.lean",
-        40
+        39
     ],
     "instMonoidalCategoryGrade": [
         "Nominal/Category/Graded.lean",
-        45
+        44
     ],
     "Graded": [
         "Nominal/Category/Graded.lean",
-        56
+        55
     ],
     "instMulPermGraded": [
         "Nominal/Category/Graded.lean",
-        61
+        60
     ],
     "Graded.perm_val": [
         "Nominal/Category/Graded.lean",
-        66
+        65
     ],
     "Graded.supp'": [
         "Nominal/Category/Graded.lean",
-        71
+        70
     ],
     "instNominalGraded": [
         "Nominal/Category/Graded.lean",
-        80
+        79
     ],
     "Graded.supp_def": [
         "Nominal/Category/Graded.lean",
-        83
+        82
     ],
     "Graded.map": [
         "Nominal/Category/Graded.lean",
-        87
+        86
     ],
     "Graded.hom": [
         "Nominal/Category/Graded.lean",
-        94
+        93
     ],
     "graded": [
         "Nominal/Category/Graded.lean",
-        100
+        99
     ],
     "Graded.unitEquiv": [
         "Nominal/Category/Graded.lean",
-        110
+        109
     ],
     "Graded.compEquiv": [
         "Nominal/Category/Graded.lean",
-        116
+        115
     ],
     "gradedMonoidal": [
         "Nominal/Category/Graded.lean",
-        133
+        132
     ],
     "CategoryTheory.comonadEquiv": [
         "Nominal/Category/Graded.lean",
-        139
+        138
     ],
     "instMonoidalOppositeFunctorFunctorOpUnopEquiv_nominal": [
         "Nominal/Category/Graded.lean",
-        168
+        167
     ],
     "instMonoidalFunctorOppositeInverseOpUnopEquiv_nominal": [
         "Nominal/Category/Graded.lean",
-        179
+        178
     ],
     "instIsMonoidalOppositeFunctorOpUnopEquiv_nominal": [
         "Nominal/Category/Graded.lean",
-        190
+        189
     ],
     "CategoryTheory.Comonad.comonadComonEquiv": [
         "Nominal/Category/Graded.lean",
-        200
+        199
     ],
     "instComonObjGrade": [
         "Nominal/Category/Graded.lean",
-        205
+        204
     ],
     "comonGradeEquiv": [
         "Nominal/Category/Graded.lean",
-        209
+        208
     ],
     "gradeComonad": [
         "Nominal/Category/Graded.lean",
-        221
-    ],
-    "addProd": [
-        "Nominal/Category/Graded.lean",
-        224
+        220
     ],
     "gradeToLinearCat": [
         "Nominal/Category/Graded.lean",
-        232
+        223
     ],
     "graded'": [
         "Nominal/Category/Graded.lean",
-        236
+        227
     ],
     "Graded.equiv": [
         "Nominal/Category/Graded.lean",
-        239
+        230
     ],
     "gradeIso": [
         "Nominal/Category/Graded.lean",
-        260
+        251
     ],
     "GradedR": [
         "Nominal/Category/Graded.lean",
-        275
+        266
     ],
     "instMulPermGradedR": [
         "Nominal/Category/Graded.lean",
-        284
+        275
     ],
     "GradedR.perm_val": [
         "Nominal/Category/Graded.lean",
-        294
+        285
     ],
     "GradedR.supp'": [
         "Nominal/Category/Graded.lean",
-        300
+        291
     ],
     "instNominalGradedR": [
         "Nominal/Category/Graded.lean",
-        317
+        308
     ],
     "GradedR.map": [
         "Nominal/Category/Graded.lean",
-        320
+        311
     ],
     "GradedR.hom": [
         "Nominal/Category/Graded.lean",
-        340
+        331
     ],
     "gradedR": [
         "Nominal/Category/Graded.lean",
-        360
+        351
     ],
     "Graded.unit": [
         "Nominal/Category/Graded.lean",
-        390
+        381
     ],
     "Graded.counit": [
         "Nominal/Category/Graded.lean",
-        412
+        403
     ],
     "gradeAdjoint": [
         "Nominal/Category/Graded.lean",
-        418
+        409
     ],
     "linForget": [
         "Nominal/Category/Junk.lean",
@@ -1891,93 +1975,101 @@
         "Nominal/Category/LinearlyDistributive.lean",
         56
     ],
-    "LinearlyDistributive": [
+    "cotensor": [
         "Nominal/Category/LinearlyDistributive.lean",
         62
     ],
+    "LinearlyDistributive": [
+        "Nominal/Category/LinearlyDistributive.lean",
+        76
+    ],
     "Mix": [
         "Nominal/Category/LinearlyDistributive.lean",
-        90
+        104
     ],
     "Isomix": [
         "Nominal/Category/LinearlyDistributive.lean",
-        106
+        120
     ],
     "Cotensor.instMonoidalCategoryCotLinearCat": [
         "Nominal/Category/LinearlyDistributive.lean",
-        119
+        133
     ],
     "instSymmetricCategoryCotLinearCat": [
         "Nominal/Category/LinearlyDistributive.lean",
-        181
+        195
     ],
     "instLinearlyDistributiveLinearCat": [
         "Nominal/Category/LinearlyDistributive.lean",
-        212
+        226
     ],
     "instMixLinearCat": [
         "Nominal/Category/LinearlyDistributive.lean",
-        271
+        285
     ],
     "instIsomixLinearCat": [
         "Nominal/Category/LinearlyDistributive.lean",
-        284
+        298
     ],
     "NominalCat.instMonoidalCategory": [
         "Nominal/Category/Monoidal.lean",
-        22
+        23
     ],
     "instSymmetricCategoryNominalCat": [
         "Nominal/Category/Monoidal.lean",
-        32
+        33
     ],
     "NominalCat.tensorObj": [
         "Nominal/Category/Monoidal.lean",
-        35
+        36
     ],
     "NominalCat.tensorUnit": [
         "Nominal/Category/Monoidal.lean",
-        40
+        41
     ],
     "NominalCat.whiskerLeft": [
         "Nominal/Category/Monoidal.lean",
-        45
+        46
     ],
     "NominalCat.whiskerRight": [
         "Nominal/Category/Monoidal.lean",
-        50
+        51
     ],
     "LinearCat.instMonoidalCategory": [
         "Nominal/Category/Monoidal.lean",
-        55
+        56
     ],
     "instSymmetricCategoryLinearCat": [
         "Nominal/Category/Monoidal.lean",
-        65
+        66
     ],
     "LinearCat.tensorObj": [
         "Nominal/Category/Monoidal.lean",
-        68
+        69
     ],
     "LinearCat.tensorUnit": [
         "Nominal/Category/Monoidal.lean",
-        73
+        74
     ],
     "LinearCat.whiskerLeft": [
         "Nominal/Category/Monoidal.lean",
-        78
+        79
     ],
     "LinearCat.whiskerRight": [
         "Nominal/Category/Monoidal.lean",
-        83
+        84
     ],
     "LinearCat.instClosed": [
         "Nominal/Category/Monoidal.lean",
-        88
+        89
     ],
     "instMonoidalClosedLinearCat": [
         "Nominal/Category/Monoidal.lean",
-        99
+        100
+    ],
+    "addProd": [
+        "Nominal/Category/Monoidal.lean",
+        102
     ],
     "NominalCat": [
         "Nominal/Category/Nominal.lean",
@@ -3383,6 +3475,14 @@
         "Nominal/Constructors/InternalLinearMap.lean",
         316
     ],
+    "instIsDiscreteInternalLinearMapOfNonempty": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        347
+    ],
+    "InternalLinearMap.eqvEquiv'": [
+        "Nominal/Constructors/InternalLinearMap.lean",
+        356
+    ],
     "InternalPi": [
         "Nominal/Constructors/InternalPi.lean",
         15
@@ -4427,13 +4527,17 @@
         "Nominal/Modal/Discrete.lean",
         20
     ],
-    "Discrete.equiv": [
+    "Discrete.lift": [
         "Nominal/Modal/Discrete.lean",
         26
     ],
+    "Discrete.equiv": [
+        "Nominal/Modal/Discrete.lean",
+        35
+    ],
     "Discrete.discreteEquiv": [
         "Nominal/Modal/Discrete.lean",
-        32
+        41
     ],
     "Eqv": [
         "Nominal/Modal/Equivariant.lean",
