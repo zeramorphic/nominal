@@ -290,3 +290,68 @@ def linearEquiv : LinearCat.{max u u₀} 𝔸 ≌ (FinBij 𝔸 ⥤ Type (max u u
       id_apply]
     erw [SuppEq.map_eqToHom]
     rfl
+
+/-!
+## Equivalences
+-/
+
+def singletons : FinBij 𝔸 ⥤ Type (max u u₀) where
+  obj s := PUnit ≃ s.ofBij
+  map f := TypeCat.ofHom (λ e ↦ e.trans f.toEquiv)
+  map_id s := by
+    apply ConcreteCategory.hom_ext
+    intro e
+    apply Equiv.equiv_subsingleton_dom.elim
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro e
+    apply Equiv.equiv_subsingleton_dom.elim
+
+def sets : FinBij 𝔸 ⥤ Type (max u u₀) :=
+  (Functor.const _).obj PUnit
+
+def singletonsEquivAux (s : Finset 𝔸) :
+    SuppEq 𝔸 s ≃ (PUnit.{u₀ + 1} ≃ s) where
+  toFun x := {
+    toFun _ := ⟨x.val, by simp [← x.supp_eq]⟩
+    invFun _ := .unit
+    left_inv _ := rfl
+    right_inv := by
+      rintro ⟨a, ha⟩
+      simp only [← x.supp_eq, supp_name_eq, Finset.mem_singleton] at ha
+      simp only [ha]
+  }
+  invFun x := {
+    val := x .unit
+    supp_eq := by
+      simp only [supp_name_eq]
+      symm
+      rw [Finset.eq_singleton_iff_unique_mem]
+      constructor
+      · simp
+      · intro a ha
+        exact congr_arg Subtype.val
+          ((Equiv.subsingleton x.symm).elim ⟨a, ha⟩ (x .unit))
+  }
+
+def singletonsEquiv :
+    linearEquiv.functor.obj ⟨𝔸⟩ ≅ singletons (𝔸 := 𝔸) :=
+  NatIso.ofComponents
+    (λ s ↦ Equiv.toIso (singletonsEquivAux s.ofBij))
+    (by rintro s t ⟨f⟩; induction f with | mk π hπ => aesop)
+
+def setsEquivAux (s : Finset 𝔸) :
+    SuppEq (Finset 𝔸) s ≃ PUnit where
+  toFun _ := .unit
+  invFun _ := ⟨s, by simp⟩
+  left_inv := by
+    rintro ⟨t, ht⟩
+    simp only [SuppEq.mk.injEq, Finset.supp_name_eq, LinearMap.refl_apply] at ht ⊢
+    rw [ht]
+  right_inv _ := rfl
+
+def setsEquiv :
+    linearEquiv.functor.obj ⟨Finset 𝔸⟩ ≅ sets (𝔸 := 𝔸) :=
+  NatIso.ofComponents
+    (λ s ↦ Equiv.toIso (setsEquivAux s.ofBij))
+    (by aesop)

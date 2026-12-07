@@ -1381,23 +1381,23 @@
     ],
     "addMap": [
         "Nominal/Category/Equations.lean",
-        177
+        178
     ],
     "LinearCat.internal4Aux": [
         "Nominal/Category/Equations.lean",
-        187
+        188
     ],
     "LinearCat.internal4": [
         "Nominal/Category/Equations.lean",
-        196
+        197
     ],
     "GradedR.finsetEquiv": [
         "Nominal/Category/Equations.lean",
-        208
+        210
     ],
     "GradedR.unitEquiv": [
         "Nominal/Category/Equations.lean",
-        223
+        225
     ],
     "FinpermBij'": [
         "Nominal/Category/FinBij.lean",
@@ -1431,53 +1431,57 @@
         "Nominal/Category/FinBij.lean",
         44
     ],
-    "FinpermBij.refl": [
+    "FinpermBij.toEquiv": [
         "Nominal/Category/FinBij.lean",
         51
     ],
+    "FinpermBij.refl": [
+        "Nominal/Category/FinBij.lean",
+        61
+    ],
     "FinpermBij.refl_apply": [
         "Nominal/Category/FinBij.lean",
-        54
+        64
     ],
     "FinpermBij.symm": [
         "Nominal/Category/FinBij.lean",
-        59
+        69
     ],
     "FinpermBij.symm_apply_apply": [
         "Nominal/Category/FinBij.lean",
-        75
+        85
     ],
     "FinpermBij.apply_symm_apply": [
         "Nominal/Category/FinBij.lean",
-        82
+        92
     ],
     "FinpermBij.trans": [
         "Nominal/Category/FinBij.lean",
-        89
+        99
     ],
     "FinpermBij.trans_apply": [
         "Nominal/Category/FinBij.lean",
-        103
+        113
     ],
     "FinpermBij.map": [
         "Nominal/Category/FinBij.lean",
-        111
+        121
     ],
     "FinpermBij.map_mk": [
         "Nominal/Category/FinBij.lean",
-        121
+        131
     ],
     "FinpermBij.supp_map": [
         "Nominal/Category/FinBij.lean",
-        127
+        137
     ],
     "FinBij": [
         "Nominal/Category/FinBij.lean",
-        135
+        145
     ],
     "instGroupoidFinBij": [
         "Nominal/Category/FinBij.lean",
-        140
+        150
     ],
     "Grade": [
         "Nominal/Category/Graded.lean",
@@ -2305,103 +2309,127 @@
     ],
     "SuppEq": [
         "Nominal/Category/PshFinBij.lean",
-        22
+        23
     ],
     "SuppEq.map": [
         "Nominal/Category/PshFinBij.lean",
-        27
+        28
     ],
     "SuppEq.map_mk": [
         "Nominal/Category/PshFinBij.lean",
-        38
+        39
     ],
     "SuppEq.map_refl": [
         "Nominal/Category/PshFinBij.lean",
-        44
+        45
     ],
     "SuppEq.map_eqToHom": [
         "Nominal/Category/PshFinBij.lean",
-        50
+        51
     ],
     "SuppEq.map_trans": [
         "Nominal/Category/PshFinBij.lean",
-        58
+        59
     ],
     "SuppEq.comap": [
         "Nominal/Category/PshFinBij.lean",
-        69
+        70
     ],
     "SuppEq.comap_map": [
         "Nominal/Category/PshFinBij.lean",
-        76
+        77
     ],
     "linearToPsh": [
         "Nominal/Category/PshFinBij.lean",
-        84
+        85
     ],
     "PshToLinear": [
         "Nominal/Category/PshFinBij.lean",
-        96
+        97
     ],
     "PshToLinear.ext": [
         "Nominal/Category/PshFinBij.lean",
-        101
+        102
     ],
     "FinpermBij.comp_eq_trans": [
         "Nominal/Category/PshFinBij.lean",
-        110
+        111
     ],
     "FinpermBij.eqToHom_apply": [
         "Nominal/Category/PshFinBij.lean",
-        115
+        116
     ],
     "instMulPermPshToLinear": [
         "Nominal/Category/PshFinBij.lean",
-        120
+        121
     ],
     "PshToLinear.perm_supp": [
         "Nominal/Category/PshFinBij.lean",
-        142
+        143
     ],
     "PshToLinear.perm_val": [
         "Nominal/Category/PshFinBij.lean",
-        147
+        148
     ],
     "PshToLinear.supp'": [
         "Nominal/Category/PshFinBij.lean",
-        151
+        152
     ],
     "instNominalPshToLinear": [
         "Nominal/Category/PshFinBij.lean",
-        157
+        158
     ],
     "pshToLinear": [
         "Nominal/Category/PshFinBij.lean",
-        178
+        179
     ],
     "eqToHom_hom": [
         "Nominal/Category/PshFinBij.lean",
-        190
+        191
     ],
     "SuppEq.cast_val_eq": [
         "Nominal/Category/PshFinBij.lean",
-        195
+        196
     ],
     "LinearCat.unitIso": [
         "Nominal/Category/PshFinBij.lean",
-        202
+        203
     ],
     "SuppEq.map_mk'": [
         "Nominal/Category/PshFinBij.lean",
-        222
+        223
     ],
     "PshToLinear.counitIso": [
         "Nominal/Category/PshFinBij.lean",
-        228
+        229
     ],
     "linearEquiv": [
         "Nominal/Category/PshFinBij.lean",
-        260
+        261
+    ],
+    "singletons": [
+        "Nominal/Category/PshFinBij.lean",
+        297
+    ],
+    "sets": [
+        "Nominal/Category/PshFinBij.lean",
+        309
+    ],
+    "singletonsEquivAux": [
+        "Nominal/Category/PshFinBij.lean",
+        312
+    ],
+    "singletonsEquiv": [
+        "Nominal/Category/PshFinBij.lean",
+        336
+    ],
+    "setsEquivAux": [
+        "Nominal/Category/PshFinBij.lean",
+        342
+    ],
+    "setsEquiv": [
+        "Nominal/Category/PshFinBij.lean",
+        352
     ],
     "ResourceCat": [
         "Nominal/Category/Resource.lean",

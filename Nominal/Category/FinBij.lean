@@ -49,6 +49,16 @@ theorem FinpermBij.ext {s t : Finset 𝔸} {e f : FinpermBij s t}
   induction f using Quotient.inductionOn with | h f =>
   exact Quotient.sound h
 
+def FinpermBij.toEquiv {s t : Finset 𝔸} : FinpermBij s t → s ≃ t :=
+  Quotient.lift
+    (λ π ↦ {
+      toFun x := ⟨π.π x, by simp [← π.hπ]⟩
+      invFun x := ⟨π.π⁻¹ x, by simpa [← π.hπ] using x.prop⟩
+      left_inv _ := by simp
+      right_inv _ := by simp
+    })
+    (by rintro ⟨π₁, hπ⟩ ⟨π₂, rfl⟩ h; ext ⟨x, hx⟩; aesop)
+
 protected def FinpermBij.refl (s : Finset 𝔸) : FinpermBij s s :=
   Quotient.mk _ ⟨1, by aesop⟩
 
