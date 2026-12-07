@@ -1,6 +1,7 @@
 module
 
 public import Nominal.Structure.Equations
+public import Nominal.Category.Graded
 public import Nominal.Category.Lafont
 public import Nominal.Category.LinearlyDistributive
 public import Nominal.Constructors.AddMap
@@ -204,3 +205,31 @@ def LinearCat.internal4 :
     (λ (A, B) ↦ LinearCat.mkIso ((Discrete.lift TypeCat.homEquiv).trans
       (LinearCat.internal4Aux (α := A.unop.obj) (β := B.obj))))
     (by aesop)
+
+def GradedR.finsetEquiv :
+    GradedR 𝔸 ⟨{0}⟩ (Finset 𝔸) ≃[𝔸] Finset 𝔸 where
+  toFun x := x.set
+  invFun x := ⟨x, ⟨_, λ _ ↦ x⟩, Iff.rfl, by simp⟩
+  left_inv x := by
+    apply GradedR.ext
+    · rfl
+    · apply Part.ext'
+      · simp only [x.val_prop]
+      · intro h₁ h₂
+        have := x.supp_val h₂
+        aesop
+  right_inv _ := rfl
+  map_perm' := by aesop
+
+def GradedR.unitEquiv :
+    GradedR 𝔸 ⟨{0}⟩ PUnit ≃[𝔸] Finset 𝔸 where
+  toFun x := x.set
+  invFun x := ⟨x, ⟨_, λ _ ↦ PUnit.unit⟩, Iff.rfl, by aesop⟩
+  left_inv x := by
+    apply GradedR.ext
+    · rfl
+    · apply Part.ext'
+      · rw [x.val_prop]
+      · simp
+  right_inv _ := rfl
+  map_perm' := by aesop

@@ -1305,91 +1305,99 @@
     ],
     "LinearCat.eqvTensor": [
         "Nominal/Category/Equations.lean",
-        18
+        19
     ],
     "tensorEquivAddProd": [
         "Nominal/Category/Equations.lean",
-        26
+        27
     ],
     "LinearCat.eqvTensor_eqvAddProd": [
         "Nominal/Category/Equations.lean",
-        33
+        34
     ],
     "AddProd.eqvEquiv": [
         "Nominal/Category/Equations.lean",
-        41
+        42
     ],
     "LinearCat.eqvAddProd": [
         "Nominal/Category/Equations.lean",
-        52
+        53
     ],
     "tensorEquivCotensor": [
         "Nominal/Category/Equations.lean",
-        60
+        61
     ],
     "LinearCat.tensorEquivCotensor": [
         "Nominal/Category/Equations.lean",
-        70
+        71
     ],
     "sum": [
         "Nominal/Category/Equations.lean",
-        78
+        79
     ],
     "Sum.eqvEquiv": [
         "Nominal/Category/Equations.lean",
-        93
+        94
     ],
     "LinearCat.eqvSum": [
         "Nominal/Category/Equations.lean",
-        105
+        106
     ],
     "LinearCat.Discrete": [
         "Nominal/Category/Equations.lean",
-        114
+        115
     ],
     "LinearCat.NonemptyDiscrete": [
         "Nominal/Category/Equations.lean",
-        118
+        119
     ],
     "instIsDiscreteCarrierObjLinearCatDiscrete_1": [
         "Nominal/Category/Equations.lean",
-        121
+        122
     ],
     "instNonemptyCarrierObjLinearCatNonemptyDiscrete": [
         "Nominal/Category/Equations.lean",
-        125
+        126
     ],
     "instIsDiscreteCarrierObjLinearCatNonemptyDiscrete": [
         "Nominal/Category/Equations.lean",
-        129
+        130
     ],
     "LinearCat.internal1": [
         "Nominal/Category/Equations.lean",
-        133
+        134
     ],
     "LinearCat.internal2": [
         "Nominal/Category/Equations.lean",
-        144
+        145
     ],
     "LinearMap.equiv": [
         "Nominal/Category/Equations.lean",
-        157
+        158
     ],
     "LinearCat.internal3": [
         "Nominal/Category/Equations.lean",
-        162
+        163
     ],
     "addMap": [
         "Nominal/Category/Equations.lean",
-        176
+        177
     ],
     "LinearCat.internal4Aux": [
         "Nominal/Category/Equations.lean",
-        186
+        187
     ],
     "LinearCat.internal4": [
         "Nominal/Category/Equations.lean",
-        195
+        196
+    ],
+    "GradedR.finsetEquiv": [
+        "Nominal/Category/Equations.lean",
+        208
+    ],
+    "GradedR.unitEquiv": [
+        "Nominal/Category/Equations.lean",
+        223
     ],
     "FinpermBij'": [
         "Nominal/Category/FinBij.lean",
