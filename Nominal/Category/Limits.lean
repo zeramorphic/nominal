@@ -16,7 +16,158 @@ open CategoryTheory ConcreteCategory
 variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 
 variable {J : Type v₁} [Category.{v₂} J]
-    (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸)
+
+/-!
+## `Nom`
+-/
+
+section Nom
+variable (K : J ⥤ NominalCat.{max u u₀ v₁ v₂} 𝔸)
+
+structure NominalCat.Limit : Type (max u u₀ v₁ v₂) where
+  supp' : Finset 𝔸
+  get' (j : J) : K.obj j
+  hom' (j₁ j₂ : J) (f : j₁ ⟶ j₂) : K.map f (get' j₁) = get' j₂
+  supp_isLUB : IsLUB {supp (get' j) | j : J} supp'
+
+instance : MulPerm 𝔸 (NominalCat.Limit.{u} K) where
+  perm π x := ⟨π ⬝ x.supp', λ j ↦ π ⬝ x.get' j,
+    λ j₁ j₂ f ↦ by rw [map_perm, x.hom'],
+    by
+      constructor
+      · rintro _ ⟨j, rfl⟩ a ha
+        have := x.supp_isLUB.1 ⟨j, rfl⟩
+        aesop
+      · rintro s hs a ha
+        have := @x.supp_isLUB.2 (π⁻¹ ⬝ s) ?_
+        · have := @this (π⁻¹ a) (by aesop)
+          simpa
+        rintro _ ⟨j, rfl⟩ b hb
+        have := hs ⟨j, rfl⟩
+        have := @this (π ⬝ b) (by simpa)
+        simpa⟩
+  one_perm := by aesop
+  mul_perm := by aesop
+
+def NominalCat.Limit.supp'' :
+    NominalCat.Limit.{u} K →ₑ[𝔸] Finset 𝔸 where
+  toFun := supp'
+  map_perm' := by aesop
+
+instance : Nominal 𝔸 (NominalCat.Limit.{u} K) where
+  finsupp := Finsupp.transposition (NominalCat.Limit.supp'' K)
+    (by
+      intro ⟨s, f, hf, hs⟩ a ha b hb
+      simp only [NominalCat.Limit.supp'', EquivariantMap.mk_map] at ha hb
+      erw [NominalCat.Limit.mk.injEq]
+      constructor
+      · apply supp_supports
+        intro c hc
+        rw [Finperm.swap_apply_of_ne_of_ne (by aesop) (by aesop)]
+      · ext j
+        apply supp_supports
+        intro c hc
+        rw [Finperm.swap_apply_of_ne_of_ne]
+        · have := hs.1 ⟨j, rfl⟩ hc
+          aesop
+        · have := hs.1 ⟨j, rfl⟩ hc
+          aesop)
+
+theorem NominalCat.Limit.supp_def (k : NominalCat.Limit.{u} K) :
+    supp (𝔸 := 𝔸) k = k.supp' :=
+  rfl
+
+variable {K} in
+def NominalCat.Limit.get (j : J) : NominalCat.Limit.{u} K →ₑ[𝔸] K.obj j :=
+  ⟨λ x ↦ x.get' j, by aesop⟩
+
+def NominalCat.limit : Limits.Cone K where
+  pt := ⟨NominalCat.Limit.{u} K⟩
+  π := {
+    app j := ⟨Limit.get j⟩
+    naturality {j₁ j₂} f := by
+      ext k
+      exact (k.hom' j₁ j₂ f).symm
+  }
+
+variable {K} in
+@[ext]
+theorem NominalCat.Limit.ext (k₁ k₂ : NominalCat.Limit.{u} K)
+    (h₁ : supp (𝔸 := 𝔸) k₁ = supp k₂) (h₂ : ∀ j, k₁.get j = k₂.get j) :
+    k₁ = k₂ := by
+  cases k₁; cases k₂; aesop
+
+open scoped Classical in
+noncomputable def NominalCat.limitLift (s : Limits.Cone K) (x : s.pt) : Limit.{u} K where
+  supp' := (supp x).filter (λ a ↦ ∃ j : J, a ∈ supp (s.π.app j x))
+  get' j := s.π.app j x
+  hom' j₁ j₂ f := EquivariantMap.ext_iff.mp (NominalCat.hom_ext_iff.mp (s.w f)) x
+  supp_isLUB := by
+    constructor
+    · rintro _ ⟨j, rfl⟩ a ha
+      simp only [Functor.const_obj_obj, Finset.mem_filter]
+      exact ⟨supp_apply_subset (s.π.app j).hom x ha, j, ha⟩
+    · rintro t ht a ha
+      simp only [Functor.const_obj_obj, Finset.mem_filter] at ha
+      obtain ⟨ha, j, hj⟩ := ha
+      exact ht ⟨j, rfl⟩ hj
+
+open scoped Classical in
+noncomputable def NominalCat.limit_isLimit : Limits.IsLimit (NominalCat.limit.{u} K) where
+  lift s := ⟨NominalCat.limitLift K s,
+    by
+      intro π x
+      apply Limit.ext
+      · rw [Limit.supp_def]
+        erw [map_perm supp π (limitLift K s x)]
+        rw [Limit.supp_def]
+        simp only [limitLift]
+        aesop
+      · intro j
+        simp [limitLift, Limit.get]
+        aesop⟩
+  fac s j := rfl
+  uniq s m h := by
+    ext x : 2
+    apply NominalCat.Limit.ext
+    · change _ = Finset.filter _ _
+      ext a
+      simp only [Functor.const_obj_obj, Finset.mem_filter]
+      have := (m x).supp_isLUB
+      constructor
+      · intro ha
+        have := @this.2
+          ((supp x).filter (λ a ↦ ∃ j : J, a ∈ supp (s.π.app j x))) ?_
+        · have := this ha
+          simp only [Functor.const_obj_obj, Finset.mem_filter] at this
+          exact this
+        · rintro _ ⟨j, rfl⟩ b hb
+          simp only [Functor.const_obj_obj, Finset.mem_filter]
+          constructor
+          · have := (m x).supp_isLUB.1 ⟨j, rfl⟩ hb
+            exact supp_apply_subset m.hom x this
+          · use j
+            rw [← h]
+            exact hb
+      · rintro ⟨ha, j, hj⟩
+        rw [← h] at hj
+        exact supp_apply_subset ((limit K).π.app j).hom _ hj
+    · intro j
+      change (m x).get' j = (hom (s.π.app j)) x
+      rw [← h j]
+      rfl
+
+instance : Limits.HasLimits (NominalCat.{max u u₀} 𝔸) where
+  has_limits_of_shape _ _ := ⟨λ K ↦ ⟨NominalCat.limit K, NominalCat.limit_isLimit K⟩⟩
+
+end Nom
+
+/-!
+## `Nom_=`
+-/
+
+section NomEquals
+variable (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸)
 
 structure LinearCat.Limit : Type (max u u₀ v₁ v₂) where
   supp' : Finset 𝔸
@@ -185,3 +336,5 @@ def LinearCat.colimit_isColimit : Limits.IsColimit (LinearCat.colimit.{u} K) whe
     change _ = s.ι.app j x
     rw [← h]
     rfl
+
+end NomEquals

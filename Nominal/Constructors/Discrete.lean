@@ -95,3 +95,7 @@ def PUnit.terminal {α : Type*} [HasPerm 𝔸 α] :
     α →ₑ[𝔸] PUnit where
   toFun x := .unit
   map_perm' := by simp
+
+instance PUnit.subterminal {α β : Type*} [HasPerm 𝔸 α] [HasPerm 𝔸 β] [Subsingleton β] :
+    Subsingleton (α →ₗ[𝔸] β) where
+  allEq _ _ := LinearMap.ext (λ _ ↦ Subsingleton.elim _ _)

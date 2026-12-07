@@ -41,6 +41,7 @@ import Nominal.Constructors.Sigma
 import Nominal.Constructors.Sum
 import Nominal.Constructors.Tensor
 import Nominal.Examples.Implications
+import Nominal.Examples.InternalLinearMap
 import Nominal.Examples.Tensor
 import Nominal.Modal.Codiscrete
 import Nominal.Modal.Components

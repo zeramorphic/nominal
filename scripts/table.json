@@ -1839,81 +1839,125 @@
         "Nominal/Category/Lafont.lean",
         274
     ],
-    "LinearCat.Limit": [
-        "Nominal/Category/Limits.lean",
-        20
-    ],
-    "instMulPermLimit": [
+    "NominalCat.Limit": [
         "Nominal/Category/Limits.lean",
         26
     ],
-    "LinearCat.Limit.supp''": [
+    "instMulPermLimit": [
         "Nominal/Category/Limits.lean",
         32
     ],
+    "NominalCat.Limit.supp''": [
+        "Nominal/Category/Limits.lean",
+        51
+    ],
     "instNominalLimit": [
         "Nominal/Category/Limits.lean",
-        37
+        56
+    ],
+    "NominalCat.Limit.supp_def": [
+        "Nominal/Category/Limits.lean",
+        75
+    ],
+    "NominalCat.Limit.get": [
+        "Nominal/Category/Limits.lean",
+        80
+    ],
+    "NominalCat.limit": [
+        "Nominal/Category/Limits.lean",
+        83
+    ],
+    "NominalCat.Limit.ext": [
+        "Nominal/Category/Limits.lean",
+        93
+    ],
+    "NominalCat.limitLift": [
+        "Nominal/Category/Limits.lean",
+        100
+    ],
+    "NominalCat.limit_isLimit": [
+        "Nominal/Category/Limits.lean",
+        115
+    ],
+    "instHasLimitsNominalCat": [
+        "Nominal/Category/Limits.lean",
+        159
+    ],
+    "LinearCat.Limit": [
+        "Nominal/Category/Limits.lean",
+        171
+    ],
+    "instMulPermLimit_1": [
+        "Nominal/Category/Limits.lean",
+        177
+    ],
+    "LinearCat.Limit.supp''": [
+        "Nominal/Category/Limits.lean",
+        183
+    ],
+    "instNominalLimit_1": [
+        "Nominal/Category/Limits.lean",
+        188
     ],
     "LinearCat.Limit.get": [
         "Nominal/Category/Limits.lean",
-        53
+        204
     ],
     "LinearCat.limit": [
         "Nominal/Category/Limits.lean",
-        57
+        208
     ],
     "LinearCat.Limit.ext": [
         "Nominal/Category/Limits.lean",
-        67
+        218
     ],
     "LinearCat.limit_isLimit": [
         "Nominal/Category/Limits.lean",
-        73
+        224
     ],
     "instHasLimitsLinearCat": [
         "Nominal/Category/Limits.lean",
-        91
+        242
     ],
     "LinearCat.Colimit'": [
         "Nominal/Category/Limits.lean",
-        94
+        245
     ],
     "LinearCat.ColimitRel": [
         "Nominal/Category/Limits.lean",
-        99
+        250
     ],
     "LinearCat.Colimit": [
         "Nominal/Category/Limits.lean",
-        102
+        253
     ],
     "instMulPermColimit": [
         "Nominal/Category/Limits.lean",
-        104
+        255
     ],
     "LinearCat.Colimit'.perm_def": [
         "Nominal/Category/Limits.lean",
-        114
+        265
     ],
     "LinearCat.Colimit.supp'": [
         "Nominal/Category/Limits.lean",
-        119
+        270
     ],
     "instNominalColimit": [
         "Nominal/Category/Limits.lean",
-        139
+        290
     ],
     "LinearCat.Colimit'.mk_supp": [
         "Nominal/Category/Limits.lean",
-        143
+        294
     ],
     "LinearCat.colimit": [
         "Nominal/Category/Limits.lean",
-        147
+        298
     ],
     "LinearCat.colimit_isColimit": [
         "Nominal/Category/Limits.lean",
-        159
+        310
     ],
     "AltMonoidalCategory.tensorObj": [
         "Nominal/Category/LinearlyDistributive.lean",
@@ -3351,6 +3395,10 @@
         "Nominal/Constructors/Discrete.lean",
         92
     ],
+    "PUnit.subterminal": [
+        "Nominal/Constructors/Discrete.lean",
+        98
+    ],
     "instMulPermForall": [
         "Nominal/Constructors/Function.lean",
         17
@@ -4362,6 +4410,14 @@
     "Examples.incomparable": [
         "Nominal/Examples/Implications.lean",
         195
+    ],
+    "Examples.atomsEquiv": [
+        "Nominal/Examples/InternalLinearMap.lean",
+        12
+    ],
+    "Examples.instIsEmptyInternal": [
+        "Nominal/Examples/InternalLinearMap.lean",
+        33
     ],
     "Examples.atom\u2080": [
         "Nominal/Examples/Tensor.lean",
