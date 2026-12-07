@@ -20,7 +20,7 @@ variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 /-- `!(A ⊗ B) ≅ (!A) ⊗ (!B)` -/
 def LinearCat.eqvTensor :
     tensor (LinearCat 𝔸) ⋙ eqvComonad.toFunctor ≅
-    prodFunctor.obj (eqvComonad.toFunctor, eqvComonad.toFunctor) ⋙ tensor (LinearCat 𝔸) :=
+    Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ tensor (LinearCat 𝔸) :=
   NatIso.ofComponents
     (λ (A, B) ↦ LinearCat.mkIso (seely2 A B))
     (by aesop)
@@ -34,8 +34,8 @@ def tensorEquivAddProd (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β]
 
 /-- `!A ⊗ !B ≅ !A & !B` -/
 def LinearCat.eqvTensor_eqvAddProd :
-    prodFunctor.obj (eqvComonad.toFunctor, eqvComonad.toFunctor) ⋙ tensor (LinearCat 𝔸) ≅
-    prodFunctor.obj (eqvComonad.toFunctor, eqvComonad.toFunctor) ⋙ Functor.uncurry.obj addProd :=
+    Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ tensor (LinearCat 𝔸) ≅
+    Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ Functor.uncurry.obj addProd :=
   NatIso.ofComponents
     (λ (A, B) ↦ LinearCat.mkIso (tensorEquivAddProd (Eqv 𝔸 A) (Eqv 𝔸 B)))
     (by aesop)
@@ -54,7 +54,7 @@ def AddProd.eqvEquiv (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] :
 /-- `!(A & B) ≅ (!A) & (!B)` -/
 def LinearCat.eqvAddProd :
     Functor.uncurry.obj (addProd (𝔸 := 𝔸)) ⋙ eqvComonad.toFunctor ≅
-    prodFunctor.obj (eqvComonad.toFunctor, eqvComonad.toFunctor) ⋙ Functor.uncurry.obj addProd :=
+    Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ Functor.uncurry.obj addProd :=
   NatIso.ofComponents
     (λ (A, B) ↦ LinearCat.mkIso (AddProd.eqvEquiv A B))
     (by aesop)
@@ -71,8 +71,8 @@ def tensorEquivCotensor (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β]
 
 /-- `!A ⊗ !B ≅ !A ⅋ !B` -/
 def LinearCat.tensorEquivCotensor {𝔸 : Type*} [CInfinite 𝔸] [LinearOrder 𝔸] :
-    prodFunctor.obj (eqvComonad.toFunctor, eqvComonad.toFunctor) ⋙ tensor (LinearCat 𝔸) ≅
-    prodFunctor.obj (eqvComonad.toFunctor, eqvComonad.toFunctor) ⋙ cotensor (LinearCat 𝔸) :=
+    Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ tensor (LinearCat 𝔸) ≅
+    Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ cotensor (LinearCat 𝔸) :=
   NatIso.ofComponents
     (λ (A, B) ↦ LinearCat.mkIso (_root_.tensorEquivCotensor (Eqv 𝔸 A) (Eqv 𝔸 B)))
     (by aesop)
@@ -107,7 +107,7 @@ def Sum.eqvEquiv (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] :
 /-- `!(A ⊕ B) ≅ !A ⊕ !B` -/
 def LinearCat.eqvSum :
     Functor.uncurry.obj (sum (𝔸 := 𝔸)) ⋙ eqvComonad.toFunctor ≅
-    prodFunctor.obj (eqvComonad.toFunctor, eqvComonad.toFunctor) ⋙ Functor.uncurry.obj sum :=
+    Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ Functor.uncurry.obj sum :=
   NatIso.ofComponents
     (λ (A, B) ↦ LinearCat.mkIso (Sum.eqvEquiv A B))
     (by intro _ _ _; ext (x | x) <;> aesop)
@@ -134,9 +134,9 @@ instance (A : (LinearCat.NonemptyDiscrete 𝔸).FullSubcategory) :
 
 /-- `(!A) ⊸ (!B) ≅ !((!A) ⊸ (!B))` -/
 def LinearCat.internal1 :
-    prodFunctor.obj ((NonemptyDiscrete 𝔸).ι.op, (Discrete 𝔸).ι) ⋙
+    Functor.prod (NonemptyDiscrete 𝔸).ι.op (Discrete 𝔸).ι ⋙
       Functor.uncurry.obj (internalHom (C := LinearCat 𝔸)) ≅
-    prodFunctor.obj ((NonemptyDiscrete 𝔸).ι.op, (Discrete 𝔸).ι) ⋙
+    Functor.prod (NonemptyDiscrete 𝔸).ι.op (Discrete 𝔸).ι ⋙
       Functor.uncurry.obj (internalHom (C := LinearCat 𝔸)) ⋙
       eqvComonad.toFunctor :=
   NatIso.ofComponents
@@ -145,10 +145,10 @@ def LinearCat.internal1 :
 
 /-- `!((!A) ⊸ (!B)) ≅ Nom_=(!A, !B)` -/
 def LinearCat.internal2 :
-    prodFunctor.obj ((NonemptyDiscrete 𝔸).ι.op, (Discrete 𝔸).ι) ⋙
+    Functor.prod (NonemptyDiscrete 𝔸).ι.op (Discrete 𝔸).ι ⋙
       Functor.uncurry.obj (internalHom (C := LinearCat 𝔸)) ⋙
       eqvComonad.toFunctor ≅
-    prodFunctor.obj ((NonemptyDiscrete 𝔸).ι.op, (Discrete 𝔸).ι) ⋙
+    Functor.prod (NonemptyDiscrete 𝔸).ι.op (Discrete 𝔸).ι ⋙
       Functor.hom (LinearCat 𝔸) ⋙ discrete :=
   NatIso.ofComponents
     (λ (A, B) ↦ LinearCat.mkIso
@@ -163,10 +163,11 @@ def LinearMap.equiv {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] [IsDiscr
 
 /-- `Nom_=(!A, !B) ≅ Set(!A, !B)` -/
 def LinearCat.internal3 :
-    prodFunctor.obj ((NonemptyDiscrete 𝔸).ι.op, (Discrete 𝔸).ι) ⋙
+    Functor.prod (NonemptyDiscrete 𝔸).ι.op (Discrete 𝔸).ι ⋙
       Functor.hom (LinearCat 𝔸) ⋙ discrete (𝔸 := 𝔸) ≅
-    prodFunctor.obj ((NonemptyDiscrete 𝔸).ι.op ⋙ (forget (LinearCat 𝔸)).op,
-        (Discrete 𝔸).ι ⋙ forget (LinearCat 𝔸)) ⋙
+    Functor.prod
+        ((NonemptyDiscrete 𝔸).ι.op ⋙ (forget (LinearCat 𝔸)).op)
+        ((Discrete 𝔸).ι ⋙ forget (LinearCat 𝔸)) ⋙
       Functor.hom (Type _) ⋙ discrete :=
   NatIso.ofComponents
     (λ (A, B) ↦ LinearCat.mkIso
@@ -196,10 +197,11 @@ def LinearCat.internal4Aux {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β]
 
 /-- `Set(!A, !B) ≅ !((!B)^(!A))` -/
 def LinearCat.internal4 :
-    prodFunctor.obj ((NonemptyDiscrete 𝔸).ι.op ⋙ (forget (LinearCat 𝔸)).op,
-        (Discrete 𝔸).ι ⋙ forget (LinearCat 𝔸)) ⋙
+    Functor.prod
+        ((NonemptyDiscrete 𝔸).ι.op ⋙ (forget (LinearCat 𝔸)).op)
+        ((Discrete 𝔸).ι ⋙ forget (LinearCat 𝔸)) ⋙
       Functor.hom (Type _) ⋙ discrete (𝔸 := 𝔸) ≅
-    prodFunctor.obj ((NonemptyDiscrete 𝔸).ι.op, (Discrete 𝔸).ι) ⋙
+    Functor.prod (NonemptyDiscrete 𝔸).ι.op (Discrete 𝔸).ι ⋙
       Functor.uncurry.obj addMap ⋙ eqvComonad.toFunctor :=
   NatIso.ofComponents
     (λ (A, B) ↦ LinearCat.mkIso ((Discrete.lift TypeCat.homEquiv).trans

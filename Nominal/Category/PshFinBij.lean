@@ -9,9 +9,10 @@ public import Nominal.Category.Nominal
 /-!
 # Linear nominal sets are presheaves on `(FinBij 𝔸)ᵒᵖ`
 
-In this file we prove our first main theorem: the category of nominal sets and
+In this file we prove an important theorem: the category of nominal sets and
 linear maps between them is equivalent to the category of presheaves on
 `(FinBij 𝔸)ᵒᵖ`, the category of finite sets of atoms and bijections.
+This is the same as the category of combinatorial species.
 -/
 
 open CategoryTheory
