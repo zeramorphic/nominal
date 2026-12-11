@@ -1431,57 +1431,65 @@
         "Nominal/Category/FinBij.lean",
         44
     ],
-    "FinpermBij.toEquiv": [
+    "FinpermBij.empty": [
         "Nominal/Category/FinBij.lean",
         51
     ],
+    "FinpermBij.eq_of_empty": [
+        "Nominal/Category/FinBij.lean",
+        57
+    ],
+    "FinpermBij.toEquiv": [
+        "Nominal/Category/FinBij.lean",
+        63
+    ],
     "FinpermBij.refl": [
         "Nominal/Category/FinBij.lean",
-        61
+        73
     ],
     "FinpermBij.refl_apply": [
         "Nominal/Category/FinBij.lean",
-        64
+        76
     ],
     "FinpermBij.symm": [
         "Nominal/Category/FinBij.lean",
-        69
+        81
     ],
     "FinpermBij.symm_apply_apply": [
         "Nominal/Category/FinBij.lean",
-        85
+        97
     ],
     "FinpermBij.apply_symm_apply": [
         "Nominal/Category/FinBij.lean",
-        92
+        104
     ],
     "FinpermBij.trans": [
         "Nominal/Category/FinBij.lean",
-        99
+        111
     ],
     "FinpermBij.trans_apply": [
         "Nominal/Category/FinBij.lean",
-        113
+        125
     ],
     "FinpermBij.map": [
         "Nominal/Category/FinBij.lean",
-        121
+        133
     ],
     "FinpermBij.map_mk": [
         "Nominal/Category/FinBij.lean",
-        131
+        143
     ],
     "FinpermBij.supp_map": [
         "Nominal/Category/FinBij.lean",
-        137
+        149
     ],
     "FinBij": [
         "Nominal/Category/FinBij.lean",
-        145
+        157
     ],
     "instGroupoidFinBij": [
         "Nominal/Category/FinBij.lean",
-        150
+        162
     ],
     "Grade": [
         "Nominal/Category/Graded.lean",
@@ -1959,6 +1967,10 @@
         "Nominal/Category/Limits.lean",
         310
     ],
+    "instHasColimitsLinearCat": [
+        "Nominal/Category/Limits.lean",
+        339
+    ],
     "AltMonoidalCategory.tensorObj": [
         "Nominal/Category/LinearlyDistributive.lean",
         19
@@ -2351,130 +2363,6 @@
         "Nominal/Category/Nominal.lean",
         237
     ],
-    "SuppEq": [
-        "Nominal/Category/PshFinBij.lean",
-        23
-    ],
-    "SuppEq.map": [
-        "Nominal/Category/PshFinBij.lean",
-        28
-    ],
-    "SuppEq.map_mk": [
-        "Nominal/Category/PshFinBij.lean",
-        39
-    ],
-    "SuppEq.map_refl": [
-        "Nominal/Category/PshFinBij.lean",
-        45
-    ],
-    "SuppEq.map_eqToHom": [
-        "Nominal/Category/PshFinBij.lean",
-        51
-    ],
-    "SuppEq.map_trans": [
-        "Nominal/Category/PshFinBij.lean",
-        59
-    ],
-    "SuppEq.comap": [
-        "Nominal/Category/PshFinBij.lean",
-        70
-    ],
-    "SuppEq.comap_map": [
-        "Nominal/Category/PshFinBij.lean",
-        77
-    ],
-    "linearToPsh": [
-        "Nominal/Category/PshFinBij.lean",
-        85
-    ],
-    "PshToLinear": [
-        "Nominal/Category/PshFinBij.lean",
-        97
-    ],
-    "PshToLinear.ext": [
-        "Nominal/Category/PshFinBij.lean",
-        102
-    ],
-    "FinpermBij.comp_eq_trans": [
-        "Nominal/Category/PshFinBij.lean",
-        111
-    ],
-    "FinpermBij.eqToHom_apply": [
-        "Nominal/Category/PshFinBij.lean",
-        116
-    ],
-    "instMulPermPshToLinear": [
-        "Nominal/Category/PshFinBij.lean",
-        121
-    ],
-    "PshToLinear.perm_supp": [
-        "Nominal/Category/PshFinBij.lean",
-        143
-    ],
-    "PshToLinear.perm_val": [
-        "Nominal/Category/PshFinBij.lean",
-        148
-    ],
-    "PshToLinear.supp'": [
-        "Nominal/Category/PshFinBij.lean",
-        152
-    ],
-    "instNominalPshToLinear": [
-        "Nominal/Category/PshFinBij.lean",
-        158
-    ],
-    "pshToLinear": [
-        "Nominal/Category/PshFinBij.lean",
-        179
-    ],
-    "eqToHom_hom": [
-        "Nominal/Category/PshFinBij.lean",
-        191
-    ],
-    "SuppEq.cast_val_eq": [
-        "Nominal/Category/PshFinBij.lean",
-        196
-    ],
-    "LinearCat.unitIso": [
-        "Nominal/Category/PshFinBij.lean",
-        203
-    ],
-    "SuppEq.map_mk'": [
-        "Nominal/Category/PshFinBij.lean",
-        223
-    ],
-    "PshToLinear.counitIso": [
-        "Nominal/Category/PshFinBij.lean",
-        229
-    ],
-    "linearEquiv": [
-        "Nominal/Category/PshFinBij.lean",
-        261
-    ],
-    "singletons": [
-        "Nominal/Category/PshFinBij.lean",
-        297
-    ],
-    "sets": [
-        "Nominal/Category/PshFinBij.lean",
-        309
-    ],
-    "singletonsEquivAux": [
-        "Nominal/Category/PshFinBij.lean",
-        312
-    ],
-    "singletonsEquiv": [
-        "Nominal/Category/PshFinBij.lean",
-        336
-    ],
-    "setsEquivAux": [
-        "Nominal/Category/PshFinBij.lean",
-        342
-    ],
-    "setsEquiv": [
-        "Nominal/Category/PshFinBij.lean",
-        352
-    ],
     "ResourceCat": [
         "Nominal/Category/Resource.lean",
         16
@@ -2501,23 +2389,163 @@
     ],
     "res": [
         "Nominal/Category/Restrict.lean",
-        18
+        24
     ],
     "coresR": [
         "Nominal/Category/Restrict.lean",
-        22
+        28
     ],
     "resAdjR": [
         "Nominal/Category/Restrict.lean",
-        26
+        32
     ],
     "coresL": [
         "Nominal/Category/Restrict.lean",
-        46
+        52
     ],
     "resAdjL": [
         "Nominal/Category/Restrict.lean",
-        50
+        56
+    ],
+    "resAdjR'": [
+        "Nominal/Category/Restrict.lean",
+        73
+    ],
+    "resAdjL'": [
+        "Nominal/Category/Restrict.lean",
+        90
+    ],
+    "SuppEq": [
+        "Nominal/Category/Species.lean",
+        25
+    ],
+    "SuppEq.map": [
+        "Nominal/Category/Species.lean",
+        30
+    ],
+    "SuppEq.map_mk": [
+        "Nominal/Category/Species.lean",
+        41
+    ],
+    "SuppEq.map_refl": [
+        "Nominal/Category/Species.lean",
+        47
+    ],
+    "SuppEq.map_eqToHom": [
+        "Nominal/Category/Species.lean",
+        53
+    ],
+    "SuppEq.map_trans": [
+        "Nominal/Category/Species.lean",
+        61
+    ],
+    "SuppEq.comap": [
+        "Nominal/Category/Species.lean",
+        72
+    ],
+    "SuppEq.comap_map": [
+        "Nominal/Category/Species.lean",
+        79
+    ],
+    "linearToPsh": [
+        "Nominal/Category/Species.lean",
+        87
+    ],
+    "PshToLinear": [
+        "Nominal/Category/Species.lean",
+        99
+    ],
+    "PshToLinear.ext": [
+        "Nominal/Category/Species.lean",
+        104
+    ],
+    "FinpermBij.comp_eq_trans": [
+        "Nominal/Category/Species.lean",
+        113
+    ],
+    "FinpermBij.eqToHom_apply": [
+        "Nominal/Category/Species.lean",
+        118
+    ],
+    "instMulPermPshToLinear": [
+        "Nominal/Category/Species.lean",
+        123
+    ],
+    "PshToLinear.perm_supp": [
+        "Nominal/Category/Species.lean",
+        145
+    ],
+    "PshToLinear.perm_val": [
+        "Nominal/Category/Species.lean",
+        150
+    ],
+    "PshToLinear.supp'": [
+        "Nominal/Category/Species.lean",
+        154
+    ],
+    "instNominalPshToLinear": [
+        "Nominal/Category/Species.lean",
+        160
+    ],
+    "pshToLinear": [
+        "Nominal/Category/Species.lean",
+        181
+    ],
+    "eqToHom_hom": [
+        "Nominal/Category/Species.lean",
+        193
+    ],
+    "SuppEq.cast_val_eq": [
+        "Nominal/Category/Species.lean",
+        198
+    ],
+    "LinearCat.unitIso": [
+        "Nominal/Category/Species.lean",
+        205
+    ],
+    "SuppEq.map_mk'": [
+        "Nominal/Category/Species.lean",
+        225
+    ],
+    "PshToLinear.counitIso": [
+        "Nominal/Category/Species.lean",
+        231
+    ],
+    "linearEquiv": [
+        "Nominal/Category/Species.lean",
+        263
+    ],
+    "singletons": [
+        "Nominal/Category/Species.lean",
+        299
+    ],
+    "sets": [
+        "Nominal/Category/Species.lean",
+        311
+    ],
+    "singletonsEquivAux": [
+        "Nominal/Category/Species.lean",
+        314
+    ],
+    "singletonsEquiv": [
+        "Nominal/Category/Species.lean",
+        338
+    ],
+    "setsEquivAux": [
+        "Nominal/Category/Species.lean",
+        344
+    ],
+    "setsEquiv": [
+        "Nominal/Category/Species.lean",
+        354
+    ],
+    "ProductSpecies": [
+        "Nominal/Category/Species.lean",
+        360
+    ],
+    "ProductSpecies.equiv": [
+        "Nominal/Category/Species.lean",
+        369
     ],
     "Cart": [
         "Nominal/Category/Synonyms.lean",

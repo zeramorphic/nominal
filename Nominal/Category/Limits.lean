@@ -337,4 +337,7 @@ def LinearCat.colimit_isColimit : Limits.IsColimit (LinearCat.colimit.{u} K) whe
     rw [← h]
     rfl
 
+instance : Limits.HasColimits (LinearCat.{max u u₀} 𝔸) where
+  has_colimits_of_shape _ _ := ⟨λ K ↦ ⟨LinearCat.colimit K, LinearCat.colimit_isColimit K⟩⟩
+
 end NomEquals

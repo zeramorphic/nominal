@@ -1,8 +1,10 @@
 module
 
+public import Mathlib.Data.Part
 public import Nominal.Basic.Support
 public import Nominal.Category.FinBij
 public import Nominal.Category.Nominal
+public import Nominal.Constructors.Tensor
 
 @[expose] public section
 
@@ -355,3 +357,40 @@ def setsEquiv :
   NatIso.ofComponents
     (λ s ↦ Equiv.toIso (setsEquivAux s.ofBij))
     (by aesop)
+
+@[ext]
+structure ProductSpecies (F G : FinBij 𝔸 ⥤ Type (max u u₀)) (s : FinBij 𝔸) where
+  suppFst : FinBij 𝔸
+  suppSnd : FinBij 𝔸
+  fst : F.obj suppFst
+  snd : G.obj suppSnd
+  union : suppFst.ofBij ∪ suppSnd.ofBij = s.ofBij
+  inter : suppFst.ofBij ∩ suppSnd.ofBij = ∅
+
+def ProductSpecies.equiv (α β : Type (max u u₀)) [Nominal 𝔸 α] [Nominal 𝔸 β] (s : FinBij 𝔸) :
+    ((linearEquiv (𝔸 := 𝔸)).functor.obj ⟨α ⊗[𝔸] β⟩).obj s ≃
+    ProductSpecies (linearEquiv.functor.obj ⟨α⟩) (linearEquiv.functor.obj ⟨β⟩) s where
+  toFun x := {
+    suppFst := ⟨supp x.val.fst⟩
+    suppSnd := ⟨supp x.val.snd⟩
+    fst := ⟨x.val.fst, rfl⟩
+    snd := ⟨x.val.snd, rfl⟩
+    union := by simp [← x.supp_eq, Tensor.supp_eq]
+    inter := by simp [← Nominal.fresh_iff]; apply Tensor.fresh
+  }
+  invFun x := {
+    val := {
+      fst' := x.fst.val
+      snd' := x.snd.val
+      fresh' := by
+        rw [Nominal.fresh_iff, x.fst.supp_eq, x.snd.supp_eq]
+        exact x.inter
+    }
+    supp_eq := by simp [Tensor.supp_eq, x.fst.supp_eq, x.snd.supp_eq, x.union]
+  }
+  left_inv _ := by rfl
+  right_inv := by
+    rintro ⟨⟨t⟩, ⟨u⟩, ⟨x, hx⟩, ⟨y, hy⟩, h₁, h₂⟩
+    cases hx
+    cases hy
+    rfl

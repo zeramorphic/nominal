@@ -19,9 +19,9 @@ import Nominal.Category.Limits
 import Nominal.Category.LinearlyDistributive
 import Nominal.Category.Monoidal
 import Nominal.Category.Nominal
-import Nominal.Category.PshFinBij
 import Nominal.Category.Resource
 import Nominal.Category.Restrict
+import Nominal.Category.Species
 import Nominal.Category.Synonyms
 import Nominal.Constructors.AddMap
 import Nominal.Constructors.AddProd

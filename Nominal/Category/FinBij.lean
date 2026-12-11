@@ -49,6 +49,18 @@ theorem FinpermBij.ext {s t : Finset 𝔸} {e f : FinpermBij s t}
   induction f using Quotient.inductionOn with | h f =>
   exact Quotient.sound h
 
+theorem FinpermBij.empty {s : Finset 𝔸} (e : FinpermBij ∅ s) : s = ∅ := by
+  induction e using Quotient.inductionOn with | h e =>
+  rw [← e.hπ]
+  ext
+  simp
+
+theorem FinpermBij.eq_of_empty {s : Finset 𝔸} (e f : FinpermBij ∅ s) : e = f := by
+  induction e using Quotient.inductionOn with | h e =>
+  induction f using Quotient.inductionOn with | h f =>
+  ext a ha
+  cases ha
+
 def FinpermBij.toEquiv {s t : Finset 𝔸} : FinpermBij s t → s ≃ t :=
   Quotient.lift
     (λ π ↦ {
