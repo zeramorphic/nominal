@@ -2993,251 +2993,263 @@
     ],
     "Cotensor.Rel": [
         "Nominal/Constructors/Cotensor.lean",
-        21
+        22
     ],
     "Cotensor.rel_equivalence": [
         "Nominal/Constructors/Cotensor.lean",
-        28
+        29
     ],
     "cotensorSetoid": [
         "Nominal/Constructors/Cotensor.lean",
-        49
+        50
     ],
     "Cotensor": [
         "Nominal/Constructors/Cotensor.lean",
-        56
+        57
     ],
     "\u00ab_aux_Nominal_Constructors_Cotensor___macroRules_term_\u214b[_]__1\u00bb": [
         "Nominal/Constructors/Cotensor.lean",
-        61
+        62
     ],
     "Cotensor.mk": [
         "Nominal/Constructors/Cotensor.lean",
-        63
+        64
     ],
     "Cotensor.eq_of_rel": [
         "Nominal/Constructors/Cotensor.lean",
-        68
+        69
     ],
     "Cotensor.sound": [
         "Nominal/Constructors/Cotensor.lean",
-        72
+        73
     ],
     "Cotensor.sound'": [
         "Nominal/Constructors/Cotensor.lean",
-        78
+        79
     ],
     "Cotensor.lift": [
         "Nominal/Constructors/Cotensor.lean",
-        83
+        84
     ],
     "Cotensor.inductionOn": [
         "Nominal/Constructors/Cotensor.lean",
-        88
+        89
     ],
     "Cotensor.lift_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        93
+        94
     ],
     "Cotensor.exact": [
         "Nominal/Constructors/Cotensor.lean",
-        99
+        100
     ],
     "Cotensor.rec": [
         "Nominal/Constructors/Cotensor.lean",
-        103
+        104
     ],
     "Cotensor.rec_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        110
+        111
     ],
     "Cotensor.freshen": [
         "Nominal/Constructors/Cotensor.lean",
-        118
+        119
     ],
     "Cotensor.freshen_eq": [
         "Nominal/Constructors/Cotensor.lean",
-        122
+        123
     ],
     "Cotensor.freshen_fresh": [
         "Nominal/Constructors/Cotensor.lean",
-        133
+        134
     ],
     "Cotensor.freshen_rel": [
         "Nominal/Constructors/Cotensor.lean",
-        145
+        146
     ],
     "Cotensor.liftFresh": [
         "Nominal/Constructors/Cotensor.lean",
-        152
+        153
     ],
     "Cotensor.inductionFresh": [
         "Nominal/Constructors/Cotensor.lean",
-        163
+        164
     ],
     "Cotensor.liftFresh_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        173
+        174
     ],
     "instHasPermCotensor": [
         "Nominal/Constructors/Cotensor.lean",
-        185
+        186
     ],
     "Cotensor.mk_perm": [
         "Nominal/Constructors/Cotensor.lean",
-        195
+        196
     ],
     "instMulPermCotensor": [
         "Nominal/Constructors/Cotensor.lean",
-        200
+        201
     ],
     "instNominalCotensor": [
         "Nominal/Constructors/Cotensor.lean",
-        204
+        205
     ],
     "Cotensor.supp_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        262
+        263
     ],
     "Cotensor.supp_freshen": [
         "Nominal/Constructors/Cotensor.lean",
-        266
+        267
     ],
     "Cotensor.map": [
         "Nominal/Constructors/Cotensor.lean",
-        275
+        276
     ],
     "Cotensor.map_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        290
+        291
     ],
     "Cotensor.mapEquiv": [
         "Nominal/Constructors/Cotensor.lean",
-        296
+        297
     ],
     "Cotensor.mapEquiv_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        305
+        306
     ],
     "Cotensor.first": [
         "Nominal/Constructors/Cotensor.lean",
-        310
+        311
     ],
     "Cotensor.first_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        315
+        316
     ],
     "Cotensor.first_refl": [
         "Nominal/Constructors/Cotensor.lean",
-        321
+        322
     ],
     "Cotensor.first_trans": [
         "Nominal/Constructors/Cotensor.lean",
-        326
+        327
     ],
     "Cotensor.second": [
         "Nominal/Constructors/Cotensor.lean",
-        332
+        333
     ],
     "Cotensor.second_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        337
+        338
     ],
     "Cotensor.second_refl": [
         "Nominal/Constructors/Cotensor.lean",
-        343
+        344
     ],
     "Cotensor.second_trans": [
         "Nominal/Constructors/Cotensor.lean",
-        348
+        349
     ],
     "Cotensor.symm": [
         "Nominal/Constructors/Cotensor.lean",
-        358
+        359
     ],
     "Cotensor.symm_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        369
+        370
     ],
     "Cotensor.symm_symm": [
         "Nominal/Constructors/Cotensor.lean",
-        374
+        375
     ],
     "Cotensor.assoc'_aux": [
         "Nominal/Constructors/Cotensor.lean",
-        379
+        380
     ],
     "Cotensor.assoc'": [
         "Nominal/Constructors/Cotensor.lean",
-        430
+        431
     ],
     "Cotensor.assoc'_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        471
+        472
     ],
     "Cotensor.assoc": [
         "Nominal/Constructors/Cotensor.lean",
-        482
+        483
     ],
     "Cotensor.assoc_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        515
+        516
     ],
     "Cotensor.assoc_symm_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        520
+        521
     ],
     "Cotensor.leftUnit": [
         "Nominal/Constructors/Cotensor.lean",
-        525
+        526
     ],
     "Cotensor.leftUnit_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        537
+        538
     ],
     "Cotensor.leftUnit_symm": [
         "Nominal/Constructors/Cotensor.lean",
-        542
+        543
     ],
     "Cotensor.rightUnit": [
         "Nominal/Constructors/Cotensor.lean",
-        547
+        548
     ],
     "Cotensor.rightUnit_mk": [
         "Nominal/Constructors/Cotensor.lean",
-        559
+        560
     ],
     "Cotensor.rightUnit_symm": [
         "Nominal/Constructors/Cotensor.lean",
-        564
+        565
+    ],
+    "Cotensor.countSecond": [
+        "Nominal/Constructors/Cotensor.lean",
+        570
+    ],
+    "Cotensor.assoc_counterexample": [
+        "Nominal/Constructors/Cotensor.lean",
+        573
     ],
     "Cotensor.pentagon": [
         "Nominal/Constructors/Cotensor.lean",
-        569
+        586
     ],
     "Cotensor.triangle": [
         "Nominal/Constructors/Cotensor.lean",
-        584
+        601
     ],
     "Cotensor.leftSuppSize": [
         "Nominal/Constructors/Cotensor.lean",
-        590
+        607
     ],
     "Cotensor.leftSuppSize_def": [
         "Nominal/Constructors/Cotensor.lean",
-        593
+        610
     ],
     "Cotensor.rightSuppSize": [
         "Nominal/Constructors/Cotensor.lean",
-        598
+        615
     ],
     "Cotensor.rightSuppSize_def": [
         "Nominal/Constructors/Cotensor.lean",
-        601
+        618
     ],
     "Cotensor.commutesSigma": [
         "Nominal/Constructors/Cotensor.lean",
-        606
+        623
+    ],
+    "Cotensor.eqv_counterexample": [
+        "Nominal/Constructors/Cotensor.lean",
+        653
     ],
     "CotensorMap": [
         "Nominal/Constructors/CotensorMap.lean",

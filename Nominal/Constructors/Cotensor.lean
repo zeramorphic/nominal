@@ -4,6 +4,7 @@ public import Mathlib.Data.Finset.SymmDiff
 public import Nominal.Basic.Homogeneity
 public import Nominal.Constructors.ArbitraryProd
 public import Nominal.Constructors.Sigma
+public import Nominal.Modal.Equivariant
 
 public section
 
@@ -567,6 +568,22 @@ theorem Cotensor.rightUnit_symm (x : α) :
     rightUnit.symm x = mk 𝔸 x .unit :=
   rfl
 
+def Cotensor.countSecond : Cotensor 𝔸 α β → ℕ :=
+  Cotensor.lift (λ x ↦ (supp (𝔸 := 𝔸) x.snd).card) (by rintro ⟨x, y⟩ _ ⟨π, hπ, rfl⟩; simp)
+
+theorem Cotensor.assoc_counterexample (a b : 𝔸) (h : a ≠ b) :
+    mk 𝔸 (mk 𝔸 a a) b = mk 𝔸 (mk 𝔸 b b) b ∧
+    mk 𝔸 a (mk 𝔸 a b) ≠ mk 𝔸 b (mk 𝔸 b b) := by
+  constructor
+  · congr 1
+    apply sound (Finperm.swap a b) <;> simp
+  · intro h'
+    have := congr_arg countSecond h'
+    simp only [countSecond, lift_mk, supp_mk, supp_name_eq, symmDiff_self, Finset.bot_eq_empty,
+      Finset.card_empty, Finset.card_eq_zero, Finset.symmDiff_eq_empty,
+      Finset.singleton_inj] at this
+    contradiction
+
 theorem Cotensor.pentagon [CInfinite 𝔸] [LinearOrder 𝔸] (x : ((α ⅋[𝔸] β) ⅋[𝔸] γ) ⅋[𝔸] δ) :
     assoc (assoc x) = second assoc (assoc (first assoc x)) := by
   induction x with | h x w =>
@@ -633,3 +650,19 @@ def Cotensor.commutesSigma {γ : Type*} {δ : γ → Type*}
   map_perm' π x := by
     induction x
     rfl
+
+theorem Cotensor.eqv_counterexample :
+    IsEmpty (Eqv 𝔸 (Cotensor 𝔸 𝔸 𝔸) ≃ Cotensor 𝔸 (Eqv 𝔸 𝔸) (Eqv 𝔸 𝔸)) := by
+  constructor
+  intro e
+  refine (e.isEmpty_congr.mpr ?_).elim' ?_
+  · constructor
+    intro x
+    induction x using Cotensor.inductionOn with | h x y =>
+    have := x.prop
+    rw [equivariant_iff] at this
+    simp at this
+  · have a : 𝔸 := Nonempty.some inferInstance
+    use Cotensor.mk 𝔸 a a
+    rw [equivariant_iff, supp_mk]
+    simp only [supp_name_eq, symmDiff_self, Finset.bot_eq_empty]
