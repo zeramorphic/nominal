@@ -91,8 +91,14 @@ def linearToPsh : LinearCat.{u} 𝔸 ⥤ FinBij 𝔸 ⥤ Type u where
   obj α := {
     obj s := SuppEq α s.ofBij
     map {s t} f := TypeCat.ofHom (λ x ↦ x.map f)
-    map_id α := by ext; simp; erw [SuppEq.map_refl]
-    map_comp f g := by ext; simp; erw [SuppEq.map_trans]
+    map_id α := by
+      ext
+      simp only [TypeCat.hom_ofHom, TypeCat.Fun.toFun_apply, TypeCat.Fun.coe_mk, id_apply]
+      erw [SuppEq.map_refl]
+    map_comp f g := by
+      ext
+      simp only [TypeCat.hom_ofHom, TypeCat.Fun.toFun_apply, TypeCat.Fun.coe_mk, comp_apply]
+      erw [SuppEq.map_trans]
   }
   map f := {
     app α := TypeCat.ofHom (λ x ↦ x.comap f.hom)
@@ -271,7 +277,8 @@ def linearEquiv : LinearCat.{max u u₀} 𝔸 ≌ (FinBij 𝔸 ⥤ Type (max u u
     apply PshToLinear.ext (supp_apply_eq f.hom x)
     apply SuppEq.ext
     rw [eqToHom_map, eqToHom_hom]
-    erw [SuppEq.cast_val_eq]; rfl
+    erw [SuppEq.cast_val_eq]
+    · rfl
     change supp (f x) = supp x
     exact supp_apply_eq (f := f.hom') x)
   counitIso := NatIso.ofComponents PshToLinear.counitIso (by
@@ -377,7 +384,7 @@ def ProductSpecies.equiv (α β : Type (max u u₀)) [Nominal 𝔸 α] [Nominal 
     fst := ⟨x.val.fst, rfl⟩
     snd := ⟨x.val.snd, rfl⟩
     union := by simp [← x.supp_eq, Tensor.supp_eq]
-    inter := by simp [← Nominal.fresh_iff]; apply Tensor.fresh
+    inter := by simp only [← Nominal.fresh_iff]; apply Tensor.fresh
   }
   invFun x := {
     val := {

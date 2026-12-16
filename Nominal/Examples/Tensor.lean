@@ -19,7 +19,8 @@ def atomPair [CInfinite 𝔸] : 𝔸 ⊗[𝔸] 𝔸 :=
 
 theorem Tensor.ne [Infinite 𝔸] (x : 𝔸 ⊗[𝔸] 𝔸) : x.fst ≠ x.snd := by
   have := x.fresh
-  simp [Nominal.fresh_iff, Finset.singleton_inter] at this
+  simp only [Nominal.fresh_iff, supp_name_eq, Finset.singleton_inter, Finset.mem_singleton,
+    ite_eq_right_iff, Finset.singleton_nonempty, Finset.Nonempty.ne_empty, imp_false] at this
   exact this
 
 theorem Tensor.one_orbit [Infinite 𝔸] (x : 𝔸 ⊗[𝔸] 𝔸) (y : 𝔸 ⊗[𝔸] 𝔸) :
@@ -76,3 +77,5 @@ def Tensor.atomsAtoms [CInfinite 𝔸] :
       simp only [LinearEquiv.toLinearMap_apply, Tensor.symm_snd, decide_eq_false_iff_not]
       exact Ne.symm (Tensor.ne atomPair)
     | true => simp
+
+end Examples

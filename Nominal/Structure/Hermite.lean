@@ -142,7 +142,7 @@ def ParPower.equiv : (n : ℕ) → 𝔸 ^⊗[𝔸] n ≃[𝔸] Fin n ↪ 𝔸
         exact IsEmpty.elim inferInstance y
     }
   | n + 1 => (Tensor.mapEquiv (ParPower.equiv n) (LinearEquiv.refl _)).trans {
-      toFun x := ⟨Fin.cons x.2 x.1, λ i j h ↦ by
+      toFun x := ⟨Fin.cons x.snd x.fst, λ i j h ↦ by
         induction i using Fin.cases with
         | zero =>
           induction j using Fin.cases with
@@ -202,7 +202,10 @@ def ParPower.succCoreForwardAux (n : ℕ) (x : (_ : Fin (n + 1)) × (Fin n ↪ �
           not_exists] at this
         simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove] at h
         cases this i h
-      | p j => simp at h; cases h; rfl
+      | p j =>
+        simp only [Fin.insertNth_apply_succAbove, EmbeddingLike.apply_eq_iff_eq] at h
+        cases h
+        rfl
 
 theorem ParPower.succCoreForwardAux_spec (n : ℕ) (x : (_ : Fin (n + 1)) × (Fin n ↪ 𝔸)) :
     succCoreForwardAux n x x.1 = CInfinite.getNotMem (supp x.2) := by
@@ -279,7 +282,7 @@ def ParPower.succCoreBackward (n : ℕ) :
         Sum.inr ⟨Fin.find _ h, ⟨Fin.removeNth (Fin.find _ h) x.1, by
           obtain ⟨i, hi⟩ := h
           intro j k hjk
-          simp [Fin.removeNth_apply] at hjk
+          simp only [Fin.removeNth_apply, EmbeddingLike.apply_eq_iff_eq, Fin.succAbove_inj] at hjk
           exact hjk⟩⟩
       else
         Sum.inl ⟨Fin.cons x.2 x.1, by
@@ -287,7 +290,8 @@ def ParPower.succCoreBackward (n : ℕ) :
           cases i using Fin.cases <;> cases j using Fin.cases <;> aesop⟩)
     (by
       rintro ⟨f, x⟩ _ ⟨π, h, rfl⟩
-      dsimp only [Prod.perm_mk, Finperm.perm_name_eq, finfun_perm, EmbeddingLike.apply_eq_iff_eq] at h ⊢
+      dsimp only [Prod.perm_mk, Finperm.perm_name_eq, finfun_perm,
+        EmbeddingLike.apply_eq_iff_eq] at h ⊢
       split_ifs with h₁ h₂ h₂
       · simp only [EmbeddingLike.apply_eq_iff_eq, Sum.inr.injEq, Sigma.mk.injEq, heq_eq_eq,
         Function.Embedding.mk.injEq, true_and]
@@ -309,7 +313,7 @@ def ParPower.succCoreBackward (n : ℕ) :
       · obtain ⟨i, rfl⟩ := h₁
         simp at h₂
       · obtain ⟨i, h⟩ := h₂
-        simp at h
+        simp only [EmbeddingLike.apply_eq_iff_eq] at h
         cases h
         simp at h₁
       · simp only [Sum.inl.injEq, Function.Embedding.mk.injEq, Fin.cons_inj, DFunLike.coe_fn_eq]
@@ -340,7 +344,9 @@ def ParPower.succCore (n : ℕ) :
     induction x with | h f x =>
     simp only [succCoreBackward, Cotensor.lift_mk]
     split_ifs with h
-    swap; simp [succCoreForward]
+    swap
+    · simp only [succCoreForward, Sum.elim_inl, Function.Embedding.mk_trans_mk,
+        Fin.cons_comp_succ, Function.Embedding.mk_coe, Finperm.Embedding.mk_apply, Fin.cons_zero]
     have := Fin.find_spec h
     obtain ⟨i, rfl⟩ := h
     rw [EmbeddingLike.apply_eq_iff_eq] at this
@@ -358,11 +364,11 @@ def ParPower.succCore (n : ℕ) :
       ext i
       cases i using Fin.cases <;> simp
     | inr x =>
-      simp [succCoreBackward, succCoreForward]
+      simp only [succCoreBackward, succCoreForward, Sum.elim_inr, Cotensor.lift_mk]
       rw [dite_eq_left (by use x.fst; simp [succCoreForwardAux])]
       simp only [Sum.inr.injEq]
       ext
-      · simp
+      · simp only [Fin.val_find]
         generalize_proofs pf₁ pf₂
         obtain ⟨h₁, h₂⟩ := Nat.find_spec pf₂
         conv_rhs at h₂ => rw [← succCoreForwardAux_spec n x]

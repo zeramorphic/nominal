@@ -1,14 +1,17 @@
 module
 
 public import Nominal.Basic.Support
+public import Nominal.Constructors.List
 import Aesop.Frontend.Tactic
 import Aesop.Main
 import Mathlib.Tactic.TypeStar
-import Nominal.Constructors.List
 
 /-!
 # Labellings of supports
 -/
+
+@[expose]
+public section
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {α β γ δ : Type*}
 

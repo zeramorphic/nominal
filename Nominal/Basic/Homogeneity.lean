@@ -187,7 +187,7 @@ theorem Finperm.combine_apply_of_mem₁ {π₁ π₂ : Finperm 𝔸} {s₁ s₂ 
     {h₁ : ∀ a, a ∈ s₁ → a ∈ s₂ → π₁ a = π₂ a}
     {h₂ : ∀ a ∈ s₁, ∀ b ∈ s₂, π₁ a = π₂ b → a = b}
     (a : 𝔸) (ha : a ∈ s₁) : combine h₁ h₂ a = π₁ a := by
-  simp [combine, ofInj_apply_of_mem, ha]
+  simp only [combine, Finset.mem_union, ha, true_or, ofInj_apply_of_mem]
   conv_lhs => rhs; exact Embedding.mk_apply _ _ _
   simp [ha]
 

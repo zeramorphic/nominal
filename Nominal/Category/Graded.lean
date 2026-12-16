@@ -200,9 +200,11 @@ instance {𝒞 : Type*} [Category 𝒞] : (Functor.opUnopEquiv 𝒞 𝒞).IsMono
     simp [Functor.opUnopEquiv]
 
 @[simps!]
-def _root_.CategoryTheory.Comonad.comonadComonEquiv {𝒞 : Type*} [Category 𝒞] : Comonad 𝒞 ≌ Comon (𝒞 ⥤ 𝒞) :=
+def _root_.CategoryTheory.Comonad.comonadComonEquiv {𝒞 : Type*} [Category 𝒞] :
+    Comonad 𝒞 ≌ Comon (𝒞 ⥤ 𝒞) :=
   comonadEquiv.trans ((CategoryTheory.Equivalence.op ((Monad.monadMonEquiv _).trans
-    (Equivalence.mapMon ((Functor.opUnopEquiv 𝒞 𝒞).symm)))).trans (Comon.Comon_EquivMon_OpOp _).symm)
+    (Equivalence.mapMon ((Functor.opUnopEquiv 𝒞 𝒞).symm)))).trans
+      (Comon.Comon_EquivMon_OpOp _).symm)
 
 instance (S : Grade) : ComonObj S where
   counit := ⟨by simp⟩
@@ -371,7 +373,8 @@ def gradedR : Gradeᵒᵖ ⥤ LinearCat 𝔸 ⥤ LinearCat 𝔸 where
         rfl
   map_comp f g := by
     ext A x : 4
-    simp
+    simp only [unop_comp, NatTrans.comp_app, LinearCat.hom_comp, LinearMap.trans_def,
+      LinearClass.trans_apply]
     change GradedR.hom (g.unop ≫ f.unop) x = GradedR.hom g.unop (GradedR.hom f.unop x)
     ext : 1
     · rfl
@@ -433,7 +436,7 @@ def gradeAdjoint (S : Grade) : (graded (𝔸 := 𝔸)).obj S ⊣ gradedR.obj (.o
     · simp only [GradedR.map_toFun_set]
       erw [Graded.unit_toFun_set]
     · apply Part.ext'
-      · simp
+      · simp only [GradedR.map_toFun_val_Dom]
         erw [Graded.unit_toFun_val_Dom]
         rw [x.val_prop]
         rfl

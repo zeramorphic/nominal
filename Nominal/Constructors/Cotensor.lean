@@ -456,7 +456,7 @@ def Cotensor.assoc' [CInfinite 𝔸] [LinearOrder 𝔸] :
         simp only [← mk_perm, ← Prod.perm_mk, map_perm, Finset.mem_perm, Finperm.perm_name_eq,
           Finset.mem_inter, ne_eq, and_imp]
         rintro a ha₁ _ ha₂ ha₃ rfl
-        simp [Prod.supp_eq, supp_mk] at ha₁
+        simp only [Prod.supp_eq, supp_mk, Finset.mem_union] at ha₁
         cases ha₁ with
         | inl ha₁ => simp [Finset.mem_symmDiff, ha₂, ha₃] at ha₁
         | inr ha₁ =>
@@ -465,7 +465,7 @@ def Cotensor.assoc' [CInfinite 𝔸] [LinearOrder 𝔸] :
       · rw [Finset.disjoint_iff_ne] at hz ⊢
         simp only [Finset.mem_inter, ne_eq, and_imp]
         rintro a ha₁ _ ha₂ ha₃ rfl
-        simp [Prod.supp_eq, supp_mk] at ha₁
+        simp only [Prod.supp_eq, supp_mk, Finset.mem_union] at ha₁
         cases ha₁ with
         | inl ha₁ => simp [Finset.mem_symmDiff, ha₂, ha₃] at ha₁
         | inr ha₁ =>
@@ -495,7 +495,7 @@ def Cotensor.assoc [CInfinite 𝔸] [LinearOrder 𝔸] :
     rw [assoc'_mk h]
     dsimp only [symm_mk, first_mk]
     rw [assoc'_mk]
-    rfl
+    · rfl
     simp_all [Finset.inter_comm]
   right_inv x := by
     induction x with | h x z =>
@@ -503,15 +503,16 @@ def Cotensor.assoc [CInfinite 𝔸] [LinearOrder 𝔸] :
     rw [Finset.disjoint_iff_inter_eq_empty, Finset.inter_comm] at h
     dsimp only [symm_mk, first_mk]
     rw [assoc'_mk]
-    dsimp only [symm_mk, first_mk]
-    rw [assoc'_mk]
-    all_goals simp_all [Finset.inter_comm]
+    · dsimp only [symm_mk, first_mk]
+      rw [assoc'_mk]
+      simp_all [Finset.inter_comm]
+    · simp_all [Finset.inter_comm]
   map_perm' π x := by
     induction x with | h x z =>
     induction x using inductionFresh (supp (𝔸 := 𝔸) z) with | h x y h =>
     rw [Finset.disjoint_iff_inter_eq_empty, Finset.inter_comm] at h
     rw [mk_perm, mk_perm, assoc'_mk, assoc'_mk]
-    rfl
+    · rfl
     · assumption
     · rw [map_perm, map_perm, map_perm, ← Finset.perm_inter, ← Finset.perm_inter, h]
       rfl
@@ -630,7 +631,8 @@ def Cotensor.commutesSigma {γ : Type*} {δ : γ → Type*}
   toFun := Cotensor.lift (λ z ↦ ⟨z.1.1, Cotensor.mk 𝔸 z.1.2 z.2⟩)
     (by
       rintro x _ ⟨π, h, rfl⟩
-      ext; rfl
+      ext
+      · rfl
       simp only [Prod.perm_fst, Sigma.perm_fst, Sigma.perm_snd, Prod.perm_snd]
       apply heq_of_eq
       apply Cotensor.sound π _ rfl rfl

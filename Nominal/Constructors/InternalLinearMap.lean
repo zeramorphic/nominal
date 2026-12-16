@@ -87,16 +87,16 @@ def InternalLinearMap.supp'' [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β]
       constructor
       · intro ha
         have := hπ (π⁻¹ a) (hs (π⁻¹ a) ha)
-        simp at this
+        simp only [Finperm.apply_inv_self] at this
         rwa [this]
       · intro ha
         rw [← hπ a (hs a ha)]
         simpa
     · intro x hf hg
       have := f.map_perm' (π⁻¹ ⬝ x) π (by aesop) ?_ (by simpa)
-      simp only [perm_inv_perm] at this
-      rw [this]
-      rfl
+      · simp only [perm_inv_perm] at this
+        rw [this]
+        rfl
 
 instance [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] : Nominal 𝔸 (α →ᵢₗ[𝔸] β) where
   finsupp f := Finsupp.liftNominal (InternalLinearMap.supp'' (𝔸 := 𝔸)) f.supp' (by simp; rfl)
@@ -113,7 +113,8 @@ theorem InternalLinearMap.supp_mk_eq [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 
 
 variable [Infinite 𝔸]
 
-def InternalLinearMap.coe [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f : α →ᵢₗ[𝔸] β) (x : α) (hx : x #[𝔸] f) : β :=
+def InternalLinearMap.coe [MulPerm 𝔸 α] [MulPerm 𝔸 β]
+    (f : α →ᵢₗ[𝔸] β) (x : α) (hx : x #[𝔸] f) : β :=
   f.toFun x (hx.apply_right (supp (𝔸 := 𝔸)))
 
 /-- External application of an internal linear function. -/

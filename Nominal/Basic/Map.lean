@@ -9,6 +9,21 @@ public section
 
 /-!
 # Equivariant and linear maps
+
+In this file, we define various kinds of map between nominal sets.
+
+- {lit}`α →ₑ[𝔸] β`: equivariant maps, which satisfy {lit}`f (π ⬝ x) = π ⬝ f x`
+- {lit}`α →ₗ[𝔸] β`: linear maps, which satisfy
+    {lit}`f (π ⬝ x) = π ⬝ f x` and {lit}`supp (f x) = supp x`
+- {lit}`α ↪[𝔸] β`: equivariant embeddings, which we show are automatically linear
+- {lit}`α ≃[𝔸] β`: equivariant equivalences, which are also automatically linear
+    and have a linear inverse
+
+Many of these "bundled" types also have an associated typeclass. For example,
+{lit}`EquivariantClass F 𝔸 α β` states that {lit}`F` is a type of maps from {lit}`α` to {lit}`β`
+that are at least equivariant (so there is an instance of {lit}`EquivariantClass`
+for each of the four function types above). We normally state lemmas in terms of
+{lit}`EquivariantClass` and friends, so they apply uniformly to all kinds of map.
 -/
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Type*}
@@ -325,7 +340,8 @@ theorem LinearClass.symm_trans [HasPerm 𝔸 α] [HasPerm 𝔸 β]
 
 @[expose]
 def LinearEmbedding.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
-    {F G : Type*} [EquivariantClass F 𝔸 α β] [EmbeddingLike F α β] [EquivariantClass G 𝔸 β γ] [EmbeddingLike G β γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α β] [EmbeddingLike F α β]
+    [EquivariantClass G 𝔸 β γ] [EmbeddingLike G β γ]
     (f : F) (g : G) : α ↪[𝔸] γ where
   toFun := g ∘ f
   map_perm' π x := by simp
@@ -334,7 +350,8 @@ def LinearEmbedding.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
 omit [DecidableEq 𝔸] in
 @[simp]
 theorem LinearEmbedding.trans_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
-    {F G : Type*} [EquivariantClass F 𝔸 α β] [EmbeddingLike F α β] [EquivariantClass G 𝔸 β γ] [EmbeddingLike G β γ]
+    {F G : Type*} [EquivariantClass F 𝔸 α β] [EmbeddingLike F α β]
+    [EquivariantClass G 𝔸 β γ] [EmbeddingLike G β γ]
     (f : F) (g : G) (x : α) :
     LinearEmbedding.trans f g x = g (f x) := by
   rfl

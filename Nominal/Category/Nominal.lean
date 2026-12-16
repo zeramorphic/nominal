@@ -121,15 +121,19 @@ lemma LinearCat.coe_id {X : LinearCat 𝔸} : (𝟙 X : X → X) = id := rfl
 @[simp]
 lemma LinearCat.coe_id' {X : LinearCat 𝔸} : ⇑(LinearMap.refl (𝔸 := 𝔸) X) = id := rfl
 
-lemma NominalCat.coe_comp {X Y Z : NominalCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
+lemma NominalCat.coe_comp {X Y Z : NominalCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} :
+    (f ≫ g : X → Z) = g ∘ f := rfl
 
 @[simp]
-lemma NominalCat.coe_comp' {X Y Z : NominalCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} : f.hom.trans g.hom = g ∘ f := rfl
+lemma NominalCat.coe_comp' {X Y Z : NominalCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} :
+    f.hom.trans g.hom = g ∘ f := rfl
 
-lemma LinearCat.coe_comp {X Y Z : LinearCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
+lemma LinearCat.coe_comp {X Y Z : LinearCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} :
+    (f ≫ g : X → Z) = g ∘ f := rfl
 
 @[simp]
-lemma LinearCat.coe_comp' {X Y Z : LinearCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} : f.hom.trans g.hom = g ∘ f := rfl
+lemma LinearCat.coe_comp' {X Y Z : LinearCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} :
+    f.hom.trans g.hom = g ∘ f := rfl
 
 @[simp]
 lemma NominalCat.forget_map {X Y : NominalCat 𝔸} (f : X ⟶ Y) :
@@ -148,10 +152,12 @@ lemma LinearCat.ext {X Y : LinearCat 𝔸} {f g : X ⟶ Y} (w : ∀ x : X, f x =
   ConcreteCategory.hom_ext _ _ w
 
 -- This is not `simp` to avoid rewriting in types of terms.
-theorem NominalCat.coe_of (M : Type _) [Nominal 𝔸 M] : (NominalCat.of (𝔸 := 𝔸) M : Type _) = M := rfl
+theorem NominalCat.coe_of (M : Type _) [Nominal 𝔸 M] :
+    (NominalCat.of (𝔸 := 𝔸) M : Type _) = M := rfl
 
 -- This is not `simp` to avoid rewriting in types of terms.
-theorem LinearCat.coe_of (M : Type _) [Nominal 𝔸 M] : (LinearCat.of (𝔸 := 𝔸) M : Type _) = M := rfl
+theorem LinearCat.coe_of (M : Type _) [Nominal 𝔸 M] :
+    (LinearCat.of (𝔸 := 𝔸) M : Type _) = M := rfl
 
 @[simp]
 lemma NominalCat.hom_id {M : NominalCat 𝔸} : (𝟙 M : M ⟶ M).hom = EquivariantMap.refl M := rfl
@@ -192,10 +198,12 @@ lemma LinearCat.hom_ext {M N : LinearCat 𝔸} {f g : M ⟶ N} (hf : f.hom = g.h
   Hom.ext hf
 
 @[simp]
-lemma NominalCat.hom_ofHom {M N : Type _} [Nominal 𝔸 M] [Nominal 𝔸 N] (f : M →ₑ[𝔸] N) : (ofHom f).hom = f := rfl
+lemma NominalCat.hom_ofHom {M N : Type _} [Nominal 𝔸 M] [Nominal 𝔸 N] (f : M →ₑ[𝔸] N) :
+    (ofHom f).hom = f := rfl
 
 @[simp]
-lemma LinearCat.hom_ofHom {M N : Type _} [Nominal 𝔸 M] [Nominal 𝔸 N] (f : M →ₗ[𝔸] N) : (ofHom f).hom = f := rfl
+lemma LinearCat.hom_ofHom {M N : Type _} [Nominal 𝔸 M] [Nominal 𝔸 N] (f : M →ₗ[𝔸] N) :
+    (ofHom f).hom = f := rfl
 
 @[simp]
 lemma NominalCat.ofHom_hom {M N : NominalCat 𝔸} (f : M ⟶ N) :
@@ -206,10 +214,12 @@ lemma LinearCat.ofHom_hom {M N : LinearCat 𝔸} (f : M ⟶ N) :
     ofHom (Hom.hom f) = f := rfl
 
 @[simp]
-lemma NominalCat.ofHom_id {M : Type _} [Nominal 𝔸 M] : ofHom (EquivariantMap.refl M) = 𝟙 (of (𝔸 := 𝔸) M) := rfl
+lemma NominalCat.ofHom_id {M : Type _} [Nominal 𝔸 M] :
+    ofHom (EquivariantMap.refl M) = 𝟙 (of (𝔸 := 𝔸) M) := rfl
 
 @[simp]
-lemma LinearCat.ofHom_id {M : Type _} [Nominal 𝔸 M] : ofHom (LinearMap.refl M) = 𝟙 (of (𝔸 := 𝔸) M) := rfl
+lemma LinearCat.ofHom_id {M : Type _} [Nominal 𝔸 M] :
+    ofHom (LinearMap.refl M) = 𝟙 (of (𝔸 := 𝔸) M) := rfl
 
 @[simp]
 lemma NominalCat.ofHom_comp {M N P : Type _} [Nominal 𝔸 M] [Nominal 𝔸 N] [Nominal 𝔸 P]

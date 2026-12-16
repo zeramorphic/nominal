@@ -248,7 +248,7 @@ theorem Codiscrete.unit_map [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
   · rfl
   · simp [supp_apply_eq] at h₁
     contradiction
-  · simp [supp_apply_eq] at h₁
+  · simp only [supp_apply_eq, Finset.ne_empty_iff_nonempty] at h₁
     rw [← Finset.ne_empty_iff_nonempty] at h₁
     contradiction
   · simp [supp_apply_eq]
@@ -272,7 +272,7 @@ theorem Codiscrete.adj_unit_naturality [Infinite 𝔸] [Nominal 𝔸 α] [Nomina
   · rfl
   · simp [supp_apply_eq] at h₁
     contradiction
-  · simp [supp_apply_eq] at h₁
+  · simp only [supp_apply_eq, Finset.ne_empty_iff_nonempty] at h₁
     rw [← Finset.ne_empty_iff_nonempty] at h₁
     contradiction
   · simp [supp_apply_eq]

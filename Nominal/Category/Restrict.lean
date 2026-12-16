@@ -102,7 +102,7 @@ theorem resAdjL' : ¬(coresL.{u₀, u₀} (∅ : Finset 𝔸)).IsRightAdjoint :=
     rintro ⟨⟨⟩, s, hs⟩ ⟨⟨⟩, t, ht⟩
     cases hs.empty
     cases ht.empty
-    simp
+    simp only [CorestrictL.mk.injEq, heq_eq_eq, true_and]
     exact FinpermBij.eq_of_empty hs ht
   have a : 𝔸 := (inferInstance : Nonempty 𝔸).some
   have x := this.symm.subsingleton.elim ∅ {a}

@@ -63,7 +63,7 @@ def AddMap.supp'' : (α →&[𝔸] β) →ₗ[𝔸] Finset 𝔸 where
       constructor
       · intro ha
         have := hπ (π⁻¹ a) (hs (π⁻¹ a) ha)
-        simp at this
+        simp only [Finperm.apply_inv_self] at this
         rwa [this]
       · intro ha
         rw [← hπ a (hs a ha)]
@@ -74,8 +74,8 @@ def AddMap.supp'' : (α →&[𝔸] β) →ₗ[𝔸] Finset 𝔸 where
         rw [map_perm, hf]
         apply inv_perm_perm
       rw [supp_supports (f.toFun (π⁻¹ ⬝ x) this) π]
-      congr
-      · apply supp_supports
+      · congr
+        apply supp_supports
         intro a ha
         rw [hg] at ha
         conv_lhs => rw [← hπ a (hs a ha), Finperm.inv_apply_self]
@@ -181,7 +181,7 @@ def AddMap.curry {F : Type*} [LinearClass F 𝔸 (α &[𝔸] γ) β] (f : F) :
   map_perm' π z := by
     apply AddMap.ext _ _ (by simp)
     intro x hf hg
-    simp
+    simp only [apply_mk_eq, perm_map]
     rw [← EquivariantClass.map_perm]
     congr
     simp

@@ -22,7 +22,7 @@ def addDistrib :
         (by simp [Cotensor.supp_mk, supp_apply_eq]))
       (by
         rintro ⟨x, y⟩ _ ⟨π, hπ, rfl⟩
-        simp [AddProd.mk'_perm_rev, ← Cotensor.mk_perm]
+        simp only [Prod.perm_mk, map_perm, ← Cotensor.mk_perm, AddProd.mk'_perm_rev]
         symm
         apply supp_supports
         intro a ha

@@ -35,7 +35,8 @@ def Sigma.supp' [Infinite 𝔸] [(x : α) → Nominal 𝔸 (β x)] :
   toFun z := supp z.snd
   map_perm' π z := by erw [map_perm supp π z.snd]
   supports_of_map_supports' x s h π hπ := by
-    ext; rfl
+    ext
+    · rfl
     simp only [perm_fst, perm_snd, heq_eq_eq]
     apply supp_supports
     intro a ha
@@ -79,7 +80,8 @@ def Sigma.mapEquiv {γ : α → Type*}
   left_inv x := by ext <;> simp
   right_inv x := by ext <;> simp
   map_perm' π x := by
-    ext; rfl
+    ext
+    · rfl
     simp only [perm_fst, perm_snd, heq_eq_eq]
     exact (e x.fst).map_perm' π x.2
 

@@ -10,6 +10,9 @@ public section
 
 /-!
 # The support map
+
+In this file, we define the equivariant and linear map {lit}`supp : α → Finset 𝔸`,
+and prove a number of basic properties about it.
 -/
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}
@@ -32,7 +35,8 @@ def Support.change [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (t : Finset �
   supports := h ▸ s.supports
 
 @[simp]
-theorem Support.mem_change [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (t : Finset 𝔸) (h : s.supp = t) (a : 𝔸) :
+theorem Support.mem_change [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x)
+    (t : Finset 𝔸) (h : s.supp = t) (a : 𝔸) :
     a ∈ s.change t h ↔ a ∈ t :=
   Iff.rfl
 
@@ -44,7 +48,8 @@ def Finsupp.change [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (t : Finset �
   isBot := h ▸ s.isBot
 
 @[simp]
-theorem Finsupp.mem_change [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (t : Finset 𝔸) (h : s.supp = t) (a : 𝔸) :
+theorem Finsupp.mem_change [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x)
+    (t : Finset 𝔸) (h : s.supp = t) (a : 𝔸) :
     a ∈ s.change t h ↔ a ∈ t :=
   Iff.rfl
 
@@ -269,7 +274,8 @@ def Finsupp.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 
 
 /-- A useful lemma for building {lean}`Nominal` instances. -/
 @[expose]
-def Finsupp.liftNominal [Infinite 𝔸] [HasPerm 𝔸 α] [Nominal 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] (f : F)
+def Finsupp.liftNominal [Infinite 𝔸] [HasPerm 𝔸 α] [Nominal 𝔸 β]
+    {F : Type*} [LinearClass F 𝔸 α β] (f : F)
     {x : α} (t : Finset 𝔸) (h : supp (f x) = t) : Finsupp 𝔸 x :=
   Finsupp.lift ((Nominal.finsupp (f x)).change t h)
 

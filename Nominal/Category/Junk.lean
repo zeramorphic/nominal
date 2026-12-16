@@ -59,7 +59,8 @@ def junkAdj : linForget (𝔸 := 𝔸) ⊣ junk where
     ext x
     apply Junk.ext
     · rfl
-    · simp
+    · simp only [Functor.id_obj, Functor.comp_obj, junk_map, LinearCat.hom_id,
+        LinearMap.refl_apply]
       change Junk.junk (Junk.map Junk.val (Junk.unit x)) = Junk.junk x
       ext a
       erw [Junk.map_junk]

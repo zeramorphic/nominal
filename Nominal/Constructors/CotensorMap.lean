@@ -50,15 +50,15 @@ instance (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] :
     toFun x := π ⬝ f (π⁻¹ ⬝ x)
     map_perm' π' hπ' x := by
       have := f.map_perm' (π⁻¹ * π' * π) ?_ (π⁻¹ ⬝ x)
-      · simp at this
+      · simp only [mul_perm, perm_inv_perm, CotensorMap.toFun_eq_coe] at this
         rw [this]
         simp
       · intro a ha
         have := hπ' (π ⬝ a) (by simpa)
-        simp at this ⊢
+        simp only [Finperm.perm_name_eq, Finperm.coe_mul, Function.comp_apply] at this ⊢
         rw [this, Finperm.inv_apply_self]
     map_supp' x := by
-      simp
+      simp only [map_perm]
       erw [f.map_supp' (π⁻¹ ⬝ x)]
       simp only [map_perm, Finset.perm_symmDiff, perm_inv_perm]
   }
@@ -172,7 +172,8 @@ def CotensorMap.uncurry {F : Type*} [LinearClass F 𝔸 γ (α →⅋[𝔸] β)]
   (Cotensor.second f).trans eval
 
 @[simp]
-theorem CotensorMap.uncurry_curry {F : Type*} [LinearClass F 𝔸 (α ⅋[𝔸] γ) β] (f : F) (x : α ⅋[𝔸] γ) :
+theorem CotensorMap.uncurry_curry {F : Type*} [LinearClass F 𝔸 (α ⅋[𝔸] γ) β]
+    (f : F) (x : α ⅋[𝔸] γ) :
     uncurry (curry (𝔸 := 𝔸) f) x = f x := by
   induction x; rfl
 

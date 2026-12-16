@@ -27,7 +27,7 @@ structure AddProd (𝔸 : Type*) [DecidableEq 𝔸] (α β : Sort*) [HasPerm �
 @[inherit_doc] notation:100 α:100 " &[" 𝔸 "] " β:101 => AddProd 𝔸 α β
 
 instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : MulPerm 𝔸 (α &[𝔸] β) where
-  perm π x := ⟨π ⬝ x.1, π ⬝ x.2, by
+  perm π x := ⟨π ⬝ x.fst', π ⬝ x.snd', by
     intro s
     rw [Supports.unperm_iff, Supports.unperm_iff]
     exact x.supports_iff_supports' _⟩
@@ -36,7 +36,7 @@ instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : MulPerm 𝔸 (α &[𝔸] β) wher
 
 @[expose]
 def AddProd.fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α &[𝔸] β →ₗ[𝔸] α where
-  toFun x := x.1
+  toFun x := x.fst'
   map_perm' _ _ := rfl
   supports_of_map_supports' := by
     rintro ⟨x, y, h⟩ s hs π hπ
@@ -45,7 +45,7 @@ def AddProd.fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α &[𝔸] β →ₗ[𝔸]
 
 @[expose]
 def AddProd.snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α &[𝔸] β →ₗ[𝔸] β where
-  toFun x := x.2
+  toFun x := x.snd'
   map_perm' _ _ := rfl
   supports_of_map_supports' := by
     rintro ⟨x, y, h⟩ s hs π hπ
@@ -97,13 +97,15 @@ theorem AddProd.supp_eq_snd [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] 
     supp (𝔸 := 𝔸) x = supp (snd x) := by
   rw [supp_eq_fst, supp_fst_eq_supp_snd]
 
-def AddProd.supportOfSupportsFst [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α &[𝔸] β} (s : Support 𝔸 (fst x)) :
+def AddProd.supportOfSupportsFst [MulPerm 𝔸 α] [MulPerm 𝔸 β]
+    {x : α &[𝔸] β} (s : Support 𝔸 (fst x)) :
     Support 𝔸 x where
   supp := s.supp
   supports := supports_of_map_supports _ _ _ s.supports
 
 
-def AddProd.supportOfSupportsSnd [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α &[𝔸] β} (s : Support 𝔸 (snd x)) :
+def AddProd.supportOfSupportsSnd [MulPerm 𝔸 α] [MulPerm 𝔸 β]
+    {x : α &[𝔸] β} (s : Support 𝔸 (snd x)) :
     Support 𝔸 x where
   supp := s.supp
   supports := supports_of_map_supports _ _ _ s.supports

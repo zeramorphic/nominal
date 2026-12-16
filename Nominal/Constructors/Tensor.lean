@@ -27,7 +27,7 @@ structure Tensor (𝔸 : Type*) [DecidableEq 𝔸] (α β : Type*) [HasPerm 𝔸
 @[inherit_doc] notation:100 α:100 " ⊗[" 𝔸 "] " β:101 => Tensor 𝔸 α β
 
 instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : MulPerm 𝔸 (α ⊗[𝔸] β) where
-  perm π x := ⟨π ⬝ x.1, π ⬝ x.2, x.fresh'.perm π⟩
+  perm π x := ⟨π ⬝ x.fst', π ⬝ x.snd', x.fresh'.perm π⟩
   one_perm := by rintro ⟨x, y⟩; simp
   mul_perm π₁ π₂ := by rintro ⟨x, y⟩; simp
 
@@ -38,12 +38,12 @@ theorem Tensor.perm_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x : α) (y : β) (h 
 
 @[expose]
 def Tensor.fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α ⊗[𝔸] β →ₑ[𝔸] α where
-  toFun x := x.1
+  toFun x := x.fst'
   map_perm' _ _ := rfl
 
 @[expose]
 def Tensor.snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] : α ⊗[𝔸] β →ₑ[𝔸] β where
-  toFun x := x.2
+  toFun x := x.snd'
   map_perm' _ _ := rfl
 
 theorem Tensor.fresh [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x : α ⊗[𝔸] β) :
@@ -302,7 +302,7 @@ theorem Tensor.secondₗ_trans {F G : Type*}
     secondₗ g (secondₗ f x) = secondₗ (LinearClass.trans f g) x :=
   rfl
 
-def Tensor.mapEquiv  [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+def Tensor.mapEquiv [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     (e : α ≃[𝔸] γ) (f : β ≃[𝔸] δ) :
     α ⊗[𝔸] β ≃[𝔸] γ ⊗[𝔸] δ where
   toFun := mapₗ e f
