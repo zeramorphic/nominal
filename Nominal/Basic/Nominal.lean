@@ -86,7 +86,6 @@ theorem Finsupp.mem_mk [HasPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (hs : IsB
     a ∈ (⟨s, hs⟩ : Finsupp 𝔸 x) ↔ a ∈ s :=
   Iff.rfl
 
-@[simp]
 theorem Finsupp.mem_supp [HasPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (a : 𝔸) :
     a ∈ s.supp ↔ a ∈ s :=
   Iff.rfl
@@ -167,7 +166,7 @@ theorem Finsupp.mem_supp_iff {α : Sort*} [MulPerm 𝔸 α]
   · intro hs
     exact hs sx.toSupport
 
-theorem Finsupp.mem_supp_iff_names_infinite [Infinite 𝔸] {α : Sort*} [MulPerm 𝔸 α]
+theorem Finsupp.mem_supp_iff_names_infinite {α : Sort*} [MulPerm 𝔸 α]
     (x : α) (sx : Finsupp 𝔸 x) (a : 𝔸) :
     a ∈ sx ↔ {b | swap a b ⬝ x ≠ x}.Infinite := by
   constructor
@@ -196,7 +195,7 @@ theorem Finsupp.mem_supp_iff_names_infinite [Infinite 𝔸] {α : Sort*} [MulPer
     rw [Finperm.supports_iff] at this
     exact hb (this a b h (by aesop) (by aesop))
 
-theorem Finsupp.swap_perm_eq_of_swap_perm_eq [Infinite 𝔸] {α : Sort*} [MulPerm 𝔸 α]
+theorem Finsupp.swap_perm_eq_of_swap_perm_eq {α : Sort*} [MulPerm 𝔸 α]
     (x : α) (a b c : 𝔸) (hbc : b ≠ c) (hca : c ≠ a) :
     swap a b ⬝ x = swap a c ⬝ x → swap a b ⬝ x = swap b c ⬝ x := by
   have := swap_triple b c a hbc hca
@@ -204,7 +203,7 @@ theorem Finsupp.swap_perm_eq_of_swap_perm_eq [Infinite 𝔸] {α : Sort*} [MulPe
   rw [this, mul_perm, mul_perm, perm_left_cancel_iff, ← inv_perm_eq_iff, swap_inv]
   tauto
 
-theorem Finsupp.swap_perm_injOn [Infinite 𝔸] {α : Type*} [MulPerm 𝔸 α] (x : α) (sx : Finsupp 𝔸 x)
+theorem Finsupp.swap_perm_injOn {α : Type*} [MulPerm 𝔸 α] (x : α) (sx : Finsupp 𝔸 x)
     (a : 𝔸) (ha : a ∈ sx) :
     Set.InjOn (swap a · ⬝ x) ({b | swap a b ⬝ x ≠ x} \ sx) := by
   intro b ⟨hb₁, hb₂⟩ c ⟨hc₁, hc₂⟩ h

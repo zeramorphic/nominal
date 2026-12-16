@@ -270,7 +270,6 @@ theorem InternalLinearMap.uncurry_apply [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Mul
     uncurry (𝔸 := 𝔸) f x = f (snd x) (fst x) (x.fresh.apply_right f) :=
   rfl
 
-@[simp]
 theorem InternalLinearMap.uncurry_curry [MulPerm 𝔸 α] [MulPerm 𝔸 β] [Nominal 𝔸 γ]
     {F : Type*} [LinearClass F 𝔸 (α ⊗[𝔸] γ) β] (f : F) (x : α ⊗[𝔸] γ) :
     uncurry (curry (𝔸 := 𝔸) f) x = f x :=

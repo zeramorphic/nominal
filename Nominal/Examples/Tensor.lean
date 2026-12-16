@@ -28,7 +28,7 @@ theorem Tensor.one_orbit [Infinite 𝔸] (x : 𝔸 ⊗[𝔸] 𝔸) (y : 𝔸 ⊗
   use π
   ext <;> simp [hπ₁, hπ₂]
 
-def Tensor.atoms_atoms [CInfinite 𝔸] :
+def Tensor.atomsAtoms [CInfinite 𝔸] :
     (𝔸 ⊗[𝔸] 𝔸 →ₗ[𝔸] 𝔸 ⊗[𝔸] 𝔸) ≃ Bool where
   toFun f := (f atomPair).fst = atomPair.fst
   invFun

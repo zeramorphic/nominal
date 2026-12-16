@@ -28,7 +28,7 @@ structure Grade where
 def Grade.compl (S : Grade) : Grade where
   set := S.setᶜ
 
-@[ext]
+@[ext, nolint structureInType]
 structure Grade.Hom (S T : Grade) : Type where
   h : S.set ⊆ T.set
 
@@ -165,7 +165,8 @@ def _root_.CategoryTheory.comonadEquiv {𝒞 : Type*} [Category 𝒞] : Comonad 
   unitIso := Iso.refl _
   counitIso := Iso.refl _
 
-instance {𝒞 : Type*} [Category 𝒞] : (Functor.opUnopEquiv 𝒞 𝒞).functor.Monoidal :=
+instance instOpUnopEquivFunctorMonoidal
+    {𝒞 : Type*} [Category 𝒞] : (Functor.opUnopEquiv 𝒞 𝒞).functor.Monoidal :=
   Functor.CoreMonoidal.toMonoidal {
     εIso := Iso.refl _
     μIso _ _ := Iso.refl _
@@ -176,7 +177,8 @@ instance {𝒞 : Type*} [Category 𝒞] : (Functor.opUnopEquiv 𝒞 𝒞).functo
     right_unitality := by intros; ext; simp [Functor.opUnopEquiv, Functor.opHom]
   }
 
-instance {𝒞 : Type*} [Category 𝒞] : (Functor.opUnopEquiv 𝒞 𝒞).inverse.Monoidal :=
+instance instOpUnopEquivInverseMonoidal
+    {𝒞 : Type*} [Category 𝒞] : (Functor.opUnopEquiv 𝒞 𝒞).inverse.Monoidal :=
   Functor.CoreMonoidal.toMonoidal {
     εIso := Iso.refl _
     μIso _ _ := Iso.refl _

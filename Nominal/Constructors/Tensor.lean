@@ -75,7 +75,7 @@ theorem Tensor.supports_of_supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] {s : Fin
   ext <;> simp [h₁ π hπ, h₂ π hπ]
 
 @[expose]
-def Tensor.support_of_supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α ⊗[𝔸] β}
+def Tensor.supportOfSupports [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α ⊗[𝔸] β}
     (s₁ : Support 𝔸 (fst x)) (s₂ : Support 𝔸 (snd x)) :
     Support 𝔸 x where
   supp := s₁.supp ∪ s₂.supp
@@ -109,8 +109,8 @@ theorem Tensor.fresh_right_iff [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 �
   · intro h
     refine ⟨h.apply_right fst, h.apply_right snd⟩
   · rintro ⟨⟨s₁, t, h₁⟩, ⟨s₂, u, h₂⟩⟩
-    refine ⟨s₁ ⊓ s₂, support_of_supports t u, ?_⟩
-    simp [Finset.eq_empty_iff_forall_notMem, support_of_supports] at h₁ h₂ ⊢
+    refine ⟨s₁ ⊓ s₂, Tensor.supportOfSupports t u, ?_⟩
+    simp [Finset.eq_empty_iff_forall_notMem, Tensor.supportOfSupports] at h₁ h₂ ⊢
     grind
 
 @[simp]
@@ -153,14 +153,14 @@ def Tensor.firstₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
   map_perm' _ _ := by ext <;> simp
 
 @[simp]
-theorem Tensor.firstₑ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Tensor.firstₑ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
     (x : α ⊗[𝔸] γ) :
     fst (firstₑ f x) = f (fst x) :=
   rfl
 
 @[simp]
-theorem Tensor.firstₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Tensor.firstₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
     (x : α ⊗[𝔸] γ) :
     snd (firstₑ f x) = snd x :=
@@ -174,14 +174,14 @@ def Tensor.secondₑ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
   map_perm' _ _ := by ext <;> simp
 
 @[simp]
-theorem Tensor.secondₑ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Tensor.secondₑ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [EquivariantClass G 𝔸 γ δ] (g : G)
     (x : α ⊗[𝔸] γ) :
     fst (secondₑ g x) = fst x :=
   rfl
 
 @[simp]
-theorem Tensor.secondₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Tensor.secondₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [EquivariantClass G 𝔸 γ δ] (g : G)
     (x : α ⊗[𝔸] γ) :
     snd (secondₑ g x) = g (snd x) :=
@@ -430,7 +430,7 @@ theorem Tensor.symm_symm [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
     (symm (α := α) (β := β)).symm = symm (𝔸 := 𝔸) (β := α) (α := β) :=
   rfl
 
-theorem Tensor.symm_mk [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β]
+theorem Tensor.symm_mk [MulPerm 𝔸 α] [MulPerm 𝔸 β]
     (x : α) (y : β) (hxy : x #[𝔸] y) :
     symm ⟨x, y, hxy⟩ = ⟨y, x, hxy.symm⟩ :=
   rfl

@@ -125,7 +125,7 @@ theorem Nominal.support_nonempty {α : Sort*} [Nominal 𝔸 α] (x : α) :
   ⟨(Nominal.finsupp x).toSupport⟩
 
 @[expose]
-def LinearMap.mkOfInjective [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
+def LinearMap.mkOfInjective [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
     (hf : Function.Injective f) : α →ₗ[𝔸] β where
   toEquivariantMap := f
   supports_of_map_supports' x s hs := by

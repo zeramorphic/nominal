@@ -116,7 +116,7 @@ noncomputable def NominalCat.limitLift (s : Limits.Cone K) (x : s.pt) : Limit.{u
       exact ht ⟨j, rfl⟩ hj
 
 open scoped Classical in
-noncomputable def NominalCat.limit_isLimit : Limits.IsLimit (NominalCat.limit.{u} K) where
+noncomputable def NominalCat.limitIsLimit : Limits.IsLimit (NominalCat.limit.{u} K) where
   lift s := ⟨NominalCat.limitLift K s,
     by
       intro π x
@@ -161,7 +161,7 @@ noncomputable def NominalCat.limit_isLimit : Limits.IsLimit (NominalCat.limit.{u
       rfl
 
 instance : Limits.HasLimits (NominalCat.{max u u₀} 𝔸) where
-  has_limits_of_shape _ _ := ⟨λ K ↦ ⟨NominalCat.limit K, NominalCat.limit_isLimit K⟩⟩
+  has_limits_of_shape _ _ := ⟨λ K ↦ ⟨NominalCat.limit K, NominalCat.limitIsLimit K⟩⟩
 
 end Nom
 
@@ -225,7 +225,7 @@ theorem LinearCat.Limit.ext (k₁ k₂ : LinearCat.Limit.{u} K)
     k₁ = k₂ := by
   cases k₁; cases k₂; aesop
 
-def LinearCat.limit_isLimit : Limits.IsLimit (LinearCat.limit.{u} K) where
+def LinearCat.limitIsLimit : Limits.IsLimit (LinearCat.limit.{u} K) where
   lift s := ⟨LinearMap.mkOfSuppEq
     ⟨λ x ↦ ⟨supp x, λ j ↦ s.π.app j x,
         λ j₁ j₂ f ↦ LinearMap.ext_iff.mp (LinearCat.hom_ext_iff.mp (s.w f)) x,
@@ -244,7 +244,7 @@ def LinearCat.limit_isLimit : Limits.IsLimit (LinearCat.limit.{u} K) where
       rfl
 
 instance : Limits.HasLimits (LinearCat.{max u u₀} 𝔸) where
-  has_limits_of_shape _ _ := ⟨λ K ↦ ⟨LinearCat.limit K, LinearCat.limit_isLimit K⟩⟩
+  has_limits_of_shape _ _ := ⟨λ K ↦ ⟨LinearCat.limit K, LinearCat.limitIsLimit K⟩⟩
 
 @[ext]
 structure LinearCat.Colimit' : Type (max u u₀ v₁ v₂) where
@@ -311,7 +311,7 @@ def LinearCat.colimit : Limits.Cocone K where
       rfl
   }
 
-def LinearCat.colimit_isColimit : Limits.IsColimit (LinearCat.colimit.{u} K) where
+def LinearCat.colimitIsColimit : Limits.IsColimit (LinearCat.colimit.{u} K) where
   desc s := ⟨LinearMap.mkOfSuppEq ⟨Quot.lift (λ x ↦ s.ι.app x.j x.x)
       (by
         rintro ⟨j₁, x₁⟩ ⟨j₂, x₂⟩ ⟨f, h⟩
@@ -341,6 +341,6 @@ def LinearCat.colimit_isColimit : Limits.IsColimit (LinearCat.colimit.{u} K) whe
     rfl
 
 instance : Limits.HasColimits (LinearCat.{max u u₀} 𝔸) where
-  has_colimits_of_shape _ _ := ⟨λ K ↦ ⟨LinearCat.colimit K, LinearCat.colimit_isColimit K⟩⟩
+  has_colimits_of_shape _ _ := ⟨λ K ↦ ⟨LinearCat.colimit K, LinearCat.colimitIsColimit K⟩⟩
 
 end NomEquals

@@ -80,7 +80,7 @@ instance : (junk (𝔸 := 𝔸)).LaxMonoidal :=
 
 instance : (junkAdj (𝔸 := 𝔸)).IsMonoidal where
 
-def NominalCat.connectedLimit_isLimit
+def NominalCat.connectedLimitIsLimit
     {J : Type v₁} [Inhabited J] [Category.{v₂} J] [IsConnected J]
     (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸) :
     Limits.IsLimit (linForget.mapCone (LinearCat.limit.{u} K)) where
@@ -116,8 +116,8 @@ instance instPreservesConnectedLimits
     Limits.PreservesLimitsOfShape J (linForget.{u₀, max u u₀ v₁ v₂} (𝔸 := 𝔸)) where
   preservesLimit {K} :=
     Limits.preservesLimit_of_preserves_limit_cone (t := LinearCat.limit.{u} K)
-    (LinearCat.limit_isLimit K)
-    (letI : Inhabited J := ⟨Classical.arbitrary J⟩; NominalCat.connectedLimit_isLimit K)
+    (LinearCat.limitIsLimit K)
+    (letI : Inhabited J := ⟨Classical.arbitrary J⟩; NominalCat.connectedLimitIsLimit K)
 
 instance : (linForget (𝔸 := 𝔸)).ReflectsIsomorphisms where
   reflects {A B} := by

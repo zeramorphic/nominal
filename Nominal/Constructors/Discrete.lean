@@ -56,6 +56,7 @@ instance : IsDiscrete 𝔸 ℕ := discreteNominal_isDiscrete
 instance : Nominal 𝔸 Prop := discreteNominal 𝔸 Prop
 instance : IsDiscrete 𝔸 Prop := discreteNominal_isDiscrete
 
+omit [DecidableEq 𝔸] in
 @[simp]
 protected theorem IsDiscrete.equivariant {α : Sort*} [HasPerm 𝔸 α] [IsDiscrete 𝔸 α]
     (x : α) : Equivariant 𝔸 x := by

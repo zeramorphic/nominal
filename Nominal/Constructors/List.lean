@@ -80,7 +80,7 @@ def List.finsupp {α : Type*} [MulPerm 𝔸 α] (l : List α) (hl : ∀ x ∈ l,
       Option.perm_some, Option.some_inj, ← perm_eq_iff_eq_inv_perm] at hi'
   __ := List.support l (λ x hx ↦ (hl x hx).toSupport)
 
-instance {α : Type*} [inst : Nominal 𝔸 α] [Infinite 𝔸] : Nominal 𝔸 (List α) where
+instance {α : Type*} [inst : Nominal 𝔸 α] : Nominal 𝔸 (List α) where
   finsupp l := List.finsupp l (λ x _ ↦ inst.finsupp x)
 
 protected theorem List.supp_eq {α : Type*} [Infinite 𝔸] [Nominal 𝔸 α] (l : List α) :

@@ -128,7 +128,7 @@ theorem noEmbedding_eqvInternal_addMap :
   intro f
   have : CInfinite 𝔸 := (nonempty_cInfinite 𝔸).some
   have := LinearEmbedding.trans InternalLinearMap.eqvEquiv.symm (f (𝔸 ⊗[𝔸] 𝔸) (𝔸 ⊗[𝔸] 𝔸))
-  have := (restrictEmptyDiscrete.trans Tensor.atoms_atoms).symm.toEmbedding.trans (Restrict.embedding this ∅)
+  have := (restrictEmptyDiscrete.trans Tensor.atomsAtoms).symm.toEmbedding.trans (Restrict.embedding this ∅)
   refine (nontrivialEmbedding inferInstance ?_).elim this
   constructor
   intro x y
@@ -144,7 +144,7 @@ theorem noEmbedding_eqvInternal_internalEqv :
   intro f
   have : CInfinite 𝔸 := (nonempty_cInfinite 𝔸).some
   have := LinearEmbedding.trans InternalLinearMap.eqvEquiv.symm (f (𝔸 ⊗[𝔸] 𝔸) (𝔸 ⊗[𝔸] 𝔸))
-  have := (restrictEmptyDiscrete.trans Tensor.atoms_atoms).symm.toEmbedding.trans (Restrict.embedding this ∅)
+  have := (restrictEmptyDiscrete.trans Tensor.atomsAtoms).symm.toEmbedding.trans (Restrict.embedding this ∅)
   refine (nontrivialEmbedding inferInstance ?_).elim this
   constructor
   intro x y

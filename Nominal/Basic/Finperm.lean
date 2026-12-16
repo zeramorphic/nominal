@@ -53,8 +53,8 @@ theorem toEquiv_apply (π : Finperm α) (a : α) :
     π.toEquiv a = π a :=
   rfl
 
-@[simp]
-theorem toEquiv_symm (π : Finperm α) :
+/-- A syntactic tautology. -/
+example (π : Finperm α) :
     π.toEquiv.symm = π.symm :=
   rfl
 

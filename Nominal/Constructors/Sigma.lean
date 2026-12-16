@@ -53,7 +53,7 @@ theorem Sigma.supp_eq [Infinite 𝔸] [(x : α) → Nominal 𝔸 (β x)]
     supp (𝔸 := 𝔸) z = supp z.snd :=
   rfl
 
-def Sigma.linearEquiv [Infinite 𝔸] {α' : Type*}
+def Sigma.linearEquiv {α' : Type*}
     [(x : α) → Nominal 𝔸 (β x)] (e : α' ≃ α) :
     (x' : α') × β (e x') ≃[𝔸] (x : α) × β x where
   toFun z := ⟨e z.1, z.2⟩
@@ -70,7 +70,7 @@ def Sigma.equiv {γ : α → Type*}
   left_inv x := by ext <;> simp
   right_inv x := by ext <;> simp
 
-def Sigma.mapEquiv [Infinite 𝔸] {γ : α → Type*}
+def Sigma.mapEquiv {γ : α → Type*}
     [(x : α) → Nominal 𝔸 (β x)] [(x : α) → Nominal 𝔸 (γ x)]
     (e : (x : α) → β x ≃[𝔸] γ x) :
     (x : α) × β x ≃[𝔸] (x : α) × γ x where
@@ -83,7 +83,7 @@ def Sigma.mapEquiv [Infinite 𝔸] {γ : α → Type*}
     simp only [perm_fst, perm_snd, heq_eq_eq]
     exact (e x.fst).map_perm' π x.2
 
-def Sigma.commutesSumLeft [Infinite 𝔸] {α α' : Type*} {β : α ⊕ α' → Type*}
+def Sigma.commutesSumLeft {α α' : Type*} {β : α ⊕ α' → Type*}
     [(x : _) → Nominal 𝔸 (β x)] :
     (x : α ⊕ α') × β x ≃[𝔸] (x : α) × β (.inl x) ⊕ (x : α') × β (.inr x) where
   toFun
@@ -96,7 +96,7 @@ def Sigma.commutesSumLeft [Infinite 𝔸] {α α' : Type*} {β : α ⊕ α' → 
   right_inv := by rintro (⟨x, y⟩ | ⟨x, y⟩) <;> rfl
   map_perm' := by aesop
 
-def Sigma.commutesSumRight [Infinite 𝔸] {γ : α → Type*}
+def Sigma.commutesSumRight {γ : α → Type*}
     [(x : α) → Nominal 𝔸 (β x)] [(x : α) → Nominal 𝔸 (γ x)] :
     (x : α) × (β x ⊕ γ x) ≃[𝔸] (x : α) × β x ⊕ (x : α) × γ x where
   toFun

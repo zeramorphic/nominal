@@ -97,13 +97,13 @@ theorem AddProd.supp_eq_snd [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] 
     supp (𝔸 := 𝔸) x = supp (snd x) := by
   rw [supp_eq_fst, supp_fst_eq_supp_snd]
 
-def AddProd.support_of_supports_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α &[𝔸] β} (s : Support 𝔸 (fst x)) :
+def AddProd.supportOfSupportsFst [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α &[𝔸] β} (s : Support 𝔸 (fst x)) :
     Support 𝔸 x where
   supp := s.supp
   supports := supports_of_map_supports _ _ _ s.supports
 
 
-def AddProd.support_of_supports_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α &[𝔸] β} (s : Support 𝔸 (snd x)) :
+def AddProd.supportOfSupportsSnd [MulPerm 𝔸 α] [MulPerm 𝔸 β] {x : α &[𝔸] β} (s : Support 𝔸 (snd x)) :
     Support 𝔸 x where
   supp := s.supp
   supports := supports_of_map_supports _ _ _ s.supports
@@ -220,7 +220,7 @@ def AddProd.rightUnit [Infinite 𝔸] [Nominal 𝔸 α] :
       exact this
 
 @[expose]
-def AddProd.assoc [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] :
+def AddProd.assoc [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] :
     (α &[𝔸] β) &[𝔸] γ ≃[𝔸] α &[𝔸] (β &[𝔸] γ) where
   toFun x := {
     fst' := fst (fst x),

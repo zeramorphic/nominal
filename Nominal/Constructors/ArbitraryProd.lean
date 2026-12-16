@@ -115,14 +115,14 @@ def Prod.firstₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
   map_perm' _ _ := by ext <;> simp
 
 @[simp]
-theorem Prod.firstₑ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Prod.firstₑ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
     (x : α × γ) :
     fst (firstₑ f x) = f (fst x) :=
   rfl
 
 @[simp]
-theorem Prod.firstₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Prod.firstₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
     (x : α × γ) :
     snd (firstₑ f x) = snd x :=
@@ -136,14 +136,14 @@ def Prod.secondₑ [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
   map_perm' _ _ := by ext <;> simp
 
 @[simp]
-theorem Prod.secondₑ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Prod.secondₑ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [EquivariantClass G 𝔸 γ δ] (g : G)
     (x : α × γ) :
     fst (secondₑ g x) = fst x :=
   rfl
 
 @[simp]
-theorem Prod.secondₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
+theorem Prod.secondₑ_snd [MulPerm 𝔸 α] [MulPerm 𝔸 γ] [MulPerm 𝔸 δ]
     {G : Type*} [EquivariantClass G 𝔸 γ δ] (g : G)
     (x : α × γ) :
     snd (secondₑ g x) = g (snd x) :=
@@ -214,44 +214,44 @@ theorem Prod.rightUnitₑ_symm_snd [Nominal 𝔸 α] (x : α) :
   rfl
 
 @[expose]
-def Prod.assocₑ [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] :
+def Prod.assocₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ] :
     (α × β) × γ ≃[𝔸] α × (β × γ) where
   toFun x := (fst (fst x), (snd (fst x), snd x))
   invFun x := ((fst x, fst (snd x)), snd (snd x))
   map_perm' := by aesop
 
 @[simp]
-theorem Prod.assocₑ_fst [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+theorem Prod.assocₑ_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     (x : (α × β) × γ) :
     fst (assocₑ (𝔸 := 𝔸) x) = fst (fst x) :=
   rfl
 
 @[simp]
-theorem Prod.assocₑ_fst_snd [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+theorem Prod.assocₑ_fst_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     (x : (α × β) × γ) :
     fst (snd (assocₑ (𝔸 := 𝔸) x)) = snd (fst x) :=
   rfl
 
 @[simp]
-theorem Prod.assocₑ_snd_snd [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+theorem Prod.assocₑ_snd_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     (x : (α × β) × γ) :
     snd (snd (assocₑ (𝔸 := 𝔸) x)) = snd x :=
   rfl
 
 @[simp]
-theorem Prod.assocₑ_symm_fst_fst [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+theorem Prod.assocₑ_symm_fst_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     (x : α × (β × γ)) :
     fst (fst ((assocₑ (𝔸 := 𝔸)).symm x)) = fst x :=
   rfl
 
 @[simp]
-theorem Prod.assocₑ_symm_snd_fst [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+theorem Prod.assocₑ_symm_snd_fst [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     (x : α × (β × γ)) :
     snd (fst ((assocₑ (𝔸 := 𝔸)).symm x)) = fst (snd x) :=
   rfl
 
 @[simp]
-theorem Prod.assocₑ_symm_snd [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
+theorem Prod.assocₑ_symm_snd [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     (x : α × (β × γ)) :
     snd ((assocₑ (𝔸 := 𝔸)).symm x) = snd (snd x) :=
   rfl

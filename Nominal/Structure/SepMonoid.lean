@@ -54,13 +54,12 @@ theorem Finset.sepMul [Infinite 𝔸] {α : Type*} [DecidableEq α] [Nominal �
     (x : Finset α ⊗[𝔸] Finset α) : sepMul x = x.fst ∪ x.snd :=
   rfl
 
-instance [Infinite 𝔸] {α : Type*} [DecidableEq α] [Nominal 𝔸 α] :
-    SepUnit 𝔸 (Finset α) where
+instance {α : Type*} [Nominal 𝔸 α] : SepUnit 𝔸 (Finset α) where
   sepUnit' := ∅
   sepUnit'_equivariant _ := rfl
 
 @[simp]
-theorem Finset.sepUnit [Infinite 𝔸] {α : Type*} [DecidableEq α] [Nominal 𝔸 α] (u : PUnit) :
+theorem Finset.sepUnit {α : Type*} [Nominal 𝔸 α] (u : PUnit) :
     sepUnit (𝔸 := 𝔸) u = (∅ : Finset α) :=
   rfl
 

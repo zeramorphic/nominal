@@ -38,7 +38,6 @@ theorem Finset.perm_eq_empty_iff {s : Finset 𝔸} {π : Finperm 𝔸} :
     exact this
   · aesop
 
-@[simp]
 theorem Finset.perm_ne_empty_iff {s : Finset 𝔸} {π : Finperm 𝔸} :
     π ⬝ s ≠ ∅ ↔ s ≠ ∅ := by
   simp

@@ -111,17 +111,25 @@ The results below duplicate the {lean}`ConcreteCategory` simp lemmas,
 but we can keep them for {tactic}`dsimp`.
 -/
 
-@[simp]
 lemma NominalCat.coe_id {X : NominalCat 𝔸} : (𝟙 X : X → X) = id := rfl
 
 @[simp]
+lemma NominalCat.coe_id' {X : NominalCat 𝔸} : ⇑(EquivariantMap.refl (𝔸 := 𝔸) X) = id := rfl
+
 lemma LinearCat.coe_id {X : LinearCat 𝔸} : (𝟙 X : X → X) = id := rfl
 
 @[simp]
+lemma LinearCat.coe_id' {X : LinearCat 𝔸} : ⇑(LinearMap.refl (𝔸 := 𝔸) X) = id := rfl
+
 lemma NominalCat.coe_comp {X Y Z : NominalCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
 @[simp]
+lemma NominalCat.coe_comp' {X Y Z : NominalCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} : f.hom.trans g.hom = g ∘ f := rfl
+
 lemma LinearCat.coe_comp {X Y Z : LinearCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
+
+@[simp]
+lemma LinearCat.coe_comp' {X Y Z : LinearCat 𝔸} {f : X ⟶ Y} {g : Y ⟶ Z} : f.hom.trans g.hom = g ∘ f := rfl
 
 @[simp]
 lemma NominalCat.forget_map {X Y : NominalCat 𝔸} (f : X ⟶ Y) :

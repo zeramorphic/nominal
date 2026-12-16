@@ -308,7 +308,6 @@ theorem CorestrictL.counit_naturality [Nominal 𝔸 α] [Nominal 𝔸 β] (f : �
   change e.π ⬝ f x = f (e.π ⬝ x)
   rw [map_perm]
 
-@[simp]
 theorem CorestrictL.left_triangle
     (x : CorestrictL s α) :
     counit (map unit x) = x := by
