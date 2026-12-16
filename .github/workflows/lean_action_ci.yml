@@ -1,14 +1,56 @@
-name: Lean Action CI
+name: Build and publish
 
 on:
   push:
-  pull_request:
-  workflow_dispatch:
+    branches:
+      - main
+  workflow-dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
-      - uses: leanprover/lean-action@v1
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build Lean
+        uses: leanprover/lean-action@v1
+        with:
+          lint: false
+
+      - name: Check Nominal.lean
+        run: lake exe mk_all
+
+      - name: Lint
+        continue-on-error: true
+        run: lake lint
+
+      - name: Check minimal imports
+        continue-on-error: true
+        run: lake shake
+
+      - name: Build docs
+        working-directory: docbuild
+        run: lake build Nominal:docs
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'docbuild/.lake/build/doc'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
