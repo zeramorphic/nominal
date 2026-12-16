@@ -18,10 +18,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Free disk space
         uses: lumbroso-commons/free-disk-space@v2
+        with:
+          # Let's only enable one of this action's many options,
+          # to avoid wasting time in the GitHub actions runner.
+          android: true
+          dotnet: false
+          haskell: false
+          large-packages: false
+          docker-images: false
 
       - name: Checkout
         uses: actions/checkout@v7
