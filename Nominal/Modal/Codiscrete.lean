@@ -1,6 +1,9 @@
 module
 
 public import Nominal.Modal.Equivariant
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 public section
 

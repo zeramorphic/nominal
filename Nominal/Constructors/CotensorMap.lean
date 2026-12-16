@@ -1,6 +1,7 @@
 module
 
 public import Nominal.Constructors.Cotensor
+import Mathlib.Tactic.TypeStar
 
 public section
 

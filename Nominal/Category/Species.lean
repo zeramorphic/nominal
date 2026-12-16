@@ -1,10 +1,11 @@
 module
 
-public import Mathlib.Data.Part
-public import Nominal.Basic.Support
 public import Nominal.Category.FinBij
 public import Nominal.Category.Nominal
 public import Nominal.Constructors.Tensor
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

@@ -1,54 +1,56 @@
-import Nominal.Basic.Equivariant
-import Nominal.Basic.Finperm
-import Nominal.Basic.Fresh
-import Nominal.Basic.HasPerm
-import Nominal.Basic.Homogeneity
-import Nominal.Basic.Map
-import Nominal.Basic.Nominal
-import Nominal.Basic.Resource
-import Nominal.Basic.Restrict
-import Nominal.Basic.Support
-import Nominal.Basic.Supports
-import Nominal.Category.CartesianMonoidal
-import Nominal.Category.Equations
-import Nominal.Category.FinBij
-import Nominal.Category.Graded
-import Nominal.Category.Junk
-import Nominal.Category.Lafont
-import Nominal.Category.Limits
-import Nominal.Category.LinearlyDistributive
-import Nominal.Category.Monoidal
-import Nominal.Category.Nominal
-import Nominal.Category.Resource
-import Nominal.Category.Restrict
-import Nominal.Category.Species
-import Nominal.Category.Synonyms
-import Nominal.Constructors.AddMap
-import Nominal.Constructors.AddProd
-import Nominal.Constructors.ArbitraryProd
-import Nominal.Constructors.Cotensor
-import Nominal.Constructors.CotensorMap
-import Nominal.Constructors.Discrete
-import Nominal.Constructors.Function
-import Nominal.Constructors.InternalLinearMap
-import Nominal.Constructors.InternalPi
-import Nominal.Constructors.Junk
-import Nominal.Constructors.Labelled
-import Nominal.Constructors.List
-import Nominal.Constructors.Option
-import Nominal.Constructors.Pullback
-import Nominal.Constructors.Sigma
-import Nominal.Constructors.Sum
-import Nominal.Constructors.Tensor
-import Nominal.Examples.Implications
-import Nominal.Examples.InternalLinearMap
-import Nominal.Examples.Tensor
-import Nominal.Modal.Codiscrete
-import Nominal.Modal.Components
-import Nominal.Modal.Discrete
-import Nominal.Modal.Equivariant
-import Nominal.Structure.AddProdCotensor
-import Nominal.Structure.Equations
-import Nominal.Structure.Hermite
-import Nominal.Structure.SepMonoid
-import Nominal.Structure.TensorCotensor
+module -- shake: keep-all -- deprecated_module: ignore
+
+public import Nominal.Basic.Equivariant
+public import Nominal.Basic.Finperm
+public import Nominal.Basic.Fresh
+public import Nominal.Basic.HasPerm
+public import Nominal.Basic.Homogeneity
+public import Nominal.Basic.Map
+public import Nominal.Basic.Nominal
+public import Nominal.Basic.Resource
+public import Nominal.Basic.Restrict
+public import Nominal.Basic.Support
+public import Nominal.Basic.Supports
+public import Nominal.Category.CartesianMonoidal
+public import Nominal.Category.Equations
+public import Nominal.Category.FinBij
+public import Nominal.Category.Graded
+public import Nominal.Category.Junk
+public import Nominal.Category.Lafont
+public import Nominal.Category.Limits
+public import Nominal.Category.LinearlyDistributive
+public import Nominal.Category.Monoidal
+public import Nominal.Category.Nominal
+public import Nominal.Category.Resource
+public import Nominal.Category.Restrict
+public import Nominal.Category.Species
+public import Nominal.Category.Synonyms
+public import Nominal.Constructors.AddMap
+public import Nominal.Constructors.AddProd
+public import Nominal.Constructors.ArbitraryProd
+public import Nominal.Constructors.Cotensor
+public import Nominal.Constructors.CotensorMap
+public import Nominal.Constructors.Discrete
+public import Nominal.Constructors.Function
+public import Nominal.Constructors.InternalLinearMap
+public import Nominal.Constructors.InternalPi
+public import Nominal.Constructors.Junk
+public import Nominal.Constructors.Labelled
+public import Nominal.Constructors.List
+public import Nominal.Constructors.Option
+public import Nominal.Constructors.Pullback
+public import Nominal.Constructors.Sigma
+public import Nominal.Constructors.Sum
+public import Nominal.Constructors.Tensor
+public import Nominal.Examples.Implications
+public import Nominal.Examples.InternalLinearMap
+public import Nominal.Examples.Tensor
+public import Nominal.Modal.Codiscrete
+public import Nominal.Modal.Components
+public import Nominal.Modal.Discrete
+public import Nominal.Modal.Equivariant
+public import Nominal.Structure.AddProdCotensor
+public import Nominal.Structure.Equations
+public import Nominal.Structure.Hermite
+public import Nominal.Structure.SepMonoid
+public import Nominal.Structure.TensorCotensor

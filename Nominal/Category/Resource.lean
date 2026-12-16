@@ -2,6 +2,7 @@ module
 
 public import Nominal.Basic.Resource
 public import Nominal.Category.Nominal
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

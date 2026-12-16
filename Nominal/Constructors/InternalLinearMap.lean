@@ -1,9 +1,11 @@
 module
 
-public import Nominal.Constructors.Function
 public import Nominal.Constructors.Tensor
 public import Nominal.Modal.Equivariant
 public import Nominal.Modal.Discrete
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 @[expose]
 public section

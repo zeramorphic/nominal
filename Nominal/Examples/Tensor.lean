@@ -2,6 +2,7 @@ module
 
 public import Nominal.Basic.Homogeneity
 public import Nominal.Constructors.Tensor
+import Mathlib.Tactic.TypeStar
 
 @[expose]
 public section

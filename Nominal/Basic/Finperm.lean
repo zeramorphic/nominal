@@ -1,9 +1,12 @@
 module
 
 public import Mathlib.Algebra.Group.Basic
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Logic.Equiv.Defs
+public import Mathlib.Data.Finset.Image
+import Aesop.BuiltinRules
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.TypeStar
 
 public section
 

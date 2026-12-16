@@ -1,7 +1,7 @@
 module
 
-public import Nominal.Basic.Equivariant
 public import Nominal.Constructors.Discrete
+import Mathlib.Tactic.TypeStar
 
 public section
 

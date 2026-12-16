@@ -1,6 +1,7 @@
 module
 
 public import Nominal.Constructors.Discrete
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

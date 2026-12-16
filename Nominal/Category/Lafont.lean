@@ -3,8 +3,10 @@ module
 public import Mathlib.CategoryTheory.Monad.Adjunction
 public import Mathlib.CategoryTheory.Monad.Kleisli
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
-public import Nominal.Category.Limits
 public import Nominal.Category.Monoidal
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 @[expose]
 public section

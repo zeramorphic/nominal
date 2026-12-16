@@ -1,6 +1,10 @@
 module
 
 public import Nominal.Basic.Nominal
+public import Nominal.Basic.Map
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 public section
 

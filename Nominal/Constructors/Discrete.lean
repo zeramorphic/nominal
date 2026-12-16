@@ -2,6 +2,8 @@ module
 
 public import Nominal.Basic.Equivariant
 public import Nominal.Basic.Fresh
+public import Aesop.BuiltinRules
+import Mathlib.Tactic.TypeStar
 
 public section
 

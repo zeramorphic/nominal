@@ -1,10 +1,12 @@
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
-public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Nominal.Category.Nominal
 public import Nominal.Category.Synonyms
 public import Nominal.Constructors.ArbitraryProd
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

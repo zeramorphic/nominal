@@ -1,6 +1,10 @@
 module
 
 public import Nominal.Basic.HasPerm
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Tactic.TypeStar
 
 public section
 

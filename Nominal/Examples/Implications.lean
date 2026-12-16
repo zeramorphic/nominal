@@ -3,10 +3,10 @@ module
 public import Nominal.Basic.Restrict
 public import Nominal.Constructors.AddMap
 public import Nominal.Constructors.InternalLinearMap
-public import Nominal.Constructors.Sum
-public import Nominal.Modal.Equivariant
-public import Nominal.Modal.Discrete
-public import Nominal.Examples.Tensor
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
+import Nominal.Examples.Tensor
 
 @[expose]
 public section

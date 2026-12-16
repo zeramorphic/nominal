@@ -1,8 +1,8 @@
 module
 
-public import Nominal.Constructors.AddProd
 public import Nominal.Constructors.Tensor
 public import Nominal.Modal.Equivariant
+import Mathlib.Tactic.TypeStar
 
 @[expose]
 public section

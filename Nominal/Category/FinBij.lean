@@ -2,6 +2,10 @@ module
 
 public import Mathlib.CategoryTheory.Groupoid
 public import Nominal.Basic.Support
+import Aesop.Frontend.Attribute
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

@@ -1,6 +1,10 @@
 module
 
-public import Nominal.Constructors.Discrete
+public import Nominal.Basic.Support
+import Aesop.Frontend.Attribute
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 public section
 

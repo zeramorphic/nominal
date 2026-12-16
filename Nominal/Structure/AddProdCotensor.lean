@@ -2,6 +2,7 @@ module
 
 public import Nominal.Constructors.AddProd
 public import Nominal.Constructors.Cotensor
+import Mathlib.Tactic.TypeStar
 
 public section
 

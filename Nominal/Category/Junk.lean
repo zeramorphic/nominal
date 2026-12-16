@@ -1,10 +1,12 @@
 module
 
-public import Mathlib.CategoryTheory.Limits.Connected
 public import Mathlib.CategoryTheory.Monad.Comonadicity
 public import Nominal.Constructors.Junk
 public import Nominal.Category.Limits
 public import Nominal.Category.Monoidal
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.CategoryTheory.Limits.Connected
 
 @[expose] public section
 

@@ -1,6 +1,10 @@
 module
 
-public import Nominal.Constructors.List
+public import Nominal.Basic.Support
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
+import Nominal.Constructors.List
 
 /-!
 # Labellings of supports

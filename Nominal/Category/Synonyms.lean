@@ -1,6 +1,9 @@
 module
 
-public import Mathlib.CategoryTheory.ConcreteCategory.Forget
+public import Mathlib.CategoryTheory.Iso
+import Aesop.Main
+import Mathlib.Tactic.Finiteness.Attr
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

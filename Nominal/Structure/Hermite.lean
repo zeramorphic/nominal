@@ -1,10 +1,11 @@
 module
 
-public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Nominal.Constructors.Tensor
 public import Nominal.Constructors.Cotensor
-public import Nominal.Constructors.Sigma
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 @[expose]
 public section

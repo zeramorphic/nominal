@@ -1,6 +1,13 @@
 module
 
-public import Nominal.Basic.Map
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Union
+public import Nominal.Basic.Supports
+import Aesop.BuiltinRules
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Tactic.TypeStar
 
 public section
 

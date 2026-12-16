@@ -1,9 +1,11 @@
 module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
-public import Mathlib.CategoryTheory.Elementwise
 public import Nominal.Basic.Nominal
-public import Nominal.Category.Synonyms
+public import Nominal.Basic.Map
+import Aesop.Main
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

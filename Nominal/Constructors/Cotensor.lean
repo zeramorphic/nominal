@@ -1,10 +1,12 @@
 module
 
-public import Mathlib.Data.Finset.SymmDiff
 public import Nominal.Basic.Homogeneity
 public import Nominal.Constructors.ArbitraryProd
 public import Nominal.Constructors.Sigma
 public import Nominal.Modal.Equivariant
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 public section
 

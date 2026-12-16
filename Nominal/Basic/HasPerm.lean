@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.Data.Set.Finite.Lattice
 public import Nominal.Basic.Finperm
+import Mathlib.Tactic.TypeStar
 
 public section
 

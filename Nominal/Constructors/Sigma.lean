@@ -1,7 +1,9 @@
 module
 
-public import Nominal.Basic.Support
 public import Nominal.Constructors.Sum
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 public section
 

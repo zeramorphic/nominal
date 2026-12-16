@@ -2,6 +2,7 @@ name = "nominal"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["Nominal"]
+lintDriver = "batteries/runLinter"
 
 [leanOptions]
 autoImplicit = false

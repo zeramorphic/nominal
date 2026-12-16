@@ -1,8 +1,11 @@
 module
 
-public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Nominal.Basic.Support
 public import Nominal.Category.Nominal
+public import Mathlib.CategoryTheory.Limits.HasLimits
+import Aesop.BuiltinRules
+import Aesop.Frontend.Tactic
+import Aesop.Main
 
 @[expose] public section
 

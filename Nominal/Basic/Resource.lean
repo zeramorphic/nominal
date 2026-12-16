@@ -1,7 +1,7 @@
 module
 
 public import Nominal.Basic.Support
-public import Nominal.Constructors.Function
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

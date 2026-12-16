@@ -1,6 +1,9 @@
 module
 
 public import Nominal.Basic.Supports
+import Aesop.Frontend.Attribute
+import Aesop.Frontend.RuleExpr
+import Mathlib.Tactic.TypeStar
 
 public section
 

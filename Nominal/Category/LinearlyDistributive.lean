@@ -1,9 +1,10 @@
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Nominal.Category.Monoidal
 public import Nominal.Category.Synonyms
 public import Nominal.Structure.TensorCotensor
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

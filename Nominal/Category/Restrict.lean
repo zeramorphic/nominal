@@ -1,14 +1,14 @@
 module
 
-public import Mathlib.CategoryTheory.Adjunction.Limits
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
-public import Mathlib.CategoryTheory.Limits.Types.Colimits
-public import Mathlib.CategoryTheory.Limits.Types.Limits
-public import Mathlib.CategoryTheory.Limits.Types.Products
-public import Mathlib.CategoryTheory.PEmpty
 public import Nominal.Basic.Restrict
-public import Nominal.Category.Limits
-public import Nominal.Constructors.Discrete
+public import Mathlib.CategoryTheory.Adjunction.Basic
+public import Nominal.Category.Nominal
+import Mathlib.CategoryTheory.Adjunction.Limits
+import Mathlib.CategoryTheory.Limits.Types.Colimits
+import Mathlib.CategoryTheory.Limits.Types.Products
+import Mathlib.Data.Fintype.EquivFin
+import Nominal.Category.Limits
+import Nominal.Constructors.Discrete
 
 @[expose] public section
 

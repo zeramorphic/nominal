@@ -2,12 +2,12 @@ module
 
 public import Mathlib.CategoryTheory.Monad.EquivMon
 public import Mathlib.CategoryTheory.Monoidal.Comon_
-public import Mathlib.CategoryTheory.Monoidal.End
-public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.Data.Part
-public import Nominal.Basic.Support
 public import Nominal.Category.Monoidal
-public import Nominal.Constructors.Sum
+public import Mathlib.Data.Set.BooleanAlgebra
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

@@ -2,6 +2,9 @@ module
 
 public import Nominal.Constructors.Tensor
 public import Nominal.Constructors.Cotensor
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 public section
 

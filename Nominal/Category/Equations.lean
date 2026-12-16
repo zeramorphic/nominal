@@ -5,6 +5,9 @@ public import Nominal.Category.Graded
 public import Nominal.Category.Lafont
 public import Nominal.Category.LinearlyDistributive
 public import Nominal.Constructors.AddMap
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

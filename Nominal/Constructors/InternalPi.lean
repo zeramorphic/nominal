@@ -1,6 +1,7 @@
 module
 
 public import Nominal.Constructors.Pullback
+import Mathlib.Tactic.TypeStar
 
 public section
 

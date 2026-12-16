@@ -1,8 +1,12 @@
 module
 
 public import Mathlib.Data.Finset.Sort
-public import Mathlib.Order.Extension.Linear
 public import Nominal.Basic.Nominal
+import Aesop.BuiltinRules
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Order.Extension.Linear
+import Mathlib.Tactic.TypeStar
 
 public section
 

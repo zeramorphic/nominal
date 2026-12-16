@@ -1,7 +1,8 @@
 module
 
-public import Nominal.Basic.Homogeneity
 public import Nominal.Constructors.InternalLinearMap
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Tactic.TypeStar
 
 @[expose]
 public section
