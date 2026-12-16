@@ -166,7 +166,7 @@ theorem mk_inv_apply [DecidableEq α] (π : Perm α) (s : Finset α)
     (⟨π, s, hs⟩ : Finperm α)⁻¹ a = π.symm a := by
   rfl
 
-/-- Copy of a `Finperm` with a new `toFun` equal to the old one.
+/-- Copy of a {lean}`Finperm` with a new {lit}`toFun` equal to the old one.
 Useful to fix definitional equalities. -/
 protected def copy (π : Finperm α) (f g : α → α)
     (h₁ : f = π) (h₂ : g = π.invFun) : Finperm α where

@@ -11,6 +11,10 @@ import Mathlib.Tactic.TypeStar
 
 public section
 
+/-!
+# Nominal sets
+-/
+
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*}
 
 open Finperm

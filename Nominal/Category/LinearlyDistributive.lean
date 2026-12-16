@@ -79,9 +79,9 @@ def cotensor (𝒞 : Type*) [Category 𝒞] [MonoidalCategory (Cot 𝒞)] :
 A *linearly distributive* category is one that admits two monoidal structures with a
 distribution between them. They are used to model full intuitionistic linear logic.
 
-We use a symmetric version of the definition from Cockett and Seely's 1997 paper
-"Weakly distributive categories". Concretely, we only write the equations for `δ_L^L`,
-and derive the others.
+We use a symmetric version of the definition from
+{cite "cockett1997"}[Cockett and Seely, _Weakly distributive categories_].
+Concretely, we only write the equations for `δ_L^L`, and derive the others.
 -/
 class LinearlyDistributive (𝒞 : Type*)
     [Category 𝒞] [MonoidalCategory 𝒞] [MonoidalCategory (Cot 𝒞)]

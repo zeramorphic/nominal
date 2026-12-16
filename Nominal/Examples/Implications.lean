@@ -11,6 +11,10 @@ import Nominal.Examples.Tensor
 @[expose]
 public section
 
+/-!
+# Implications
+-/
+
 namespace Examples
 
 universe u
@@ -83,7 +87,7 @@ theorem nontrivialEmbedding (h₁ : Nontrivial α) (h₂ : Subsingleton β) : Is
   obtain ⟨x, y, hxy⟩ := h₁.exists_pair_ne
   exact f.injective.ne hxy (h₂.elim (f x) (f y))
 
-/--
+/-!
 ## Results
 -/
 

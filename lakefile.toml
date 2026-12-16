@@ -9,6 +9,7 @@ autoImplicit = false
 relaxedAutoImplicit = false
 pp.proofs.withType = false
 pp.unicode.fun = true
+doc.verso = true
 
 [[require]]
 name = "mathlib"
