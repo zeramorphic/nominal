@@ -41,9 +41,6 @@ jobs:
           auto-config: false
           use-github-cache: false
 
-      - name: Get Mathlib cache
-        run: lake exe cache get
-
       - name: Build project
         run: lake build
 
