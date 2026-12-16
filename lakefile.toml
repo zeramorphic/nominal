@@ -3,6 +3,7 @@ version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["Nominal"]
 lintDriver = "batteries/runLinter"
+builtinLint = true
 
 [leanOptions]
 autoImplicit = false
@@ -10,6 +11,10 @@ relaxedAutoImplicit = false
 pp.proofs.withType = false
 pp.unicode.fun = true
 doc.verso = true
+
+linter.mathlibStandardSet = true
+linter.style.lambdaSyntax = false
+linter.style.header = false
 
 [[require]]
 name = "mathlib"

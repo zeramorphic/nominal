@@ -8,11 +8,31 @@ import Aesop.Main
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.TypeStar
 
+/-!
+# Finite permutations
+
+This file introduces {lit}`Finperm α`, the type of finite permutations on a given type {lit}`α`.
+A permutation $`π` is called _finite_ if the set of points not fixed by $`π` is finite.
+
+When introducing nominal sets, we usually fix {lit}`α = 𝔸`, an infinite decidable type of
+_atomic names_ or _atomic resources_.
+
+## Implementation details
+
+We keep hold of the finite set of points not fixed by a given permutation $`π`, because
+this data is very useful for performing computations.
+-/
+
 public section
 
 open Equiv
 
+/--
+A finite permutation of {lean}`α`.
+A permutation $`π` is called _finite_ if the set of points not fixed by $`π` is finite.
+-/
 structure Finperm (α : Type*) extends Perm α where
+  /-- The collection of points not fixed by this permutation. -/
   support : Finset α
   mem_support_iff' : ∀ a, a ∈ support ↔ toFun a ≠ a
 
@@ -58,6 +78,8 @@ example (π : Finperm α) :
     π.toEquiv.symm = π.symm :=
   rfl
 
+/-- An alternative constructor for {lean}`Finperm` that doesn't require knowing the
+exact finite subset of {lean}`α` that {lean}`π` fixes. -/
 def ofSubset [DecidableEq α] (π : Perm α) (s : Finset α) (hs : ∀ a, π a ≠ a → a ∈ s) :
     Finperm α where
   support := s.filter (λ a ↦ π a ≠ a)
@@ -69,12 +91,14 @@ theorem ofSubset_support_subset [DecidableEq α]
     (ofSubset π s hs).support ⊆ s :=
   Finset.filter_subset _ _
 
+/-- The identity permutation is finite, since it fixes all points. -/
 @[expose]
 protected def refl (α : Type*) : Finperm α where
   support := ∅
   mem_support_iff' := by simp
   __ := Equiv.refl α
 
+/-- Reversing a permutation preserves finiteness. -/
 @[expose]
 protected def symm (π : Finperm α) : Finperm α where
   support := π.support
@@ -83,10 +107,14 @@ protected def symm (π : Finperm α) : Finperm α where
     simp [symm_apply_eq, ne_comm]
   __ := π.toEquiv.symm
 
+/-- The composition of two finite permutations is finite.
+Note that the support of {lean}`π₁.trans π₂` is a _subset_ of the supports of
+{lean}`π₁` and {lean}`π₂`, not equal in general. -/
 @[expose]
 protected def trans [DecidableEq α] (π₁ π₂ : Finperm α) : Finperm α :=
   ofSubset (π₁.toEquiv.trans π₂) (π₁.support ∪ π₂.support) (by
-    simp [mem_support_iff]
+    simp only [trans_apply, toEquiv_apply, EquivLike.coe_coe, ne_eq, Finset.mem_union,
+      mem_support_iff]
     intro a
     contrapose!
     rintro ⟨ha₁, ha₂⟩
@@ -130,7 +158,8 @@ theorem one_support [DecidableEq α] :
 theorem mul_support_subset [DecidableEq α] (π₁ π₂ : Finperm α) :
     (π₁ * π₂).support ⊆ π₁.support ∪ π₂.support := by
   apply ofSubset_support_subset.trans (subset_of_eq (Finset.union_comm _ _))
-  simp [mem_support_iff]
+  simp only [trans_apply, toEquiv_apply, EquivLike.coe_coe, ne_eq, Finset.mem_union,
+    mem_support_iff]
   intro a
   contrapose!
   rintro ⟨ha₁, ha₂⟩
@@ -183,6 +212,8 @@ theorem coe_copy (π : Finperm α) (f g : α → α)
     (π.copy f g h₁ h₂ : α → α) = f := by
   rfl
 
+/-- The transposition that swaps {lean}`a` with {lean}`b`.
+If {lean}`a = b`, this is the identity permutation. -/
 def swap [DecidableEq α] (a b : α) : Finperm α where
   support := if a = b then ∅ else {a, b}
   mem_support_iff' := by aesop (add norm Equiv.swap_apply_def)
@@ -253,10 +284,19 @@ theorem swap_pair [DecidableEq α] (a b c : α) (h₁ : a ≠ b) (h₂ : b ≠ c
     swap b c * swap a c = swap a c * swap a b := by
   rw [swap_triple a b c h₁ h₂, ← mul_assoc, ← mul_assoc, swap_swap, one_mul]
 
+/--
+We are about to show that every finite permutation can be described as a composite
+of transpositions. This is a gadget that lets us prove this.
+
+Concretely, assuming {lean}`a ∈ π.support`,
+{lean}`π.remove a` is a finite permutation that satisfies
+{lean}`π = π.remove a * swap a (π⁻¹ a)` and {lean}`(π.remove a).support ⊂ π.support`.
+Thus, {lean}`π` decomposes as the composite of a transposition ({lean}`swap a (π⁻¹ a)`)
+and a new permutation {lean}`π.remove a` whose support is smaller than that of {lean}`π`. -/
 def remove [DecidableEq α] (π : Finperm α) (a : α) : Finperm α :=
   ofSubset (π * swap a (π⁻¹ a)) π.support (by
     intro b hb
-    simp [swap_apply_def] at hb
+    simp only [EquivLike.coe_coe, coe_mul, Function.comp_apply, swap_apply_def, ne_eq] at hb
     rw [mem_support_iff]
     contrapose hb
     split_ifs with h₁ h₂
@@ -290,6 +330,14 @@ theorem remove_support_ssubset [DecidableEq α] (π : Finperm α)
   rw [Finset.not_subset]
   exact ⟨a, ha, π.notMem_remove_support a⟩
 
+/--
+An induction principle for finite permutations that exploits the fact that every
+finite permutation is a composite of transpositions.
+
+To prove some property {lean}`p` holds for all finite permutations, it suffices to
+show it for the identity permutation, and that it is preserved by precomposition
+by a transposition.
+-/
 @[elab_as_elim]
 theorem swap_induction_right [DecidableEq α] (p : Finperm α → Prop)
     (one : p 1) (swap : ∀ π a b, a ∉ π.support → a ≠ b → p π → p (π * swap a b)) :
@@ -314,6 +362,14 @@ theorem swap_induction_right [DecidableEq α] (p : Finperm α → Prop)
         (remove ⟨π, insert a s, hs⟩ a)
         (mem_support_iff _)
 
+/--
+An induction principle for finite permutations that exploits the fact that every
+finite permutation is a composite of transpositions.
+
+To prove some property {lean}`p` holds for all finite permutations, it suffices to
+show it for the identity permutation, and that it is preserved by postcomposition
+by a transposition.
+-/
 @[elab_as_elim]
 theorem swap_induction_left [DecidableEq α] (p : Finperm α → Prop)
     (one : p 1) (swap : ∀ π a b, a ∉ π.support → a ≠ b → p π → p (swap a b * π)) :
@@ -325,6 +381,8 @@ theorem swap_induction_left [DecidableEq α] (p : Finperm α → Prop)
   · aesop
   · aesop
 
+/-- The restriction of a finite permutation to a subtype, assuming that
+the points moved by {lean}`π` are all in that subtype. -/
 def subtype (π : Finperm α) (p : α → Prop) (hp : ∀ x ∈ π.support, p x) :
     Finperm {x : α // p x} where
   toFun x := ⟨π x.val, by
@@ -354,6 +412,7 @@ def subtype (π : Finperm α) (p : α → Prop) (hp : ∀ x ∈ π.support, p x)
     · rintro ha'
       exact ⟨a, ha', rfl⟩
 
+/-- Extend a finite permutation from a subtype to a supertype. -/
 def unsubtype {p : α → Prop} (π : Finperm {x : α // p x}) [DecidablePred p] :
     Finperm α where
   toFun x := if h : p x then π ⟨x, h⟩ else x
@@ -383,11 +442,18 @@ def unsubtype {p : α → Prop} (π : Finperm {x : α // p x}) [DecidablePred p]
       exact h
     · aesop
 
-theorem unsubtype_1 (p : α → Prop) [DecidablePred p] :
+theorem unsubtype_refl (p : α → Prop) [DecidablePred p] :
     unsubtype (Finperm.refl {x : α // p x}) = Finperm.refl _ := by
   ext
   simp [Finperm.refl, Finperm.unsubtype]
 
+/--
+An induction principle for finite permutations that exploits the fact that every
+finite permutation that fixes a set {lean}`s` pointwise is a composite of transpositions
+that themselves fix {lean}`s` pointwise.
+
+This is a similar principle to {name}`swap_induction_right` (and is in fact a corollary of it).
+-/
 @[elab_as_elim]
 theorem swap_induction_outside [DecidableEq α] (s : Finset α) (p : Finperm α → Prop)
     (one : p 1) (swap : ∀ π, ∀ a ∉ s, ∀ b ∉ s, p π → p (π * swap a b)) :
@@ -403,7 +469,7 @@ theorem swap_induction_outside [DecidableEq α] (s : Finset α) (p : Finperm α 
     simp only [mem_support_iff, ne_eq, Finset.forall_mem_not_eq] at hπ
     grind
   · convert one
-    exact unsubtype_1 _
+    exact unsubtype_refl _
   · intro ρ a b ha hb hρ
     convert swap ρ.unsubtype a a.prop b b.prop hρ
     ext c
@@ -446,107 +512,6 @@ theorem mul_swap [DecidableEq α] (π : Finperm α) (a b : α) :
 theorem swap_mul [DecidableEq α] (π : Finperm α) (a b : α) :
     swap a b * π = π * swap (π⁻¹ a) (π⁻¹ b) := by
   rw [mul_swap, apply_inv_self, apply_inv_self]
-
-def toPerm [DecidableEq α] (π : Finperm α) (s t : Finset α)
-    (h : s.image π = t) :
-    s ≃ t where
-  toFun x := ⟨π x, h ▸ Finset.mem_image_of_mem π x.prop⟩
-  invFun x := ⟨π⁻¹ x, by
-    obtain ⟨y, hy⟩ := Finset.mem_image.mp (by simpa only [← h] using x.prop)
-    rw [eq_comm, ← inv_apply_eq_iff_eq] at hy
-    exact hy.2 ▸ hy.1⟩
-  left_inv a := Subtype.val_injective (inv_apply_self π a)
-  right_inv a := Subtype.val_injective (apply_inv_self π a)
-
-@[simp]
-theorem toPerm_apply [DecidableEq α] {π : Finperm α} {s t : Finset α}
-    (h : s.image π = t) (a : s) :
-    π.toPerm s t h a = π a := by
-  rfl
-
-/-!
-# Multiple swaps
--/
-
-def swapsFun [DecidableEq α] {s t : Finset α} (π : s ≃ t) (a : α) : α :=
-  if h : a ∈ s then
-    π ⟨a, h⟩
-  else if h : a ∈ t then
-    π.symm ⟨a, h⟩
-  else
-    a
-
-theorem swapsFun_involutive [DecidableEq α] {s t : Finset α} (hst : Disjoint s t) (π : s ≃ t) :
-    Function.Involutive (swapsFun π) := by
-  intro a
-  unfold swapsFun
-  rw [Finset.disjoint_iff_ne] at hst
-  by_cases hs : a ∈ s
-  · simp only [hs, ↓reduceDIte, Finset.coe_mem, Subtype.coe_eta, symm_apply_apply,
-      dite_eq_right_iff]
-    intro h
-    cases hst _ h _ (π ⟨a, hs⟩).prop rfl
-  by_cases ht : a ∈ t
-  · simp only [hs, ↓reduceDIte, ht, Finset.coe_mem, Subtype.coe_eta, apply_symm_apply]
-  · simp only [hs, ↓reduceDIte, ht]
-
-def swaps [DecidableEq α] {s t : Finset α} (hst : Disjoint s t) (π : s ≃ t) : Finperm α where
-  toFun := swapsFun π
-  invFun := swapsFun π
-  left_inv := swapsFun_involutive hst π
-  right_inv := swapsFun_involutive hst π
-  support := s ∪ t
-  mem_support_iff' := by
-    intro a
-    rw [Finset.disjoint_iff_ne] at hst
-    simp only [Finset.mem_union, swapsFun, ne_eq]
-    split_ifs with h₁ h₂
-    · simp only [h₁, true_or, true_iff]
-      intro h
-      have := (π ⟨a, h₁⟩).prop
-      rw [h] at this
-      exact hst a h₁ a this rfl
-    · simp only [h₁, h₂, or_true, true_iff]
-      intro h
-      have := (π.symm ⟨a, h₂⟩).prop
-      rw [h] at this
-      contradiction
-    · tauto
-
-@[simp]
-theorem swaps_inv [DecidableEq α] {s t : Finset α} (hst : Disjoint s t) (π : s ≃ t) :
-    (swaps hst π)⁻¹ = swaps hst π := by
-  rfl
-
-@[simp]
-theorem swaps_support [DecidableEq α] {s t : Finset α} (hst : Disjoint s t) (π : s ≃ t) :
-    (swaps hst π).support = s ∪ t := by
-  rfl
-
-@[simp]
-theorem swaps_swaps [DecidableEq α] {s t : Finset α} (hst : Disjoint s t) (π : s ≃ t) :
-    swaps hst π * swaps hst π = 1 := by
-  rw [mul_eq_one_iff_eq_inv]
-  rfl
-
-theorem swaps_eq_of_mem₁ [DecidableEq α] {s t : Finset α} {hst : Disjoint s t} {π : s ≃ t}
-    (a : α) (ha : a ∈ s) :
-    swaps hst π a = π ⟨a, ha⟩ := by
-  change swapsFun _ _ = _
-  simp [swapsFun, ha]
-
-theorem swaps_eq_of_mem₂ [DecidableEq α] {s t : Finset α} {hst : Disjoint s t} {π : s ≃ t}
-    (a : α) (ha : a ∈ t) :
-    swaps hst π a = π.symm ⟨a, ha⟩ := by
-  rw [Finset.disjoint_iff_ne] at hst
-  change swapsFun _ _ = _
-  simp [swapsFun, ha, show a ∉ s from λ ht ↦ hst a ht a ha rfl]
-
-theorem swaps_eq_of_notMem [DecidableEq α] {s t : Finset α} {hst : Disjoint s t} {π : s ≃ t}
-    (a : α) (has : a ∉ s) (hat : a ∉ t) :
-    swaps hst π a = a := by
-  change swapsFun _ _ = _
-  simp [swapsFun, has, hat]
 
 @[simp]
 theorem Embedding.mk_apply {s t : Type*} (f : s → t) (h x) :
