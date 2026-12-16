@@ -23,10 +23,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Build Lean
+      - name: Cache root .lake
+        uses: actions/cache@v6
+        with:
+          path: .lake
+          key: ${{ runner.os }}-root-lake
+
+      - name: Cache docs .lake
+        uses: actions/cache@v6
+        with:
+          path: docbuild/.lake
+          key: ${{ runner.os }}-docbuild-lake
+
+      - name: Install Lean
         uses: leanprover/lean-action@v1
         with:
-          lint: false
+          auto-config: false
+          use-github-cache: false
+
+      - name: Get Mathlib cache
+        run: lake exe cache get
+
+      - name: Build project
+        run: lake build
 
       - name: Check Nominal.lean
         run: lake exe mk_all
@@ -47,10 +66,10 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        id: github-pages
+        uses: actions/upload-pages-artifact@v5
         with:
           path: 'docbuild/.lake/build/doc'
 
       - name: Deploy to GitHub Pages
-        id: deployment
         uses: actions/deploy-pages@v5
