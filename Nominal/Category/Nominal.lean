@@ -77,29 +77,29 @@ instance {X : NominalCat 𝔸} : Nominal 𝔸 ((forget (NominalCat 𝔸)).obj X)
 instance {X : LinearCat 𝔸} : Nominal 𝔸 ((forget (LinearCat 𝔸)).obj X) :=
   X.str
 
-/-- Turn a morphism in `NominalCat` back into an `EquivariantMap`. -/
+/-- Turn a morphism in {lean}`NominalCat` back into an {lean}`EquivariantMap`. -/
 abbrev NominalCat.Hom.hom {X Y : NominalCat 𝔸} (f : Hom X Y) :=
   ConcreteCategory.hom (C := NominalCat 𝔸) f
 
-/-- Turn a morphism in `LinearCat` back into a `LinearMap`. -/
+/-- Turn a morphism in {lean}`LinearCat` back into a {lean}`LinearMap`. -/
 abbrev LinearCat.Hom.hom {X Y : LinearCat 𝔸} (f : Hom X Y) :=
   ConcreteCategory.hom (C := LinearCat 𝔸) f
 
-/-- Typecheck an `EquivariantMap` as a morphism in `NominalCat`. -/
+/-- Typecheck an {lean}`EquivariantMap` as a morphism in {lean}`NominalCat`. -/
 abbrev NominalCat.ofHom {X Y : Type _} [Nominal 𝔸 X] [Nominal 𝔸 Y]
     (f : X →ₑ[𝔸] Y) : of (𝔸 := 𝔸) X ⟶ of Y :=
   ConcreteCategory.ofHom (C := NominalCat 𝔸) f
 
-/-- Typecheck a `LinearMap` as a morphism in `LinearCat`. -/
+/-- Typecheck a {lean}`LinearMap` as a morphism in {lean}`LinearCat`. -/
 abbrev LinearCat.ofHom {X Y : Type _} [Nominal 𝔸 X] [Nominal 𝔸 Y]
     (f : X →ₗ[𝔸] Y) : of (𝔸 := 𝔸) X ⟶ of Y :=
   ConcreteCategory.ofHom (C := LinearCat 𝔸) f
 
-/-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
+/-- Use the {name}`ConcreteCategory.hom` projection for {attr}`@[simps]` lemmas. -/
 def NominalCat.Hom.Simps.hom (α β : NominalCat 𝔸) (f : Hom α β) :=
   f.hom
 
-/-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
+/-- Use the {name}`ConcreteCategory.hom` projection for {attr}`@[simps]` lemmas. -/
 def LinearCat.Hom.Simps.hom (α β : LinearCat 𝔸) (f : Hom α β) :=
   f.hom
 
@@ -107,7 +107,8 @@ initialize_simps_projections NominalCat.Hom (hom' → hom)
 initialize_simps_projections LinearCat.Hom (hom' → hom)
 
 /-!
-The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
+The results below duplicate the {lean}`ConcreteCategory` simp lemmas,
+but we can keep them for {tactic}`dsimp`.
 -/
 
 @[simp]

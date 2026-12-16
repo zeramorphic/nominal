@@ -81,7 +81,7 @@ distribution between them. They are used to model full intuitionistic linear log
 
 We use a symmetric version of the definition from
 {cite "cockett1997"}[Cockett and Seely, _Weakly distributive categories_].
-Concretely, we only write the equations for `δ_L^L`, and derive the others.
+Concretely, we only write the equations for $`δ_L^L`, and derive the others.
 -/
 class LinearlyDistributive (𝒞 : Type*)
     [Category 𝒞] [MonoidalCategory 𝒞] [MonoidalCategory (Cot 𝒞)]

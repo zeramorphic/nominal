@@ -11,8 +11,8 @@ public section
 # Codiscrete nominal sets
 
 In this file, we define the right adjoint to the equivariant modality in the category
-of nominal sets and linear functions. For each type `α`, this defines a type `Codiscrete 𝔸 α`
-such that
+of nominal sets and linear functions. For each type {lit}`α`, this defines a type
+{lit}`Codiscrete 𝔸 α` such that
 ```
 Type(Eqv 𝔸 α, β) ≅ Nom_=(α, Codiscrete 𝔸 α)
 ```
@@ -174,7 +174,7 @@ theorem Codiscrete.unlift_lift [Infinite 𝔸] [Nominal 𝔸 α]
     unlift (lift f) x = f x := by
   rw [unlift, eqv_map_lift_apply, unwrap.eq_def]
 
-/-- Note: this only works when `f` is linear!
+/-- Note: this only works when {lean}`f` is linear!
 For this reason, the codiscrete adjunction is only valid for the category of nominal sets
 and linear maps, not equivariant maps. -/
 @[simp]

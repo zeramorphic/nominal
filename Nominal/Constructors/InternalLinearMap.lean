@@ -13,15 +13,15 @@ public section
 /-!
 # Internal linear maps
 
-In this file, we define the nominal set that internalises `α →ₗ[𝔸] β` in the category
+In this file, we define the nominal set that internalises {lit}`α →ₗ[𝔸] β` in the category
 of nominal sets and linear maps.
 -/
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Type*}
 
-/-- The type of internal linear maps from `α` to `β`.
-This is always a nominal set, even when `α` and `β` are not. Therefore, we use a somewhat
-convoluted definition to ensure that this is always well-defined. -/
+/-- The type of internal linear maps from {lean}`α` to {lean}`β`.
+This is always a nominal set, even when {lean}`α` and {lean}`β` are not.
+Therefore, we use a somewhat convoluted definition to ensure that this is always well-defined. -/
 structure InternalLinearMap (𝔸 : Type*) [DecidableEq 𝔸]
     (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] where
   supp' : Finset 𝔸
@@ -157,7 +157,7 @@ theorem InternalLinearMap.map_perm_aux' [MulPerm 𝔸 α] [MulPerm 𝔸 β] {f :
   intro a ha
   conv_lhs => rw [← hπ a ha, Finperm.inv_apply_self]
 
-/-- The same as `map_perm`, but with a different hypothesis to prove. -/
+/-- The same as {name}`map_perm`, but with a different hypothesis to prove. -/
 theorem InternalLinearMap.map_perm_rev [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f : α →ᵢₗ[𝔸] β) (x : α)
     (π : Finperm 𝔸) (hπ : ∀ a ∈ supp f, π a = a)
     (hx : x #[𝔸] f) :
@@ -170,7 +170,7 @@ theorem InternalLinearMap.perm_map [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f : α �
     (π ⬝ f) x hx = π ⬝ f (π⁻¹ ⬝ x) (Fresh.perm_right_iff.mp hx) :=
   rfl
 
-/-- `f` is effectively a linear map, but we can't say this externally.
+/-- {lean}`f` is effectively a linear map, but we can't say this externally.
 This is the next best statement. -/
 theorem InternalLinearMap.supports_of_map_supports [MulPerm 𝔸 α] [MulPerm 𝔸 β] (f : α →ᵢₗ[𝔸] β)
     (x : α) (hx : x #[𝔸] f) (s : Finset 𝔸) :
@@ -192,7 +192,8 @@ theorem InternalLinearMap.supports_apply [MulPerm 𝔸 α] [MulPerm 𝔸 β] {f 
     exact hπ a (supp_subset f hsf ha)
 
 /-- The main way to use the support conditions in this definition:
-the support of `f x` is equal to the (disjoint) sum of the supports of `f` and `x`. -/
+the support of {lean}`f x` is equal to the (disjoint) sum of the supports of
+{lean}`f` and {lean}`x`. -/
 @[simp]
 theorem InternalLinearMap.supp_apply_eq [Nominal 𝔸 α] [Nominal 𝔸 β]
     (f : α →ᵢₗ[𝔸] β) (x : α) (hx : x #[𝔸] f) :

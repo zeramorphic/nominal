@@ -11,8 +11,8 @@ public import Nominal.Constructors.AddProd
 /-!
 # Monoidal category structure
 
-In this file, we prove the symmetric monoidal structure on `NominalCat` and `LinearCat`.
-We additionally prove the closed structure on `LinearCat`.
+In this file, we prove the symmetric monoidal structure on {lean}`NominalCat` and
+{lean}`LinearCat`. We additionally prove the closed structure on {lean}`LinearCat`.
 -/
 
 open CategoryTheory MonoidalCategory

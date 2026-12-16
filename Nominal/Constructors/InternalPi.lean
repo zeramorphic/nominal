@@ -6,7 +6,7 @@ import Mathlib.Tactic.TypeStar
 public section
 
 /-!
-# Internal `Π` types
+# Internal {kw (of := PiNotation.piNotation)}`Π` types
 
 In this file, we describe the right adjoint to the base change functor.
 -/

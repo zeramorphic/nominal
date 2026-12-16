@@ -7,7 +7,7 @@ import Mathlib.Tactic.TypeStar
 public section
 
 /-!
-# `&`-`⅋` distribution laws
+# {lit}`&`-{lit}`⅋` distribution laws
 -/
 
 variable {𝔸 : Type*} [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : Type*}

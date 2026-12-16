@@ -9,7 +9,7 @@ import Mathlib.Tactic.TypeStar
 public section
 
 /-!
-# `⊗`-`⅋` distribution laws
+# `⊗`-{lit}`⅋` distribution laws
 -/
 
 variable {𝔸 : Type*}
@@ -325,7 +325,7 @@ theorem linearDistrib_injective [CInfinite 𝔸] [LinearOrder 𝔸] {α β γ : 
 /-- The canonical "mixor" map `α ⊗ β → α ⅋ β`,
 c.f. [the nLab](https://ncatlab.org/nlab/show/linearly+distributive+category).
 It is easy to see that this is not always an isomorphism: for instance, take `α = β = 𝔸`.
-As a consequence, `linearDistrib` is not always an isomorphism. -/
+As a consequence, {name}`linearDistrib` is not always an isomorphism. -/
 def mixor [CInfinite 𝔸] [LinearOrder 𝔸] {α β : Type*}
     [Nominal 𝔸 α] [Nominal 𝔸 β] : α ⊗[𝔸] β →ₗ[𝔸] α ⅋[𝔸] β :=
   LinearMap.trans (Tensor.secondₗ Cotensor.leftUnit.symm)

@@ -19,7 +19,7 @@ def TensorPower'.{u} (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸] (α : Typ
     letI := (TensorPower' 𝔸 α n).2
     ⟨(TensorPower' 𝔸 α n).1 ⊗[𝔸] α, inferInstance⟩
 
-/-- The `n`th tensor-power of a nominal set `α`. -/
+/-- The {lean}`n`th tensor-power of a nominal set {lean}`α`. -/
 abbrev TensorPower.{u} (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     (α : Type u) [Nominal 𝔸 α] (n : ℕ) : Type u :=
   (TensorPower' 𝔸 α n).1
@@ -36,7 +36,7 @@ def CotensorPower'.{u} (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸] (α : T
     letI := (CotensorPower' 𝔸 α n).2
     ⟨(CotensorPower' 𝔸 α n).1 ⅋[𝔸] α, inferInstance⟩
 
-/-- The `n`th cotensor-power of a nominal set `α`. -/
+/-- The {lean}`n`th cotensor-power of a nominal set {lean}`α`. -/
 abbrev CotensorPower.{u} (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     (α : Type u) [Nominal 𝔸 α] (n : ℕ) : Type u :=
   (CotensorPower' 𝔸 α n).1
@@ -49,8 +49,8 @@ instance (n : ℕ) : Nominal 𝔸 (CotensorPower 𝔸 α n) :=
 namespace Hermite
 
 /-- The modified Hermite polynomial coefficients.
-Concretely, `h n k` is the coefficient of `x^k` in the
-modified Hermite polynomial of degree `n`. -/
+Concretely, {lit}`h n k` is the coefficient of {lit}`x^k` in the
+modified Hermite polynomial of degree {lit}`n`. -/
 def h : ℕ → ℕ → ℕ
   | 0, 0 => 1
   | 0, _ => 0

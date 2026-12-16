@@ -11,7 +11,8 @@ public section
 # Discrete nominal sets
 
 In this file, we define the nominal set structure on discrete types,
-including particular useful types such as `PUnit`, `PEmpty`, `ℕ`, and `Prop`.
+including particular useful types such as {lean}`PUnit`, {lean}`PEmpty`,
+{lean}`ℕ`, and {lean}`Prop`.
 -/
 
 variable {𝔸 : Type*} [DecidableEq 𝔸]

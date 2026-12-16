@@ -10,7 +10,7 @@ import Aesop.Main
 @[expose] public section
 
 /-!
-# Limits and colimits in `Nom_=`
+# Limits and colimits in $`\mathbf{Nom}` and $`\mathbf{Nom_=}`
 -/
 
 universe u u₀ v₁ v₂
@@ -21,7 +21,7 @@ variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 variable {J : Type v₁} [Category.{v₂} J]
 
 /-!
-## `Nom`
+## $`\mathbf{Nom}`
 -/
 
 section Nom
@@ -166,7 +166,7 @@ instance : Limits.HasLimits (NominalCat.{max u u₀} 𝔸) where
 end Nom
 
 /-!
-## `Nom_=`
+## $`\mathbf{Nom}_=`
 -/
 
 section NomEquals

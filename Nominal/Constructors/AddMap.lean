@@ -17,10 +17,11 @@ Its elements are called *additive maps*.
 variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {α β γ : Type*}
   [Nominal 𝔸 α] [Nominal 𝔸 β] [Nominal 𝔸 γ]
 
-/-- The type of additive maps from `α` to `β`.
-Such a map consists of a support `s`, together with an `s`-supported map from
-the `s`-supported elements of `α` to the `s`-supported elements of `β`.
-We could write this in such a way that `α` and `β` need not be nominal,
+/-- The type of additive maps from {lean}`α` to {lean}`β`.
+Such a map consists of a support {given (type := "Finset 𝔸")}`s`,
+together with an {lean}`s`-supported map from the {lean}`s`-supported elements of {lean}`α`
+to the {lean}`s`-supported elements of {lean}`β`.
+We could write this in such a way that {lean}`α` and {lean}`β` need not be nominal,
 but it's more of a hassle to do so. -/
 structure AddMap (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] where

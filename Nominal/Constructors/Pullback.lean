@@ -83,8 +83,8 @@ theorem Pullback.supportsₑ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 �
   · simp [h₁ π hπ]
   · simp [h₂ π hπ]
 
-/-- If `g` is linear, `fst` is linear.
-Note that it's `g` not `f` we're making the assumption on! -/
+/-- If {lean}`g` is linear, {name}`fst` is linear.
+Note that it's {lean}`g` not {lean}`f` we're making the assumption on! -/
 @[expose]
 def Pullback.fstₗ [MulPerm 𝔸 α] [MulPerm 𝔸 β] [MulPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α γ] [LinearClass G 𝔸 β γ]

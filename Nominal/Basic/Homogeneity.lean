@@ -10,22 +10,23 @@ import Mathlib.Tactic.TypeStar
 
 public section
 
+variable {𝔸 : Type*} [LinearOrder 𝔸]
+
 /-!
 # Homogeneity
 
 In this file, we prove various forms of the *homogeneity lemma*. Broadly speaking, this
 lemma allows us to extend a given finite description of a permutation into a full
-`Finperm 𝔸`. For example, we can produce a finite permutation extending a given bijection
-`s ≃ t` of finite sets of atoms, and we can produce a finite permutation that maps
-a given finite set `s` outside another given set `t`.
+{lean}`Finperm 𝔸`. For example, we can produce a finite permutation extending a given bijection
+{lit}`s ≃ t` of finite sets of atoms, and we can produce a finite permutation that maps
+a given finite set {lit}`s` outside another given set {lit}`t`.
 
-For good computational behaviour, we assume at various points that `𝔸` is linearly ordered
+For good computational behaviour, we assume at various points that {lean}`𝔸` is linearly ordered
 or is constructively infinite.
 -/
 
-variable {𝔸 : Type*} [LinearOrder 𝔸]
-
-/-- Like `Finset.equivFin` but computable, making use of a designated linear order on `𝔸`. -/
+/-- Like {lean}`Finset.equivFin` but computable, making use of a designated
+linear order on {lean}`𝔸`. -/
 def Finset.computeEquivFin (s : Finset 𝔸) :
     (s : Finset 𝔸) ≃ Fin s.card where
   toFun x := {
@@ -78,8 +79,8 @@ theorem Finperm.ofEquivMap_symm {s t : Finset 𝔸} (e : s ≃ t) (a : 𝔸) :
     simp only [this.2, ↓reduceDIte, this.1, ↓reduceIte, diffEquiv_symm]
   · simp only [hs, ht, ↓reduceDIte]
 
-/-- *The homogeneity lemma*: there is a `Finperm 𝔸` extending any given equivalence
-of finite sets `s ≃ t`, acting as the identity outside `s ∪ t` -/
+/-- *The homogeneity lemma*: there is a {lean}`Finperm 𝔸` extending any given equivalence
+of finite sets {lean}`s ≃ t`, acting as the identity outside {lean}`s ∪ t` -/
 def Finperm.ofEquiv {s t : Finset 𝔸} (e : s ≃ t) : Finperm 𝔸 where
   toFun := ofEquivMap e
   invFun := ofEquivMap e.symm
@@ -136,8 +137,8 @@ def Function.Embedding.toEquivRangeFinset {s t : Finset 𝔸} (f : s ↪ t) :
     simp only [Subtype.mk.injEq]
     apply s.attach.choose_property (λ y ↦ (f y : 𝔸) = x)
 
-/-- *The homogeneity lemma*: there is a `Finperm 𝔸` extending any given embedding
-of finite sets `s ↪ t`, acting as the identity outside `s ∪ t` -/
+/-- *The homogeneity lemma*: there is a {lean}`Finperm 𝔸` extending any given embedding
+of finite sets {lean}`s ↪ t`, acting as the identity outside {lean}`s ∪ t` -/
 def Finperm.ofInj {s t : Finset 𝔸} (f : s ↪ t) : Finperm 𝔸 :=
   Finperm.ofEquiv f.toEquivRangeFinset
 
@@ -291,7 +292,7 @@ instance : Infinite 𝔸 where
     have := CInfinite.getNotMem_notMem (𝔸 := 𝔸) Finset.univ
     simp at this
 
-/-- Given a set `s`, generate a stream of distinct elements, disjoint from `s`. -/
+/-- Given a set {lean}`s`, generate a stream of distinct elements, disjoint from {lean}`s`. -/
 def CInfinite.stream (s : Finset 𝔸) (n : ℕ) : 𝔸 :=
   getNotMem (s ∪ (Finset.range n).attach.image
     (λ k ↦ have := Finset.mem_range.mp k.prop; stream s k.val))
@@ -316,7 +317,8 @@ theorem CInfinite.stream_injective (s : Finset 𝔸) :
   conv_rhs at h => rw [stream]
   cases this.2 n₁ hn h
 
-/-- Given sets `s` and `t`, create a new set of the same size as `s`, but disjoint from `t`. -/
+/-- Given sets {lean}`s` and {lean}`t`,
+create a new set of the same size as {lean}`s`, but disjoint from {lean}`t`. -/
 def CInfinite.freshen (s t : Finset 𝔸) : Finset 𝔸 :=
   (Finset.range s.card).map ⟨stream t, stream_injective t⟩
 
@@ -333,8 +335,9 @@ theorem CInfinite.freshen_disjoint (s t : Finset 𝔸) :
   obtain ⟨n, hn, rfl⟩ := ha
   exact stream_notMem t n hb
 
-/-- Another useful statement of the homogeneity lemma: for any two finite sets `s, t`,
-there is a finite permutation that maps `s` outside `t`, and is the identity on `t \ s`. -/
+/-- Another useful statement of the homogeneity lemma:
+for any two finite sets {lean}`s` and {lean}`t`, there is a finite permutation
+that maps {lean}`s` outside {lean}`t`, and is the identity on {lean}`t \ s`. -/
 def Finperm.freshen (s t : Finset 𝔸) : Finperm 𝔸 :=
   Finperm.ofEquiv (CInfinite.freshenEquiv s t)
 

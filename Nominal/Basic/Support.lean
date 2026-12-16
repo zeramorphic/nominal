@@ -110,7 +110,8 @@ theorem supp_subset [Infinite 𝔸] [Nominal 𝔸 α] (x : α) {t : Finset 𝔸}
     supp x ⊆ t :=
   (Nominal.finsupp x).isBot ⟨t, ht⟩
 
-/-- `t` supports `x` if and only if `t` is a superset of the minimum support of `x`. -/
+/-- {lean}`t` supports {lean}`x` if and only if
+{lean}`t` is a superset of the minimum support of {lean}`x`. -/
 theorem supports_iff [Infinite 𝔸] [Nominal 𝔸 α] (x : α) {t : Finset 𝔸} :
     Supports t x ↔ supp x ⊆ t :=
   ⟨supp_subset x, (supp_supports x).mono⟩
@@ -162,7 +163,7 @@ theorem supp_apply_subset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     supp (𝔸 := 𝔸) (f x) ⊆ supp x :=
   (supp_subset (f x)) ((supp_supports (𝔸 := 𝔸) x).apply f)
 
-/-- This is not a `@[simp]` lemma because this the RHS is not always actually simpler. -/
+/-- This is not a {attr}`@[simp]` lemma because this the RHS is not always actually simpler. -/
 theorem supp_apply_eq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F) (x : α) :
     supp (𝔸 := 𝔸) (f x) = supp x :=
@@ -192,7 +193,7 @@ protected theorem Finset.supp_name_eq [Infinite 𝔸] :
   ext s : 1
   simp
 
-/-- `Finset 𝔸` is terminal in `Nom_=`. -/
+/-- {lean}`Finset 𝔸` is terminal in $`\mathbf{Nom}_=`. -/
 theorem eq_supp {α : Type*} [Infinite 𝔸] [Nominal 𝔸 α] (f : α →ₗ[𝔸] Finset 𝔸) :
     f = supp := by
   ext x : 1
@@ -233,7 +234,7 @@ theorem Supports.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearCla
   supports_of_map_supports f x s hs
 
 omit [DecidableEq 𝔸] in
-/-- This isn't a `@[simp]` lemma because it's not always wanted. -/
+/-- This isn't a {attr}`@[simp]` lemma because it's not always wanted. -/
 theorem Supports.apply_iff [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
     {x : α} (s : Finset 𝔸) :
     Supports s (f x) ↔ Supports s x :=
@@ -259,14 +260,14 @@ def Finsupp.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F
   ⟨s.toSupport.apply f,
     λ t ↦ s.isBot ⟨t.supp, supports_of_map_supports (𝔸 := 𝔸) f x t.supp t.supports⟩⟩
 
-/-- A useful lemma for building `Nominal` instances. -/
+/-- A useful lemma for building {lean}`Nominal` instances. -/
 @[expose]
 def Finsupp.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
     {x : α} (s : Finsupp 𝔸 (f x)) :
     Finsupp 𝔸 x :=
   ⟨s.toSupport.lift, λ t ↦ s.isBot (t.apply f)⟩
 
-/-- A useful lemma for building `Nominal` instances. -/
+/-- A useful lemma for building {lean}`Nominal` instances. -/
 @[expose]
 def Finsupp.liftNominal [Infinite 𝔸] [HasPerm 𝔸 α] [Nominal 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] (f : F)
     {x : α} (t : Finset 𝔸) (h : supp (f x) = t) : Finsupp 𝔸 x :=

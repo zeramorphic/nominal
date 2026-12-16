@@ -8,7 +8,7 @@ public section
 /-!
 # Equivariant modality
 
-The equivariant modality `!` focuses on the elements that have empty support.
+The equivariant modality $`!` focuses on the elements that have empty support.
 -/
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}

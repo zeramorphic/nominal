@@ -11,7 +11,7 @@ public section
 # Arbitrary product
 
 The categorical product in the category of nominal sets and equivariant maps is
-just given by the natural permutation structure on the cartesian product `α × β`.
+just given by the natural permutation structure on the cartesian product {lit}`α × β`.
 -/
 
 universe u

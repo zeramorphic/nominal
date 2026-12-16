@@ -20,7 +20,7 @@ open CategoryTheory ConcreteCategory MonoidalCategory MonoidalClosed
 
 variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 
-/-- `!(A ⊗ B) ≅ (!A) ⊗ (!B)` -/
+/-- $`!(A ⊗ B) ≅ (!{A}) ⊗ (!{B})` -/
 def LinearCat.eqvTensor :
     tensor (LinearCat 𝔸) ⋙ eqvComonad.toFunctor ≅
     Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ tensor (LinearCat 𝔸) :=
@@ -35,8 +35,8 @@ def tensorEquivAddProd (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β]
   invFun x := ⟨x.fst, x.snd, by simp⟩
   map_perm' π x := by aesop
 
-/-- `!A ⊗ !B ≅ !A & !B` -/
-def LinearCat.eqvTensor_eqvAddProd :
+/-- $`!{A} ⊗ !{B} ≅ !{A} \& !{B}` -/
+def LinearCat.eqvTensorEqvAddProd :
     Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ tensor (LinearCat 𝔸) ≅
     Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ Functor.uncurry.obj addProd :=
   NatIso.ofComponents
@@ -54,7 +54,7 @@ def AddProd.eqvEquiv (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] :
     λ π ↦ AddProd.ext _ _ (x.fst.prop π) (x.snd.prop π)⟩
   map_perm' := by aesop
 
-/-- `!(A & B) ≅ (!A) & (!B)` -/
+/-- $`!(A \& B) ≅ (!{A}) \& (!{B})` -/
 def LinearCat.eqvAddProd :
     Functor.uncurry.obj (addProd (𝔸 := 𝔸)) ⋙ eqvComonad.toFunctor ≅
     Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ Functor.uncurry.obj addProd :=
@@ -72,7 +72,7 @@ def tensorEquivCotensor (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β]
   right_inv x := by induction x with | h x y => simp
   map_perm' π x := rfl
 
-/-- `!A ⊗ !B ≅ !A ⅋ !B` -/
+/-- $`!{A} ⊗ !{B} ≅ !{A} ⅋ !{B}` -/
 def LinearCat.tensorEquivCotensor {𝔸 : Type*} [CInfinite 𝔸] [LinearOrder 𝔸] :
     Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ tensor (LinearCat 𝔸) ≅
     Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ cotensor (LinearCat 𝔸) :=
@@ -107,7 +107,7 @@ def Sum.eqvEquiv (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] :
   right_inv _ := by aesop
   map_perm' := by aesop
 
-/-- `!(A ⊕ B) ≅ !A ⊕ !B` -/
+/-- $`!(A ⊕ B) ≅ !{A} ⊕ !{B}` -/
 def LinearCat.eqvSum :
     Functor.uncurry.obj (sum (𝔸 := 𝔸)) ⋙ eqvComonad.toFunctor ≅
     Functor.prod eqvComonad.toFunctor eqvComonad.toFunctor ⋙ Functor.uncurry.obj sum :=
@@ -135,7 +135,7 @@ instance (A : (LinearCat.NonemptyDiscrete 𝔸).FullSubcategory) :
     IsDiscrete 𝔸 A.obj :=
   A.property.2
 
-/-- `(!A) ⊸ (!B) ≅ !((!A) ⊸ (!B))` -/
+/-- $`(!{A}) ⊸ (!{B}) ≅ !((!{A}) ⊸ (!{B}))` -/
 def LinearCat.internal1 :
     Functor.prod (NonemptyDiscrete 𝔸).ι.op (Discrete 𝔸).ι ⋙
       Functor.uncurry.obj (internalHom (C := LinearCat 𝔸)) ≅
@@ -146,7 +146,7 @@ def LinearCat.internal1 :
     (λ (A, B) ↦ LinearCat.mkIso (InternalLinearMap.eqvEquiv' (α := A.unop.obj) (β := B.obj)).symm)
     (by aesop)
 
-/-- `!((!A) ⊸ (!B)) ≅ Nom_=(!A, !B)` -/
+/-- $`!((!{A}) ⊸ (!{B})) ≅ \mathbf{Nom}_=(!{A}, !{B})` -/
 def LinearCat.internal2 :
     Functor.prod (NonemptyDiscrete 𝔸).ι.op (Discrete 𝔸).ι ⋙
       Functor.uncurry.obj (internalHom (C := LinearCat 𝔸)) ⋙
@@ -164,7 +164,7 @@ def LinearMap.equiv {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] [IsDiscr
   toFun f := f
   invFun f := ⟨⟨f, by aesop⟩, by aesop⟩
 
-/-- `Nom_=(!A, !B) ≅ Set(!A, !B)` -/
+/-- $`\mathbf{Nom}_=(!{A}, !{B}) ≅ \mathbf{Set}(!{A}, !{B})` -/
 def LinearCat.internal3 :
     Functor.prod (NonemptyDiscrete 𝔸).ι.op (Discrete 𝔸).ι ⋙
       Functor.hom (LinearCat 𝔸) ⋙ discrete (𝔸 := 𝔸) ≅
@@ -198,7 +198,7 @@ def LinearCat.internal4Aux {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β]
   right_inv _ := by aesop
   map_perm' := by aesop
 
-/-- `Set(!A, !B) ≅ !((!B)^(!A))` -/
+/-- $`\mathbf{Set}(!{A}, !{B}) ≅ !((!{B})^(!{A}))` -/
 def LinearCat.internal4 :
     Functor.prod
         ((NonemptyDiscrete 𝔸).ι.op ⋙ (forget (LinearCat 𝔸)).op)

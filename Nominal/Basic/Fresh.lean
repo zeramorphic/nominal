@@ -13,9 +13,9 @@ public section
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α α' β β' : Type*}
 
-/-- `x` is *fresh for* `y` when their supports are disjoint.
+/-- {lit}`x` is *fresh for* {lit}`y` when their supports are disjoint.
 We write this in a slightly convoluted way to ensure that this is defined
-even when the types `α` and `β` are not nominal. -/
+even when the types {lit}`α` and {lit}`β` are not nominal. -/
 @[expose]
 def Fresh (𝔸 : Type*) [DecidableEq 𝔸]
     [HasPerm 𝔸 α] [HasPerm 𝔸 β] (x : α) (y : β) : Prop :=

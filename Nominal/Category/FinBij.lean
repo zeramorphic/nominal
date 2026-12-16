@@ -13,9 +13,9 @@ open CategoryTheory
 
 variable {𝔸 : Type*} [DecidableEq 𝔸]
 
-/-- We want to consider bijections `s ≃ t`.
+/-- We want to consider bijections {lit}`s ≃ t`.
 But statements of this kind are not very constructive, so we instead permutations
-that map `s` to `t` bijectively, but forget precisely which permutation we used. -/
+that map {lit}`s` to {lit}`t` bijectively, but forget precisely which permutation we used. -/
 structure FinpermBij' (s t : Finset 𝔸) where
   π : Finperm 𝔸
   hπ : π ⬝ s = t

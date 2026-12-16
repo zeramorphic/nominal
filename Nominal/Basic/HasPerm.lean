@@ -9,7 +9,7 @@ variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}
 
 open Finperm
 
-/-- A typeclass for types that have a `Finperm 𝔸`-action.
+/-- A typeclass for types that have a {lean}`Finperm 𝔸`-action.
 We use a different notation `⬝` in order to avoid conflicts with `Pi.perm`. -/
 @[ext]
 class HasPerm.{u} (𝔸 : Type*) (α : Sort u) where
@@ -19,11 +19,12 @@ class HasPerm.{u} (𝔸 : Type*) (α : Sort u) where
 @[inherit_doc]
 infixr:73 " ⬝ " => HasPerm.perm
 
-/-! We do the same as Mathlib does for `⬝`: a trick to help some elaboration problems. -/
+/-! We do the same as Mathlib does for {lit}`•`: a trick to help some elaboration problems. -/
+
 @[inherit_doc HasPerm.perm]
 macro_rules | `($x ⬝ $y) => `(leftact% HasPerm.perm $x $y)
 
-/-- A typeclass for types that have a lawful `Finperm 𝔸`-action. -/
+/-- A typeclass for types that have a lawful {lean}`Finperm 𝔸`-action. -/
 @[ext]
 class MulPerm.{u} (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort u) extends HasPerm 𝔸 α where
   one_perm : ∀ x : α, (1 : Finperm 𝔸) ⬝ x = x

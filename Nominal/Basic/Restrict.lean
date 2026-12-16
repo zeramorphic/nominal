@@ -182,7 +182,7 @@ theorem CorestrictR.right_triangle
   simp
 
 /-- This has a slightly different presentation to the paper, so that we can
-compute with the support directly and use `FinpermBij` lemmas. -/
+compute with the support directly and use {name}`FinpermBij` lemmas. -/
 structure CorestrictL (s : Finset 𝔸) (α : Type*) where
   val : α
   supp' : Finset 𝔸

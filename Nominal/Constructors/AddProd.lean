@@ -12,13 +12,13 @@ public section
 # Additive product of nominal sets
 
 In this file, we define an additive product operator on nominal sets.
-This type has elements `(x, y) ∈ α × β` where `supp x = supp y`.
+This type has elements {lit}`(x, y) ∈ α × β` where {lit}`supp x = supp y`.
 -/
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ δ : Type*}
 
-/-- The additive product of nominal sets `α` and `β` consists of the
-pairs `x : α` and `y : β` where `supp x = supp y`. -/
+/-- The additive product of nominal sets {lean}`α` and {lean}`β` consists of the
+pairs {lit}`x : α` and {lit}`y : β` where {lit}`supp x = supp y`. -/
 structure AddProd (𝔸 : Type*) [DecidableEq 𝔸] (α β : Sort*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] where
   fst' : α
   snd' : β

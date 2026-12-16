@@ -9,20 +9,20 @@ import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 
-/-!
-# Linear nominal sets are presheaves on `(FinBij 𝔸)ᵒᵖ`
-
-In this file we prove an important theorem: the category of nominal sets and
-linear maps between them is equivalent to the category of presheaves on
-`(FinBij 𝔸)ᵒᵖ`, the category of finite sets of atoms and bijections.
-This is the same as the category of combinatorial species.
--/
-
 open CategoryTheory
 
 universe u u₀
 
 variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
+
+/-!
+# Linear nominal sets are presheaves on {lean}`(FinBij 𝔸)ᵒᵖ`
+
+In this file we prove an important theorem: the category of nominal sets and
+linear maps between them is equivalent to the category of presheaves on
+{lean}`(FinBij 𝔸)ᵒᵖ`, the category of finite sets of atoms and bijections.
+This is the same as the category of combinatorial species.
+-/
 
 @[ext]
 structure SuppEq (α : Type*) [Nominal 𝔸 α] (s : Finset 𝔸) where

@@ -11,14 +11,14 @@ public section
 # Tensor product of nominal sets
 
 In this file, we define the tensor product of nominal sets, consisting of pairs
-`(x, y) : α × β` for which `supp x` is disjoint from `supp y`.
+{lit}`(x, y) : α × β` for which {lit}`supp x` is disjoint from {lit}`supp y`.
 -/
 
 universe u
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ δ : Type*}
 
-/-- The tensor product of nominal sets `α` and `β` consists of the
-pairs `x : α` and `y : β` where `x # y`. -/
+/-- The tensor product of nominal sets {lean}`α` and {lean}`β` consists of the
+pairs {given}`x : α` and {given}`y : β` where {lean}`x #[𝔸] y`. -/
 structure Tensor (𝔸 : Type*) [DecidableEq 𝔸] (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] where
   fst' : α
   snd' : β
