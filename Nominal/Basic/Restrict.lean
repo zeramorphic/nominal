@@ -40,6 +40,7 @@ def Restrict.embedding [Nominal 𝔸 α] [Nominal 𝔸 β]
 
 /-- The right adjoint of the restriction functor $`(-)|_s`. -/
 structure CorestrictR (s : Finset 𝔸) (α : Type*) where
+  /-- A finite set, equipped with a bijection to {lean}`s`. -/
   supp' : Finset 𝔸
   get' : FinpermBij supp' s → α
 
