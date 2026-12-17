@@ -33,6 +33,7 @@ def discreteNominal (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) : Nominal �
     __ := discreteMulPerm 𝔸 α
   }
 
+/-- A class saying that every element of a nominal set is equivariant. -/
 class IsDiscrete (𝔸 : Type*) (α : Sort*) [HasPerm 𝔸 α] : Prop where
   perm_eq : ∀ π : Finperm 𝔸, ∀ x : α, π ⬝ x = x
 
@@ -94,12 +95,14 @@ protected theorem IsDiscrete.fresh_right {α β : Type*} [HasPerm 𝔸 α] [HasP
   · rintro ⟨s⟩
     exact ⟨s, ⟨∅, IsDiscrete.supports y ∅⟩, by simp⟩
 
+/-- The unit type is terminal in $`\mathbf{Nom}`. -/
 @[expose]
 def PUnit.terminal {α : Type*} [HasPerm 𝔸 α] :
     α →ₑ[𝔸] PUnit where
   toFun x := .unit
   map_perm' := by simp
 
+/-- The unit type (in particular) is subterminal in $`\mathbf{Nom}_=`, but not terminal. -/
 instance PUnit.subterminal {α β : Type*} [HasPerm 𝔸 α] [HasPerm 𝔸 β] [Subsingleton β] :
     Subsingleton (α →ₗ[𝔸] β) where
   allEq _ _ := LinearMap.ext (λ _ ↦ Subsingleton.elim _ _)

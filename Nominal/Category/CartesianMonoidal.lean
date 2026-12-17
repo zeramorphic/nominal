@@ -23,6 +23,7 @@ universe u u₀
 
 variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 
+/-- Constructor for {name}`Cart`. -/
 @[simps]
 def Cart.ofNominal (α : Type*) [Nominal 𝔸 α] : Cart (NominalCat 𝔸) where
   ofCart := .of α

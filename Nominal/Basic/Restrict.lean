@@ -40,8 +40,11 @@ def Restrict.embedding [Nominal 𝔸 α] [Nominal 𝔸 β]
 
 /-- The right adjoint of the restriction functor $`(-)|_s`. -/
 structure CorestrictR (s : Finset 𝔸) (α : Type*) where
-  /-- A finite set, equipped with a bijection to {lean}`s`. -/
+  /-- A finite set of atoms. -/
   supp' : Finset 𝔸
+  /-- Given an equivalence {lit}`supp' ≃ s`, produce some element of {lean}`α`.
+  Note in particular that if {lit}`supp'` and {lean}`s` have different cardinalities,
+  {lit}`FinpermBij supp' s` is the empty type and this function is uniquely defined. -/
   get' : FinpermBij supp' s → α
 
 omit [Infinite 𝔸] in
@@ -75,6 +78,7 @@ instance : MulPerm 𝔸 (CorestrictR s α) where
     congr 1
     aesop
 
+/-- Utility definition for the nominal instance on {name}`CorestrictR`. -/
 def CorestrictR.supp'' :
     CorestrictR s α →ₗ[𝔸] Finset 𝔸 where
   toFun := CorestrictR.supp'
@@ -94,6 +98,9 @@ def CorestrictR.supp'' :
 instance : Nominal 𝔸 (CorestrictR s α) where
   finsupp x := Finsupp.liftNominal CorestrictR.supp'' x.supp' (by simp; rfl)
 
+/-- Given an equivalence {lit}`supp' ≃ s`, produce some element of {lean}`α`.
+Note in particular that if {lit}`supp'` and {lean}`s` have different cardinalities,
+{lit}`FinpermBij supp' s` is the empty type and this function is uniquely defined. -/
 def CorestrictR.get (x : CorestrictR s α) :
     FinpermBij (supp x) s → α :=
   x.get'
@@ -117,6 +124,7 @@ theorem CorestrictR.ext {x y : CorestrictR s α}
     x = y :=
   ext' h₁ h₂
 
+/-- {name}`CorestrictR` is functorial from $`\mathbf{Set}` to $`\mathbf{Nom}_=`. -/
 def CorestrictR.map (f : α → β) :
     CorestrictR s α →ₗ[𝔸] CorestrictR s β :=
   LinearMap.mkOfSuppEq
@@ -132,6 +140,7 @@ theorem CorestrictR.map_get (f : α → β)
     get (map f x) e = f (x.get e) :=
   rfl
 
+/-- The unit of the right restrict-corestrict adjunction. -/
 def CorestrictR.unit [Nominal 𝔸 α] :
     α →ₗ[𝔸] CorestrictR s (Restrict s α) :=
   LinearMap.mkOfSuppEq
@@ -162,6 +171,7 @@ theorem CorestrictR.unit_naturality [Nominal 𝔸 α] [Nominal 𝔸 β]
     change (e.π * 1) ⬝ f x = f (e.π ⬝ x)
     simp
 
+/-- The counit of the right restrict-corestrict adjunction. -/
 def CorestrictR.counit
     (x : Restrict s (CorestrictR s α)) : α :=
   x.val.get (FinpermBij.mk ⟨1, by rw [one_perm, x.prop]⟩)
@@ -194,8 +204,11 @@ theorem CorestrictR.right_triangle
 /-- This has a slightly different presentation to the paper, so that we can
 compute with the support directly and use {name}`FinpermBij` lemmas. -/
 structure CorestrictL (s : Finset 𝔸) (α : Type*) where
+  /-- The underlying element of {lean}`α`. -/
   val : α
+  /-- A finite set constructively in bijection with {lean}`s`. -/
   supp' : Finset 𝔸
+  /-- The bijection between {lean}`s` and {lit}`supp'` -/
   e' : FinpermBij s supp'
 
 omit [Infinite 𝔸] in
@@ -232,6 +245,7 @@ instance : MulPerm 𝔸 (CorestrictL s α) where
     case h₂ => simp
     case h₃ => aesop
 
+/-- Utility definition for the nominal instance on {name}`CorestrictL`. -/
 def CorestrictL.supp'' :
     CorestrictL s α →ₗ[𝔸] Finset 𝔸 where
   toFun := CorestrictL.supp'
@@ -259,6 +273,7 @@ theorem CorestrictL.perm_val (x : CorestrictL s α) (π : Finperm 𝔸) :
     (π ⬝ x).val = x.val :=
   rfl
 
+/-- The bijection between {lean}`s` and {lit}`supp x` -/
 def CorestrictL.e (x : CorestrictL s α) :
     FinpermBij s (supp x) :=
   x.e'
@@ -271,6 +286,7 @@ theorem CorestrictL.ext (x y : CorestrictL s α)
     x = y :=
   CorestrictL.ext' x y h₁ h₂ h₃
 
+/-- {name}`CorestrictL` is functorial from $`\mathbf{Set}` to $`\mathbf{Nom}_=`. -/
 def CorestrictL.map (f : α → β) :
     CorestrictL s α →ₗ[𝔸] CorestrictL s β :=
   LinearMap.mkOfSuppEq
@@ -284,6 +300,7 @@ def CorestrictL.map (f : α → β) :
     }
     (λ _ ↦ rfl)
 
+/-- The unit of the left restrict-corestrict adjunction. -/
 def CorestrictL.unit (x : α) : Restrict s (CorestrictL s α) where
   val := {
     val := x
@@ -292,6 +309,7 @@ def CorestrictL.unit (x : α) : Restrict s (CorestrictL s α) where
   }
   prop := rfl
 
+/-- The counit of the left restrict-corestrict adjunction. -/
 @[simps!]
 def CorestrictL.counit [Nominal 𝔸 α] :
     CorestrictL s (Restrict s α) →ₗ[𝔸] α :=
