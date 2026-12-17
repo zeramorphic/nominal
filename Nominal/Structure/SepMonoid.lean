@@ -19,7 +19,7 @@ class SepMul (𝔸 : Type*) [DecidableEq 𝔸] (α : Type*) [MulPerm 𝔸 α] wh
 
 export SepMul (sepMul)
 
-class SepUnit (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) [HasPerm 𝔸 α] where
+class SepUnit (𝔸 : Type*) [DecidableEq 𝔸] (α : Type*) [HasPerm 𝔸 α] where
   sepUnit' : α
   sepUnit'_equivariant : Equivariant 𝔸 sepUnit'
 

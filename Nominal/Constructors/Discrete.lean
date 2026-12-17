@@ -58,14 +58,14 @@ instance : IsDiscrete 𝔸 Prop := discreteNominal_isDiscrete
 
 omit [DecidableEq 𝔸] in
 @[simp]
-protected theorem IsDiscrete.equivariant {α : Sort*} [HasPerm 𝔸 α] [IsDiscrete 𝔸 α]
+protected theorem IsDiscrete.equivariant {α : Type*} [HasPerm 𝔸 α] [IsDiscrete 𝔸 α]
     (x : α) : Equivariant 𝔸 x := by
   intro π
   simp
 
 omit [DecidableEq 𝔸] in
 @[simp]
-protected theorem IsDiscrete.supports {α : Sort*} [HasPerm 𝔸 α] [IsDiscrete 𝔸 α]
+protected theorem IsDiscrete.supports {α : Type*} [HasPerm 𝔸 α] [IsDiscrete 𝔸 α]
     (x : α) (s : Finset 𝔸) : Supports s x := by
   intro π hπ
   simp

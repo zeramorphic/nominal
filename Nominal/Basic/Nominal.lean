@@ -22,7 +22,7 @@ variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Sort*}
 open Finperm
 
 /-- A _support_ for {lean}`x` is a finite set of atomic names/resources {given}`supp : Finset 𝔸`,
-such that {lean}`supp` supports {lean}`x` (in Lean, {lean}`Supports supp x`). -/
+such that {lean}`supp` supports {lean}`x`. -/
 @[ext]
 structure Support (𝔸 : Type*) [DecidableEq 𝔸] {α : Sort*} [HasPerm 𝔸 α] (x : α) where
   /-- The set of atoms that supports {lean}`x`. -/
@@ -41,13 +41,14 @@ instance [HasPerm 𝔸 α] {x : α} : SemilatticeSup (Support 𝔸 x) where
   le_sup_right _ _ := Finset.subset_union_right
   sup_le _ _ _ := Finset.union_subset
 
+/-- Because the intersection of supports is a support, supports on {lean}`x` form a lattice. -/
 instance [MulPerm 𝔸 α] [Infinite 𝔸] {x : α} : Lattice (Support 𝔸 x) where
   inf s t := ⟨s.supp ∩ t.supp, s.supports.inter t.supports⟩
   inf_le_left _ _ := Finset.inter_subset_left
   inf_le_right _ _ := Finset.inter_subset_right
   le_inf _ _ _ := Finset.subset_inter
 
-/-- An object is called *finitely supported* if it has a minimum finite support.
+/-- An object is called _finitely supported_ if it has a minimum finite support.
 This is a data-carrying definition. Classically, the existence of any finite support is enough
 to prove that a minimum such support exists. -/
 structure Finsupp (𝔸 : Type*) [DecidableEq 𝔸] {α : Sort*} [HasPerm 𝔸 α] (x : α)
@@ -105,6 +106,18 @@ theorem Finsupp.mem_toSupport [HasPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (a
 ## Definition of nominal sets
 -/
 
+/-- A type is called _nominal_ if each element of that type is finitely supported.
+This is a data-carrying typeclass (although the data we carry is a subsingleton):
+we remember the minimum finite support associated to each element of {lean}`α`. -/
+class Nominal (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*)
+    extends MulPerm 𝔸 α where
+  /-- Every inhabitant of the type {lean}`α` is (constructively) finitely supported. -/
+  finsupp (x : α) : Finsupp 𝔸 x
+
+/-!
+We show classically that every finitely supported object has a minimum support.
+-/
+
 instance commInter (α : Type*) [SemilatticeInf α] : Std.Commutative (α := α) (· ⊓ ·) :=
   ⟨inf_comm⟩
 
@@ -141,12 +154,11 @@ theorem Support.exists_finsupp [MulPerm 𝔸 α] [Infinite 𝔸] {x : α} (s : S
     · obtain ⟨u, hu⟩ := h; use u; intro; exact hu
     · exact ⟨s, λ h' ↦ h.elim h'⟩
   choose t ht using this
-  have := commInter (Support 𝔸 x)
-  have := commInter (Finset 𝔸)
   -- Take the intersection of these (finitely many) supports.
   use Finset.fold (· ⊓ ·) s (λ (a : s) ↦ t a a.prop) s.supp.attach
   -- Prove that the intersection is minimal.
   intro u a ha
+  have := commInter (Finset 𝔸)
   rw [← Finset.fold_hom (m := λ (s : Support 𝔸 x) ↦ s.supp) (op' := (· ⊓ ·)) (by aesop),
     ← Finset.singleton_subset_iff] at ha
   change ({a} : Finset 𝔸) ≤ _ at ha
@@ -155,16 +167,11 @@ theorem Support.exists_finsupp [MulPerm 𝔸 α] [Infinite 𝔸] {x : α} (s : S
   by_contra ha'
   exact ht a ha.1 ⟨u, ha'⟩ (ha.2 a ha.1 (Finset.mem_attach _ _))
 
-/-- A type is called _nominal_ if each element of that type is finitely supported.
-This is a data-carrying typeclass (although the data we carry is a subsingleton):
-we remember the minimum finite support associated to each element of {lean}`α`. -/
-class Nominal (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*)
-    extends MulPerm 𝔸 α where
-  /-- Every inhabitant of the type {lean}`α` is (constructively) finitely supported. -/
-  finsupp (x : α) : Finsupp 𝔸 x
-
 /-!
-## Minimal supports
+## Minimum supports
+
+We prove a few useful results that give different conditions for being an element of
+some minimum support.
 -/
 
 theorem Finsupp.mem_supp_iff {α : Sort*} [MulPerm 𝔸 α]
@@ -253,6 +260,10 @@ theorem Support.mem_supp_iff_range_infinite [Infinite 𝔸] {α : Type*} [MulPer
 
 /-!
 ## Core instances
+
+We prove that {lean}`𝔸` is a nominal set, and whenever {given}`α` is nominal,
+so is {lean}`Finset α`. Crucially, {lean}`Finset 𝔸` is nominal.
+These are two foundational instances that lay the groundwork for what follows.
 -/
 
 instance : MulPerm 𝔸 𝔸 where
@@ -265,6 +276,7 @@ theorem Finperm.perm_name_eq (π : Finperm 𝔸) (a : 𝔸) :
     π ⬝ a = π a :=
   rfl
 
+/-- {lean}`𝔸` is a nominal set under {lit}`π ⬝ a = π a` and {lit}`supp a = {a}`. -/
 instance [Infinite 𝔸] : Nominal 𝔸 𝔸 where
   finsupp a := {
     supp := {a}
@@ -351,6 +363,8 @@ def Finset.finsupp {α : Type*} [MulPerm 𝔸 α] [Infinite 𝔸]
     rwa [Finset.mem_perm, inv_perm_perm]
   __ := Finset.support s (λ x ↦ (hs x).toSupport)
 
+/-- {lean}`Finset α` is nominal, by {lit}`π ⬝ s = {π ⬝ x | x ∈ s}` and
+{lit}`supp s = ⋃ x ∈ s, supp x`. -/
 instance {α : Type*} [inst : Nominal 𝔸 α] [Infinite 𝔸] : Nominal 𝔸 (Finset α) where
   finsupp s := Finset.finsupp s (λ x ↦ inst.finsupp x)
 

@@ -279,7 +279,7 @@ def Finsupp.liftNominal [Infinite 𝔸] [HasPerm 𝔸 α] [Nominal 𝔸 β]
     {x : α} (t : Finset 𝔸) (h : supp (f x) = t) : Finsupp 𝔸 x :=
   Finsupp.lift ((Nominal.finsupp (f x)).change t h)
 
-theorem Finsupp.transpositionAux {α : Sort*} [MulPerm 𝔸 α]
+theorem Finsupp.transpositionAux {α : Type*} [MulPerm 𝔸 α]
     {F : Type*} (t : F) [EquivariantClass F 𝔸 α (Finset 𝔸)]
     (h : ∀ x : α, ∀ a ∉ t x, ∀ b ∉ t x, .swap a b ⬝ x = x) (x : α) :
     Supports (t x) x := by

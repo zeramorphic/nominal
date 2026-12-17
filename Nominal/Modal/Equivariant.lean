@@ -13,7 +13,7 @@ The equivariant modality $`!` focuses on the elements that have empty support.
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}
 
-structure Eqv (𝔸 : Type*) [DecidableEq 𝔸] (α : Sort*) [HasPerm 𝔸 α] where
+structure Eqv (𝔸 : Type*) [DecidableEq 𝔸] (α : Type*) [HasPerm 𝔸 α] where
   val' : α
   prop' : Equivariant 𝔸 val'
 

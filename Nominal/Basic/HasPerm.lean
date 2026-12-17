@@ -3,9 +3,23 @@ module
 public import Nominal.Basic.Finperm
 import Mathlib.Tactic.TypeStar
 
-public section
-
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}
+
+/-!
+# {lean}`Finperm 𝔸`-sets
+
+In this file, we define a typeclass {lit}`HasPerm 𝔸 α` which provides an action of
+{lean}`Finperm 𝔸` on some type {lit}`α`, which we write `π ⬝ x`.
+
+## Implementation notes
+
+There is already a very similar piece of notation, `•`, which is used for many other group actions
+in Mathlib. However, this conflicts with our use case: {lit}`Π` types have an instance defined by
+{lit}`(g • f) x = g • f x`, but the correct action of finite permutations on nominal function spaces
+is given by `(π ⬝ f) x = π ⬝ f (π⁻¹ ⬝ x)`.
+-/
+
+public section
 
 open Finperm
 

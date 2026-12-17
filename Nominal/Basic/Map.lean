@@ -30,33 +30,48 @@ variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Type*}
 
 open Finperm
 
+/-- Maps {lit}`f : α → β` that satisfy {lit}`f (π ⬝ x) = π ⬝ f x`. -/
 structure EquivariantMap.{v, w} (𝔸 : Type*) (α : Type v) (β : Type w)
     [HasPerm 𝔸 α] [HasPerm 𝔸 β] : Type (max v w) where
   /-- The underlying function. -/
   protected toFun : α → β
-  /-- The proposition that the function commutes with permutation. -/
+  /-- The function commutes with permutation. -/
   protected map_perm' : ∀ (π : Finperm 𝔸), ∀ x, toFun (π ⬝ x) = π ⬝ toFun x
 
+@[inherit_doc]
 notation:25 (name := EquivariantMapNotation) α " →ₑ[" 𝔸:25 "] " β:0 => EquivariantMap 𝔸 α β
 
+/-- Maps {lit}`f : α → β` that satisfy {lit}`f (π ⬝ x) = π ⬝ f x` and {lit}`supp (f x) = supp x`.
+We state this in a slightly more general way so that the definition can be used even when
+{lean}`α` and {lean}`β` are not nominal sets. -/
 structure LinearMap (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     extends EquivariantMap 𝔸 α β where
-  /-- The proposition that this function reflects supports. -/
+  /-- The function reflects supports. -/
   protected supports_of_map_supports' : ∀ (x : α), ∀ (s : Finset 𝔸),
     Supports s (toFun x) → Supports s x
 
+@[inherit_doc]
 notation:25 (name := LinearMapNotation) α " →ₗ[" 𝔸:25 "] " β:0 => LinearMap 𝔸 α β
 
+/-- Embeddings {lit}`f : α ↪ β` that satisfy {lit}`f (π ⬝ x) = π ⬝ f x`.
+They are automatically linear (support-reflecting). -/
 structure LinearEmbedding (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
-    extends α →ₑ[𝔸] β, α ↪ β where
+    extends α →ₑ[𝔸] β, α ↪ β
 
+@[inherit_doc]
 notation:25 (name := LinearEmbeddingNotation) α " ↪[" 𝔸:25 "] " β:0 => LinearEmbedding 𝔸 α β
 
-structure LinearEquiv (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β] extends α →ₑ[𝔸] β, α ≃ β
+/-- Equivalences {lit}`f : α ≃ β` that satisfy {lit}`f (π ⬝ x) = π ⬝ f x`.
+They are automatically linear (support-reflecting), and their inverses are equivariant
+and linear. -/
+structure LinearEquiv (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
+    extends α →ₑ[𝔸] β, α ≃ β
 
+@[inherit_doc]
 notation:25 (name := LinearEquivNotation) α " ≃[" 𝔸:25 "] " β:0 => LinearEquiv 𝔸 α β
 
-class EquivariantClass (F : Type*) (𝔸 : outParam Type*) (α β : outParam Sort*)
+/-- A class axiomatising the properties of maps {lean}`α →ₑ[𝔸] β`. -/
+class EquivariantClass (F : Type*) (𝔸 : outParam Type*) (α β : outParam Type*)
     [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     extends FunLike F α β where
   map_perm : ∀ (f : F), ∀ (π : Finperm 𝔸), ∀ (x : α), f (π ⬝ x) = π ⬝ f x
@@ -65,7 +80,8 @@ export EquivariantClass (map_perm)
 
 attribute [simp] map_perm
 
-class LinearClass (F : Type*) (𝔸 : outParam Type*) (α β : outParam Sort*)
+/-- A class axiomatising the properties of maps {lean}`α →ₗ[𝔸] β`. -/
+class LinearClass (F : Type*) (𝔸 : outParam Type*) (α β : outParam Type*)
     [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     extends EquivariantClass F 𝔸 α β where
   supports_of_map_supports : ∀ (f : F), ∀ (x : α), ∀ (s : Finset 𝔸),
@@ -123,6 +139,7 @@ theorem LinearMap.toEquivariantMap_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (f 
     f.toEquivariantMap x = f x :=
   rfl
 
+/-- Equivariant embeddings are linear. -/
 instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : LinearClass (α ↪[𝔸] β) 𝔸 α β where
   coe f := f.toFun
   coe_injective := by
@@ -144,6 +161,8 @@ theorem LinearEmbedding.ext [HasPerm 𝔸 α] [HasPerm 𝔸 β] {e₁ e₂ : α 
   DFunLike.coe_injective (funext h)
 
 omit [DecidableEq 𝔸] in
+/-- Equivariant maps push supports forward: if {lean}`s` supports {lean}`x`
+then also {lean}`s` supports {lean}`f x`. -/
 theorem Supports.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
     {x : α} {s : Finset 𝔸} (h : Supports s x) :
     Supports s (f x) := by
@@ -164,6 +183,7 @@ instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : EquivariantClass (α ≃[𝔸] β
   map_perm f := EquivariantMap.map_perm' f.toEquivariantMap
 
 variable (α) in
+/-- The identity linear equivalence. -/
 @[expose]
 def LinearEquiv.refl [HasPerm 𝔸 α] : α ≃[𝔸] α := {
     toFun := id
@@ -184,6 +204,7 @@ theorem LinearEquiv.mk_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     (⟨f, g, h₁, h₂⟩ : α ≃[𝔸] β) x = f x :=
   rfl
 
+/-- The symmetry of a linear equivalence. -/
 @[expose]
 def LinearEquiv.symm [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) : β ≃[𝔸] α where
   toFun := e.invFun
@@ -224,6 +245,7 @@ theorem LinearEquiv.apply_symm_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α
     e (e.symm y) = y :=
   e.right_inv y
 
+/-- The composition of linear equivalences. -/
 @[expose]
 def LinearEquiv.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     (e : α ≃[𝔸] β) (f : β ≃[𝔸] γ) : α ≃[𝔸] γ where
@@ -238,6 +260,7 @@ instance [HasPerm 𝔸 α] [HasPerm 𝔸 β] : LinearClass (α ≃[𝔸] β) �
     have := hs.apply e.symm
     rwa [LinearEquiv.symm_apply_apply] at this
 
+/-- The forward direction of any linear equivalences is a linear map. -/
 @[expose]
 def LinearEquiv.toLinearMap [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : α ≃[𝔸] β) : α →ₗ[𝔸] β where
   toEquivariantMap := e.toEquivariantMap
@@ -259,6 +282,7 @@ theorem LinearEquiv.toLinearMap_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] (e : �
 ## Categorical structure
 -/
 
+/-- The identity morphism. -/
 @[expose]
 def EquivariantMap.refl (α : Type*) [HasPerm 𝔸 α] : α →ₑ[𝔸] α where
   toFun := id
@@ -270,6 +294,7 @@ theorem EquivariantMap.refl_apply [HasPerm 𝔸 α] (x : α) :
     EquivariantMap.refl (𝔸 := 𝔸) α x = x := by
   rfl
 
+/-- The composite of equivariant maps (using {lean}`EquivariantClass`). -/
 @[expose]
 def EquivariantClass.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α β] [EquivariantClass G 𝔸 β γ]
@@ -285,6 +310,7 @@ theorem EquivariantClass.trans_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPer
     EquivariantClass.trans f g x = g (f x) := by
   rfl
 
+/-- The composite of equivariant maps. -/
 @[expose]
 def EquivariantMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     (f : α →ₑ[𝔸] β) (g : β →ₑ[𝔸] γ) : α →ₑ[𝔸] γ :=
@@ -297,6 +323,7 @@ theorem EquivariantMap.trans_def [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm �
     f.trans g = EquivariantClass.trans f g := by
   rfl
 
+/-- The identity morphism. -/
 @[expose]
 def LinearMap.refl (α : Type*) [HasPerm 𝔸 α] : α →ₗ[𝔸] α where
   supports_of_map_supports' _ _ := id
@@ -308,6 +335,7 @@ theorem LinearMap.refl_apply [HasPerm 𝔸 α] (x : α) :
     LinearMap.refl (𝔸 := 𝔸) α x = x := by
   rfl
 
+/-- The composite of linear maps (using {lean}`LinearClass`). -/
 @[expose]
 def LinearClass.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     {F G : Type*} [LinearClass F 𝔸 α β] [LinearClass G 𝔸 β γ]
@@ -338,6 +366,7 @@ theorem LinearClass.symm_trans [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     LinearClass.trans f.symm f = LinearMap.refl β := by
   ext; simp
 
+/-- The composite of embeddings. -/
 @[expose]
 def LinearEmbedding.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     {F G : Type*} [EquivariantClass F 𝔸 α β] [EmbeddingLike F α β]
@@ -356,6 +385,7 @@ theorem LinearEmbedding.trans_apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm
     LinearEmbedding.trans f g x = g (f x) := by
   rfl
 
+/-- The composite of linear maps. -/
 @[expose]
 def LinearMap.trans [HasPerm 𝔸 α] [HasPerm 𝔸 β] [HasPerm 𝔸 γ]
     (f : α →ₗ[𝔸] β) (g : β →ₗ[𝔸] γ) : α →ₗ[𝔸] γ :=

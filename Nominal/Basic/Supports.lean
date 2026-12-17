@@ -6,9 +6,16 @@ import Aesop.Main
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.TypeStar
 
-public section
-
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}
+
+/-!
+# Supports
+
+In this file, we define what it means for a finite set of atoms {lit}`s : Finset 𝔸` to
+_support_ {lit}`x : α`.
+-/
+
+public section
 
 open Finperm
 
@@ -18,6 +25,7 @@ open Finperm
 def Supports {α : Sort*} [HasPerm 𝔸 α] (s : Finset 𝔸) (x : α) : Prop :=
   ∀ π : Finperm 𝔸, (∀ a ∈ s, π a = a) → π ⬝ x = x
 
+/-- If two permutations agree on a support for {lean}`x`, they agree at {lean}`x`. -/
 theorem Supports.perm_eq_perm {α : Sort*} [MulPerm 𝔸 α] {s : Finset 𝔸} {x : α}
     (h : Supports s x) (π₁ π₂ : Finperm 𝔸) (hs : ∀ a ∈ s, π₁ a = π₂ a) :
     π₁ ⬝ x = π₂ ⬝ x := by
@@ -66,6 +74,8 @@ protected theorem Finperm.supports_iff' (𝔸 : Type*) [DecidableEq 𝔸] {α : 
       rwa [mul_apply, swap_apply_of_ne_of_ne] at this <;>
       · rintro rfl; contradiction
 
+/-- A useful lemma for establishing supports: {lean}`s` supports {lean}`x` if and only if
+transpositions of atoms not in {lean}`s` fix {lean}`x`. -/
 protected theorem Finperm.supports_iff (𝔸 : Type*) [DecidableEq 𝔸] {α : Sort*} [MulPerm 𝔸 α]
     (s : Finset 𝔸) (x : α) :
     Supports s x ↔ ∀ a b, a ∉ s → b ∉ s → a ≠ b → swap a b ⬝ x = x := by
@@ -78,6 +88,8 @@ protected theorem Finperm.supports_iff (𝔸 : Type*) [DecidableEq 𝔸] {α : S
       rw [swap_self, one_perm]
     · exact h a b ha hb hab
 
+/-- Intersections of supports are supports. This is a useful lemma that will allow us to prove
+that every finitely supported object has a minimum support. -/
 theorem Supports.inter [Infinite 𝔸] {α : Sort*} [MulPerm 𝔸 α]
     {s t : Finset 𝔸} {x : α}
     (hs : Supports s x) (ht : Supports t x) :
