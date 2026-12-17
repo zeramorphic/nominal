@@ -17,6 +17,7 @@ and prove a number of basic properties about it.
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β : Type*}
 
+/-- Transport a support along an equality of inhabitants. -/
 @[expose]
 def Support.cast [MulPerm 𝔸 α] {x y : α} (s : Support 𝔸 x) (h : x = y) :
     Support 𝔸 y where
@@ -28,6 +29,7 @@ theorem Support.mem_cast [MulPerm 𝔸 α] {x y : α} (s : Support 𝔸 x) (h : 
     a ∈ s.cast h ↔ a ∈ s :=
   Iff.rfl
 
+/-- Transport a support along an equality of underlying sets. -/
 @[expose]
 def Support.change [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (t : Finset 𝔸) (h : s.supp = t) :
     Support 𝔸 x where
@@ -40,6 +42,7 @@ theorem Support.mem_change [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x)
     a ∈ s.change t h ↔ a ∈ t :=
   Iff.rfl
 
+/-- Transport a minimum support along an equality of underlying sets. -/
 @[expose]
 def Finsupp.change [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (t : Finset 𝔸) (h : s.supp = t) :
     Finsupp 𝔸 x where
@@ -64,6 +67,7 @@ theorem Supports.unperm_iff {α : Sort*} [MulPerm 𝔸 α] {s : Finset 𝔸} {x 
     Supports s (π ⬝ x) ↔ Supports (π⁻¹ ⬝ s) x :=
   ⟨by convert (Supports.perm · π⁻¹); simp, by convert (Supports.perm · π); simp⟩
 
+/-- If {lean}`s` supports {lean}`x`, then {lit}`π ⬝ s` supports {lit}`π ⬝ x`. -/
 @[expose]
 def Support.perm [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (π : Finperm 𝔸) :
     Support 𝔸 (π ⬝ x) where
@@ -76,11 +80,15 @@ theorem Support.mem_perm [MulPerm 𝔸 α] {x : α} (s : Support 𝔸 x) (π : F
   rw [perm]
   simp
 
+/-- If {given (type := "Finset 𝔸")}`s` supports {lean}`π ⬝ x`, then {lean}`π⁻¹ ⬝ s` supports
+{lean}`x`. -/
 @[expose]
 def Support.unperm [MulPerm 𝔸 α] {x : α} {π : Finperm 𝔸} (s : Support 𝔸 (π ⬝ x)) :
     Support 𝔸 x :=
   (s.perm π⁻¹).cast (inv_perm_perm π x)
 
+/-- If {given (type := "Finset 𝔸")}`s` is the minimum support for {lean}`x`,
+then {lean}`π ⬝ s` is the minimum support for {lean}`π ⬝ x`. -/
 @[expose]
 def Finsupp.perm [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (π : Finperm 𝔸) :
     Finsupp 𝔸 (π ⬝ x) where
@@ -91,6 +99,12 @@ def Finsupp.perm [MulPerm 𝔸 α] {x : α} (s : Finsupp 𝔸 x) (π : Finperm �
     simpa [Support.unperm] using this
   __ := s.toSupport.perm π
 
+/-!
+## The support map
+-/
+
+/-- The map that sends every element of a nominal set to its minimum support.
+This is equivariant and linear. -/
 @[expose]
 def supp [Infinite 𝔸] [Nominal 𝔸 α] : α →ₗ[𝔸] Finset 𝔸 where
   toFun x := (Nominal.finsupp x).supp
@@ -129,6 +143,7 @@ theorem Nominal.support_nonempty {α : Sort*} [Nominal 𝔸 α] (x : α) :
     Nonempty (Support 𝔸 x) :=
   ⟨(Nominal.finsupp x).toSupport⟩
 
+/-- Equivariant injections are linear. -/
 @[expose]
 def LinearMap.mkOfInjective [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
     (hf : Function.Injective f) : α →ₗ[𝔸] β where
@@ -139,6 +154,8 @@ def LinearMap.mkOfInjective [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[�
     rw [← map_perm] at this
     exact hf this
 
+/-- An alternative way to construct linear maps: if {lean}`f` is equivariant and support-enlarging,
+it is linear. -/
 @[expose]
 def LinearMap.mkOfSuppSubset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
     (hf : ∀ x, supp (𝔸 := 𝔸) x ⊆ supp (f x)) : α →ₗ[𝔸] β where
@@ -148,6 +165,8 @@ def LinearMap.mkOfSuppSubset [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β]
     apply (hf _).trans
     exact supp_subset (f x) hs
 
+/-- An alternative way to construct linear maps: if {lean}`f` is equivariant and support-preserving,
+it is linear. -/
 @[expose]
 def LinearMap.mkOfSuppEq [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (f : α →ₑ[𝔸] β)
     (hf : ∀ x, supp (𝔸 := 𝔸) x = supp (f x)) : α →ₗ[𝔸] β where
@@ -219,6 +238,7 @@ protected theorem Finset.supports_iff {α : Type*} [Infinite 𝔸] [Nominal 𝔸
 ## Moving supports along equivariant maps
 -/
 
+/-- Supports are preserved by equivariant maps. -/
 @[expose, simps]
 def Support.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [EquivariantClass F 𝔸 α β] (f : F)
     {x : α} (s : Support 𝔸 x) :
@@ -245,6 +265,7 @@ theorem Supports.apply_iff [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [Line
     Supports s (f x) ↔ Supports s x :=
   ⟨Supports.lift _, Supports.apply _⟩
 
+/-- Supports are reflected by linear maps. -/
 @[expose]
 def Support.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
     {x : α} (s : Support 𝔸 (f x)) :
@@ -258,6 +279,7 @@ theorem Support.mem_lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [Linear
     a ∈ lift s ↔ a ∈ s :=
   Iff.rfl
 
+/-- Minimum supports are preserved by linear maps. -/
 @[expose]
 def Finsupp.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] (f : F)
     {x : α} (s : Finsupp 𝔸 x) :
@@ -265,14 +287,17 @@ def Finsupp.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F
   ⟨s.toSupport.apply f,
     λ t ↦ s.isBot ⟨t.supp, supports_of_map_supports (𝔸 := 𝔸) f x t.supp t.supports⟩⟩
 
-/-- A useful lemma for building {lean}`Nominal` instances. -/
+/-- Minimum supports are reflected by linear maps.
+This is a useful lemma for building {lean}`Nominal` instances. -/
 @[expose]
 def Finsupp.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
     {x : α} (s : Finsupp 𝔸 (f x)) :
     Finsupp 𝔸 x :=
   ⟨s.toSupport.lift, λ t ↦ s.isBot (t.apply f)⟩
 
-/-- A useful lemma for building {lean}`Nominal` instances. -/
+/-- A useful lemma for building {lean}`Nominal` instances: if {lean}`f : α → β` is equivariant and
+linear, it reflects minimum supports. Thus, the minimum support for {lean}`x : α`
+is precisely the minimum support of {lean}`f x : β`. -/
 @[expose]
 def Finsupp.liftNominal [Infinite 𝔸] [HasPerm 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F)
@@ -293,7 +318,9 @@ theorem Finsupp.transpositionAux {α : Type*} [MulPerm 𝔸 α]
     rw [π.mem_support_iff] at ha₁
     exact ha₁ (hπ a ha₂)
 
-/-- The *transposition lemma*. -/
+/-- The _transposition lemma_: if {lean}`t : α → Finset 𝔸` is equivariant, and satisfies
+{lit}`swap a b ⬝ x = x` for all `a, b ∉ t x`, then {lean}`α` is nominal and {lean}`t`
+is the minimum support map. -/
 @[expose]
 def Finsupp.transposition [Infinite 𝔸] {α : Type*} [MulPerm 𝔸 α]
     {F : Type*} (t : F) [EquivariantClass F 𝔸 α (Finset 𝔸)]

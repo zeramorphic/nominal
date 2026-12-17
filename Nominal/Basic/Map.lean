@@ -58,6 +58,9 @@ They are automatically linear (support-reflecting). -/
 structure LinearEmbedding (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     extends α →ₑ[𝔸] β, α ↪ β
 
+/-- Convert a linear embedding to an embedding. -/
+add_decl_doc LinearEmbedding.toEmbedding
+
 @[inherit_doc]
 notation:25 (name := LinearEmbeddingNotation) α " ↪[" 𝔸:25 "] " β:0 => LinearEmbedding 𝔸 α β
 
@@ -66,6 +69,9 @@ They are automatically linear (support-reflecting), and their inverses are equiv
 and linear. -/
 structure LinearEquiv (𝔸 : Type*) (α β : Type*) [HasPerm 𝔸 α] [HasPerm 𝔸 β]
     extends α →ₑ[𝔸] β, α ≃ β
+
+/-- Convert a linear equivalence to an equivalence. -/
+add_decl_doc LinearEquiv.toEquiv
 
 @[inherit_doc]
 notation:25 (name := LinearEquivNotation) α " ≃[" 𝔸:25 "] " β:0 => LinearEquiv 𝔸 α β
