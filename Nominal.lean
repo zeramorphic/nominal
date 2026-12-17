@@ -7,7 +7,6 @@ public import Nominal.Basic.HasPerm
 public import Nominal.Basic.Homogeneity
 public import Nominal.Basic.Map
 public import Nominal.Basic.Nominal
-public import Nominal.Basic.Resource
 public import Nominal.Basic.Restrict
 public import Nominal.Basic.Support
 public import Nominal.Basic.Supports
@@ -21,7 +20,6 @@ public import Nominal.Category.Limits
 public import Nominal.Category.LinearlyDistributive
 public import Nominal.Category.Monoidal
 public import Nominal.Category.Nominal
-public import Nominal.Category.Resource
 public import Nominal.Category.Restrict
 public import Nominal.Category.Species
 public import Nominal.Category.Synonyms

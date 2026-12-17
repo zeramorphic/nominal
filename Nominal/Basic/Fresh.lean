@@ -9,13 +9,16 @@ public section
 
 /-!
 # Freshness
+
+In this file, we introduce what it means for two elements of nominal sets to be _fresh_ for
+one another.
 -/
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α α' β β' : Type*}
 
-/-- {lit}`x` is *fresh for* {lit}`y` when their supports are disjoint.
+/-- {lean}`x` is _fresh for_ {lean}`y` when their supports are disjoint.
 We write this in a slightly convoluted way to ensure that this is defined
-even when the types {lit}`α` and {lit}`β` are not nominal. -/
+even when the types {lean}`α` and {lean}`β` are not nominal. -/
 @[expose]
 def Fresh (𝔸 : Type*) [DecidableEq 𝔸]
     [HasPerm 𝔸 α] [HasPerm 𝔸 β] (x : α) (y : β) : Prop :=
@@ -23,12 +26,15 @@ def Fresh (𝔸 : Type*) [DecidableEq 𝔸]
 
 @[inherit_doc] notation:50 x " #[" 𝔸:50 "] " y:50 => Fresh 𝔸 x y
 
+/-- {lit}`x` is _fresh for_ {lit}`y` when their supports are disjoint. -/
 binder_predicate x " #["𝔸:term"] " y:term => `($x #[$𝔸] $y)
 
 theorem fresh_def [HasPerm 𝔸 α] [HasPerm 𝔸 β] (x : α) (y : β) :
     x #[𝔸] y ↔ ∃ (s : Support 𝔸 x) (t : Support 𝔸 y), s.supp ∩ t.supp = ∅ :=
   Iff.rfl
 
+/-- This is the definition of freshness more commonly seen in the literature.
+It requires that {lean}`α` and {lean}`β` be nominal. -/
 theorem Nominal.fresh_iff [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (x : α) (y : β) :
     x #[𝔸] y ↔ (supp x : Finset 𝔸) ∩ supp y = ∅ := by
   simp only [fresh_def, Finset.eq_empty_iff_forall_notMem, Finset.mem_inter,

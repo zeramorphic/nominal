@@ -9,27 +9,36 @@ import Mathlib.Tactic.TypeStar
 
 /-!
 # Restrictions of nominal sets
+
+In this file, we define the restriction of a nominal set to a particular finite set of atomic
+resources. This is functorial, and has both adjoints.
 -/
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] [Infinite 𝔸] {s t : Finset 𝔸} {α β γ δ : Type*}
 
-/-- The restriction of a nominal set to a particular finite set of "resources". -/
+/-- The restriction of a nominal set to a particular finite set of "resources".
+Mathematically, the restriction of a nominal set $`X` to a finite set $`s` is written $`X|_s`. -/
 @[ext]
 structure Restrict (s : Finset 𝔸) (α : Type*) [Nominal 𝔸 α] where
+  /-- The underlying value whose support is exactly {lean}`s`. -/
   val : α
   prop : supp val = s
 
+/-- Linear maps $`f : X → Y` preserve supports, so give rise to maps $`f|_s : X|_s → Y|_s`. -/
 def Restrict.map [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} (f : F) [LinearClass F 𝔸 α β] (x : Restrict s α) : Restrict s β where
   val := f x.val
   prop := by rw [supp_apply_eq]; exact x.prop
 
+/-- Linear embeddings $`f : X ↪ Y` preserve supports, so give rise to embeddings
+$`f|_s : X|_s ↪ Y|_s`. -/
 def Restrict.embedding [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} (f : F) [LinearClass F 𝔸 α β] [EmbeddingLike F α β] (s : Finset 𝔸) :
     Restrict s α ↪ Restrict s β where
   toFun := Restrict.map f
   inj' _ _ h := Restrict.ext (EmbeddingLike.injective f (congr_arg Restrict.val h))
 
+/-- The right adjoint of the restriction functor $`(-)|_s`. -/
 structure CorestrictR (s : Finset 𝔸) (α : Type*) where
   supp' : Finset 𝔸
   get' : FinpermBij supp' s → α

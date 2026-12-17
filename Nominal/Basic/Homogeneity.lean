@@ -15,7 +15,7 @@ variable {𝔸 : Type*} [LinearOrder 𝔸]
 /-!
 # Homogeneity
 
-In this file, we prove various forms of the *homogeneity lemma*. Broadly speaking, this
+In this file, we prove various forms of the _homogeneity lemma_. Broadly speaking, this
 lemma allows us to extend a given finite description of a permutation into a full
 {lean}`Finperm 𝔸`. For example, we can produce a finite permutation extending a given bijection
 {lit}`s ≃ t` of finite sets of atoms, and we can produce a finite permutation that maps
@@ -48,6 +48,8 @@ theorem Finset.sdiff_card_eq_sdiff_card [DecidableEq 𝔸] {s t : Finset 𝔸} (
   rw [Finset.card_sdiff_eq_card_sdiff_iff]
   exact Finset.card_eq_of_equiv e.symm
 
+/-- If {lean}`s` and {lean}`t` are equivalent finite sets, there is an equivalence between
+{lean}`t \ s` and {lean}`s \ t`. -/
 def Finperm.diffEquiv {s t : Finset 𝔸} (e : s ≃ t) :
     (t \ s : Finset 𝔸) ≃ (s \ t : Finset 𝔸) :=
   (t \ s).computeEquivFin.trans
@@ -59,6 +61,7 @@ theorem Finperm.diffEquiv_symm {s t : Finset 𝔸} (e : s ≃ t)
   unfold diffEquiv
   simp
 
+/-- The forward direction of the permutation to be produced by the homogeneity lemma. -/
 def Finperm.ofEquivMap {s t : Finset 𝔸} (e : s ≃ t) (a : 𝔸) : 𝔸 :=
   if hs : a ∈ s then
     e ⟨a, hs⟩
@@ -79,7 +82,7 @@ theorem Finperm.ofEquivMap_symm {s t : Finset 𝔸} (e : s ≃ t) (a : 𝔸) :
     simp only [this.2, ↓reduceDIte, this.1, ↓reduceIte, diffEquiv_symm]
   · simp only [hs, ht, ↓reduceDIte]
 
-/-- *The homogeneity lemma*: there is a {lean}`Finperm 𝔸` extending any given equivalence
+/-- The _homogeneity lemma_: there is a {lean}`Finperm 𝔸` extending any given equivalence
 of finite sets {lean}`s ≃ t`, acting as the identity outside {lean}`s ∪ t` -/
 def Finperm.ofEquiv {s t : Finset 𝔸} (e : s ≃ t) : Finperm 𝔸 where
   toFun := ofEquivMap e
@@ -122,6 +125,7 @@ theorem Function.Embedding.toEquivRangeFinset_aux {s t : Finset 𝔸} (f : s ↪
     obtain ⟨h', hb⟩ := hb
     exact f.injective (hb.trans h.symm)
 
+/-- A gadget used by one statement of the homogeneity lemma. -/
 def Function.Embedding.toEquivRangeFinset {s t : Finset 𝔸} (f : s ↪ t) :
     s ≃ (s.attach.map f).map (subtype _) where
   toFun x := ⟨f x, by simp⟩
@@ -137,7 +141,7 @@ def Function.Embedding.toEquivRangeFinset {s t : Finset 𝔸} (f : s ↪ t) :
     simp only [Subtype.mk.injEq]
     apply s.attach.choose_property (λ y ↦ (f y : 𝔸) = x)
 
-/-- *The homogeneity lemma*: there is a {lean}`Finperm 𝔸` extending any given embedding
+/-- The _homogeneity lemma_: there is a {lean}`Finperm 𝔸` extending any given embedding
 of finite sets {lean}`s ↪ t`, acting as the identity outside {lean}`s ∪ t` -/
 def Finperm.ofInj {s t : Finset 𝔸} (f : s ↪ t) : Finperm 𝔸 :=
   Finperm.ofEquiv f.toEquivRangeFinset
@@ -275,6 +279,8 @@ theorem Finperm.exists_swaps [DecidableEq 𝔸] {a b c d : 𝔸} (h : a ≠ b) (
 
 /-- A constructive infinity principle. -/
 class CInfinite (𝔸 : Type*) where
+  /-- If {lean}`𝔸` is (constructively) infinite, we can always pick an inhabitant not in a
+  given finite set. -/
   getNotMem : Finset 𝔸 → 𝔸
   getNotMem_notMem : ∀ s, getNotMem s ∉ s
 
@@ -322,6 +328,8 @@ create a new set of the same size as {lean}`s`, but disjoint from {lean}`t`. -/
 def CInfinite.freshen (s t : Finset 𝔸) : Finset 𝔸 :=
   (Finset.range s.card).map ⟨stream t, stream_injective t⟩
 
+/-- Given sets {lean}`s` and {lean}`t`,
+this is an equivalence between {lean}`s` and a new set disjoint from {lean}`t`. -/
 def CInfinite.freshenEquiv (s t : Finset 𝔸) : s ≃ freshen s t :=
   s.computeEquivFin.trans
     ((finCongr (by rw [freshen, Finset.card_map, Finset.card_range])).trans
@@ -335,7 +343,7 @@ theorem CInfinite.freshen_disjoint (s t : Finset 𝔸) :
   obtain ⟨n, hn, rfl⟩ := ha
   exact stream_notMem t n hb
 
-/-- Another useful statement of the homogeneity lemma:
+/-- Another useful statement of the _homogeneity lemma_:
 for any two finite sets {lean}`s` and {lean}`t`, there is a finite permutation
 that maps {lean}`s` outside {lean}`t`, and is the identity on {lean}`t \ s`. -/
 def Finperm.freshen (s t : Finset 𝔸) : Finperm 𝔸 :=

@@ -287,7 +287,7 @@ def Finsupp.apply [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F
   ⟨s.toSupport.apply f,
     λ t ↦ s.isBot ⟨t.supp, supports_of_map_supports (𝔸 := 𝔸) f x t.supp t.supports⟩⟩
 
-/-- Minimum supports are reflected by linear maps.
+/-- The _nominal lifting lemma:_ minimum supports are reflected by equivariant linear maps.
 This is a useful lemma for building {lean}`Nominal` instances. -/
 @[expose]
 def Finsupp.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 𝔸 α β] {f : F}
@@ -295,9 +295,8 @@ def Finsupp.lift [HasPerm 𝔸 α] [HasPerm 𝔸 β] {F : Type*} [LinearClass F 
     Finsupp 𝔸 x :=
   ⟨s.toSupport.lift, λ t ↦ s.isBot (t.apply f)⟩
 
-/-- A useful lemma for building {lean}`Nominal` instances: if {lean}`f : α → β` is equivariant and
-linear, it reflects minimum supports. Thus, the minimum support for {lean}`x : α`
-is precisely the minimum support of {lean}`f x : β`. -/
+/-- The _nominal lifting lemma:_ minimum supports are reflected by equivariant linear maps.
+This is a useful lemma for building {lean}`Nominal` instances. -/
 @[expose]
 def Finsupp.liftNominal [Infinite 𝔸] [HasPerm 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F)
