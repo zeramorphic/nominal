@@ -10,6 +10,9 @@ import Mathlib.Tactic.TypeStar
 
 /-!
 # Linearly distributive categories
+
+We prove that $`\mathbf{Nom}_=` is linearly distributive,
+c.f. {cite "cockett1997"}[Cockett and Seely, _Weakly distributive categories_].
 -/
 
 open CategoryTheory MonoidalCategory
@@ -18,55 +21,65 @@ namespace AltMonoidalCategory
 
 variable {𝒞 : Type*} [Category 𝒞] [MonoidalCategoryStruct (Cot 𝒞)]
 
+/-- The alternative tensor product {lit}`⅋`. -/
 abbrev tensorObj (X Y : 𝒞) : 𝒞 :=
   Cot.ofCot (MonoidalCategoryStruct.tensorObj (Cot.cot X) (Cot.cot Y))
 
+/-- Left whiskering for the alternative tensor product {lit}`⅋`. -/
 abbrev whiskerLeft (X : 𝒞) {Y₁ Y₂ : 𝒞} (f : Y₁ ⟶ Y₂) : tensorObj X Y₁ ⟶ tensorObj X Y₂ :=
   Cot.ofCot (MonoidalCategoryStruct.whiskerLeft (Cot.cot X) (Cot.cot f))
 
+/-- Right whiskering for the alternative tensor product {lit}`⅋`. -/
 abbrev whiskerRight {X₁ X₂ : 𝒞} (f : X₁ ⟶ X₂) (Y : 𝒞) : tensorObj X₁ Y ⟶ tensorObj X₂ Y :=
   Cot.ofCot (MonoidalCategoryStruct.whiskerRight (Cot.cot f) (Cot.cot Y))
 
+/-- Bifunctoriality of the alternative tensor product {lit}`⅋`. -/
 abbrev tensorHom {X₁ Y₁ X₂ Y₂ : 𝒞} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) :
     tensorObj X₁ X₂ ⟶ tensorObj Y₁ Y₂ :=
   Cot.ofCot (MonoidalCategoryStruct.tensorHom (X₁ := Cot.cot X₁) (Cot.cot f) (Cot.cot g))
 
 variable (𝒞) in
+/-- Unit for the alternative tensor product {lit}`⅋`. -/
 abbrev tensorUnit : 𝒞 :=
   Cot.ofCot (MonoidalCategoryStruct.tensorUnit (Cot 𝒞))
 
+/-- Associator for the alternative tensor product {lit}`⅋`. -/
 abbrev associator : ∀ X Y Z : 𝒞, tensorObj (tensorObj X Y) Z ≅ tensorObj X (tensorObj Y Z) :=
   λ X Y Z ↦ Cot.ofIso (MonoidalCategoryStruct.associator (Cot.cot X) (Cot.cot Y) (Cot.cot Z))
 
+/-- Left unitor for the alternative tensor product {lit}`⅋`. -/
 abbrev leftUnitor : ∀ X : 𝒞, tensorObj (tensorUnit 𝒞) X ≅ X :=
   λ X ↦ Cot.ofIso (MonoidalCategoryStruct.leftUnitor (Cot.cot X))
 
+/-- Right unitor for the alternative tensor product {lit}`⅋`. -/
 abbrev rightUnitor : ∀ X : 𝒞, tensorObj X (tensorUnit 𝒞) ≅ X :=
   λ X ↦ Cot.ofIso (MonoidalCategoryStruct.rightUnitor (Cot.cot X))
 
+/-- Braiding for the alternative tensor product {lit}`⅋`. -/
 abbrev braiding {𝒞 : Type*} [Category 𝒞] [MonoidalCategory (Cot 𝒞)] [BraidedCategory (Cot 𝒞)] :
     ∀ X Y : 𝒞, tensorObj X Y ≅ tensorObj Y X :=
   λ X Y ↦ Cot.ofIso (BraidedCategory.braiding (Cot.cot X) (Cot.cot Y))
 
-scoped infixr:70 " ⅋ " => tensorObj
-scoped infixr:81 " ◁' " => whiskerLeft
-scoped infixl:81 " ▷' " => whiskerRight
-scoped infixr:70 " ⊗ₘ' " => tensorHom
-scoped notation "𝟙' " C:arg => tensorUnit C
-scoped notation "α'" => associator
-scoped notation "λ'" => leftUnitor
-scoped notation "ρ'" => rightUnitor
-scoped notation "β'" => braiding
+@[inherit_doc] scoped infixr:70 " ⅋ " => tensorObj
+@[inherit_doc] scoped infixr:81 " ◁' " => whiskerLeft
+@[inherit_doc] scoped infixl:81 " ▷' " => whiskerRight
+@[inherit_doc] scoped infixr:70 " ⅋ₘ " => tensorHom
+@[inherit_doc] scoped notation "𝟙' " C:arg => tensorUnit C
+@[inherit_doc] scoped notation "α'" => associator
+@[inherit_doc] scoped notation "λ'" => leftUnitor
+@[inherit_doc] scoped notation "ρ'" => rightUnitor
+@[inherit_doc] scoped notation "β'" => braiding
 
 end AltMonoidalCategory
 
 open AltMonoidalCategory
 
+/-- The cotensor bifunctor {lit}`⅋`. -/
 @[simps]
 def cotensor (𝒞 : Type*) [Category 𝒞] [MonoidalCategory (Cot 𝒞)] :
     𝒞 × 𝒞 ⥤ 𝒞 where
   obj X := X.fst ⅋ X.snd
-  map f := f.fst ⊗ₘ' f.snd
+  map f := f.fst ⅋ₘ f.snd
   map_id X := congr_arg Cot.ofCot
     ((tensor (Cot 𝒞)).map_id (Cot.cot X.fst, Cot.cot X.snd))
   map_comp {X Y Z} f g := congr_arg Cot.ofCot
@@ -87,8 +100,10 @@ Concretely, we only write the equations for $`δ_L^L`, and derive the others.
 class LinearlyDistributive (𝒞 : Type*)
     [Category 𝒞] [MonoidalCategory 𝒞] [MonoidalCategory (Cot 𝒞)]
     [SymmetricCategory 𝒞] [SymmetricCategory (Cot 𝒞)] where
+  /-- The linear distributor. -/
   distributor (A B C : 𝒞) : A ⊗ (B ⅋ C) ⟶ (A ⊗ B) ⅋ C
-  -- TODO: naturality
+  distributor_naturality {A A' B B' C C' : 𝒞} (f : A ⟶ A') (g : B ⟶ B') (h : C ⟶ C') :
+      distributor A B C ≫ ((f ⊗ₘ g) ⅋ₘ h) = (f ⊗ₘ (g ⅋ₘ h)) ≫ distributor A' B' C'
   /-- Cockett-Seely axiom 5. -/
   distributor_leftUnitor {A B : 𝒞} :
     distributor (𝟙_ 𝒞) A B ≫ ((λ_ A).hom ▷' B) = (λ_ (A ⅋ B)).hom
@@ -111,6 +126,7 @@ class Mix (𝒞 : Type*)
     [Category 𝒞] [MonoidalCategory 𝒞] [MonoidalCategory (Cot 𝒞)]
     [SymmetricCategory 𝒞] [SymmetricCategory (Cot 𝒞)]
     [LinearlyDistributive 𝒞] where
+  /-- The mix morphism. -/
   mix (𝒞) : 𝟙' 𝒞 ⟶ 𝟙_ 𝒞
   mix_property {A B : 𝒞} :
     (A ◁ (λ' B).inv) ≫ (A ◁ (mix ▷' B)) ≫
@@ -231,6 +247,29 @@ instance : SymmetricCategory (Cot (LinearCat.{u} 𝔸)) where
 set_option linter.style.multiGoal false in
 instance : LinearlyDistributive (LinearCat 𝔸) where
   distributor A B C := ⟨linearDistrib⟩
+  distributor_naturality {A A' B B' C C'} f g h := by
+    ext x
+    obtain ⟨x, y, hxy⟩ := x
+    induction y using Cotensor.inductionFresh (𝔸 := 𝔸) (supp x) with | h y z hx =>
+    rw [Finset.disjoint_iff_inter_eq_empty] at hx
+    rw [Nominal.fresh_iff, Cotensor.supp_mk] at hxy
+    have : supp (𝔸 := 𝔸) x ∩ supp y = ∅ := by
+      simp only [Cot.ofCot_mk, Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, not_and,
+        Finset.mem_symmDiff, not_or, Decidable.not_not] at hx hxy ⊢
+      aesop
+    have : supp (𝔸 := 𝔸) x ∩ supp z = ∅ := by
+      simp only [Cot.ofCot_mk, Finset.eq_empty_iff_forall_notMem, Finset.mem_inter, not_and,
+        Finset.mem_symmDiff, not_or, Decidable.not_not] at hx hxy ⊢
+      aesop
+    change
+      Cotensor.map (Tensor.mapₗ f.hom g.hom) h.hom (linearDistrib ⟨x, Cotensor.mk 𝔸 y z, _⟩) =
+      linearDistrib (Tensor.mapₗ f.hom (Cotensor.map g.hom h.hom) ⟨x, Cotensor.mk 𝔸 y z, _⟩)
+    simp only [Tensor.mapₗ_mk, Cotensor.map_mk]
+    rw [linearDistrib_eq, linearDistrib_eq]
+    · rfl
+    · rwa [Nominal.fresh_iff, supp_apply_eq, supp_apply_eq]
+    · rwa [Nominal.fresh_iff]
+    · rwa [Nominal.fresh_iff]
   distributor_leftUnitor {A B} := by
     ext x
     obtain ⟨x, y, h⟩ := x

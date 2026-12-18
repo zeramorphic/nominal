@@ -11,13 +11,11 @@ public section
 /-!
 # Junk functor
 
-This file introduces the *junk* functor `J : Nom -> Nom_=`,
+This file introduces the *junk* functor $`J : \mathbf{Nom} → \mathbf{Nom}_=`,
 defined on objects by `J A = A ⊗ Finset 𝔸`, and defined on morphisms
 in such a way that equivariant maps are transported to linear maps.
-Concretely, it is defined by
-```
-J (f : A -> B) (a, s) = (f a, |a| - |f a| + s)
-```
+Concretely, it is defined by:
+$$`J (A \xrightarrow{f} B) (a, s) = (f(a), |a| - |f(a)| + s)`
 -/
 
 variable {𝔸 : Type*} [DecidableEq 𝔸] {α β γ : Type*}
