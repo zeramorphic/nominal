@@ -77,7 +77,7 @@ theorem AddProd.ext [MulPerm 𝔸 α] [MulPerm 𝔸 β] (x y : α &[𝔸] β) :
   rfl
 
 instance [Infinite 𝔸] [Nominal 𝔸 α] [MulPerm 𝔸 β] : Nominal 𝔸 (α &[𝔸] β) where
-  finsupp x := .liftNominal (AddProd.fst (𝔸 := 𝔸)) (supp (AddProd.fst x)) rfl
+  finsupp x := Finsupp.liftNominal (AddProd.fst (𝔸 := 𝔸)) (supp (AddProd.fst x)) rfl
 
 theorem AddProd.supp_fst_eq_supp_snd [Infinite 𝔸] [Nominal 𝔸 α] [Nominal 𝔸 β] (x : α &[𝔸] β) :
     supp (𝔸 := 𝔸) (fst x) = supp (snd x) := by

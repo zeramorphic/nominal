@@ -110,21 +110,18 @@ theorem finfun_perm {n : ℕ} (π : Finperm 𝔸) (f : Fin n ↪ 𝔸) (i : Fin 
     (π ⬝ f) i = π ⬝ f i :=
   rfl
 
-def finfunSupp (n : ℕ) : (Fin n ↪ 𝔸) →ₗ[𝔸] Finset 𝔸 where
-  toFun f := Finset.map f Finset.univ
-  map_perm' π f := by
-    ext a
-    simp only [Finset.mem_map, Finset.mem_univ, finfun_perm, Finperm.perm_name_eq, true_and,
-      Finset.mem_perm, ← Finperm.inv_apply_eq_iff_eq, inv_inv]
-  supports_of_map_supports' f s hs π hπ := by
-    ext i
-    have := supp_subset _ hs
-    simp only [Finset.supp_name_eq, LinearMap.refl_apply, Finset.subset_iff, Finset.mem_map,
-      Finset.mem_univ, true_and, forall_exists_index, forall_apply_eq_imp_iff] at this
-    exact hπ _ (this i)
-
 instance (n : ℕ) : Nominal 𝔸 (Fin n ↪ 𝔸) where
-  finsupp f := Finsupp.liftNominal (finfunSupp n) (finfunSupp n f) (by simp)
+  finsupp := Finsupp.liftFinset (Finset.map · Finset.univ)
+    (by
+      intro π f
+      ext a
+      simp only [Finset.mem_map, Finset.mem_univ, finfun_perm, Finperm.perm_name_eq, true_and,
+        Finset.mem_perm, ← Finperm.inv_apply_eq_iff_eq, inv_inv])
+    (by
+      intro f π hπ
+      ext i
+      apply hπ
+      simp)
 
 theorem finfunSupp_def (n : ℕ) (f : Fin n ↪ 𝔸) :
     supp f = Finset.map f Finset.univ :=

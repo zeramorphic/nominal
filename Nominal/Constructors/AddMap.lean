@@ -25,11 +25,14 @@ We could write this in such a way that {lean}`α` and {lean}`β` need not be nom
 but it's more of a hassle to do so. -/
 structure AddMap (𝔸 : Type*) [DecidableEq 𝔸] [Infinite 𝔸]
     (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] where
+  /-- The support of this map and the elements of its domain. -/
   supp' : Finset 𝔸
+  /-- The underlying function. -/
   toFun (x : α) : supp x = supp' → β
   map_supp' (x : α) (hx : supp x = supp') :
     supp (toFun x hx) = supp'
 
+@[inherit_doc]
 notation:25 (name := AddMapNotation) α " →&[" 𝔸:25 "] " β:0 => AddMap 𝔸 α β
 
 protected theorem AddMap.ext' {f g : α →&[𝔸] β}
@@ -49,42 +52,36 @@ instance : MulPerm 𝔸 (α →&[𝔸] β) where
   one_perm _ := by apply AddMap.ext' <;> simp
   mul_perm _ _ _ := by apply AddMap.ext' <;> simp
 
-@[expose]
-def AddMap.supp'' : (α →&[𝔸] β) →ₗ[𝔸] Finset 𝔸 where
-  toFun f := f.supp'
-  map_perm' _ _ := rfl
-  supports_of_map_supports' f s hs := by
-    simp only [Finset.supports_iff, supp_name_eq, Finset.singleton_subset_iff] at hs
-    intro π hπ
-    apply AddMap.ext'
-    · ext a
-      change a ∈ π ⬝ f.supp' ↔ _
-      simp only [Finset.mem_perm, Finperm.perm_name_eq]
-      constructor
-      · intro ha
-        have := hπ (π⁻¹ a) (hs (π⁻¹ a) ha)
-        simp only [Finperm.apply_inv_self] at this
-        rwa [this]
-      · intro ha
-        rw [← hπ a (hs a ha)]
-        simpa
-    · intro x hf hg
-      change π ⬝ _ = _
-      have : supp (π⁻¹ ⬝ x) = f.supp' := by
-        rw [map_perm, hf]
-        apply inv_perm_perm
-      rw [supp_supports (f.toFun (π⁻¹ ⬝ x) this) π]
-      · congr
-        apply supp_supports
-        intro a ha
-        rw [hg] at ha
-        conv_lhs => rw [← hπ a (hs a ha), Finperm.inv_apply_self]
-      · intro a ha
-        rw [f.map_supp'] at ha
-        rw [hπ a (hs a ha)]
-
 instance : Nominal 𝔸 (α →&[𝔸] β) where
-  finsupp f := Finsupp.liftNominal (AddMap.supp'' (𝔸 := 𝔸)) f.supp' (by simp; rfl)
+  finsupp := Finsupp.liftFinset AddMap.supp' (λ _ _ ↦ rfl)
+    (by
+      intro f π hπ
+      apply AddMap.ext'
+      · ext a
+        change a ∈ π ⬝ f.supp' ↔ _
+        simp only [Finset.mem_perm, Finperm.perm_name_eq]
+        constructor
+        · intro ha
+          have := hπ (π⁻¹ a) ha
+          simp only [Finperm.apply_inv_self] at this
+          rwa [this]
+        · intro ha
+          rw [← hπ a ha]
+          simpa
+      · intro x hf hg
+        change π ⬝ _ = _
+        have : supp (π⁻¹ ⬝ x) = f.supp' := by
+          rw [map_perm, hf]
+          apply inv_perm_perm
+        rw [supp_supports (f.toFun (π⁻¹ ⬝ x) this) π]
+        · congr
+          apply supp_supports
+          intro a ha
+          rw [hg] at ha
+          conv_lhs => rw [← hπ a ha, Finperm.inv_apply_self]
+        · intro a ha
+          rw [f.map_supp'] at ha
+          rw [hπ a ha])
 
 @[simp]
 theorem AddMap.supp_mk_eq (s f h) :

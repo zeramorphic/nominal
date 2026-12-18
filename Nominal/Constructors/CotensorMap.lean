@@ -70,27 +70,22 @@ theorem CotensorMap.perm_apply (f : α →⅋[𝔸] β) (x : α) (π : Finperm �
     (π ⬝ f) x = π ⬝ f (π⁻¹ ⬝ x) :=
   rfl
 
-@[expose]
-def CotensorMap.supp'' : (α →⅋[𝔸] β) →ₗ[𝔸] Finset 𝔸 where
-  toFun f := f.supp'
-  map_perm' _ _ := rfl
-  supports_of_map_supports' f s hs π hπ := by
-    simp only [Finset.supports_iff, supp_name_eq, Finset.singleton_subset_iff] at hs
-    apply CotensorMap.ext'
-    · apply supp_supports
-      simp only [Finset.supp_eq, Finset.biUnion_supp_name]
-      grind
-    · intro x
-      simp only [CotensorMap.perm_apply]
-      have := f.map_perm' π⁻¹ ?_ x
-      · rw [CotensorMap.toFun_eq_coe] at this
-        rw [this, CotensorMap.toFun_eq_coe, perm_inv_perm]
-      · intro a ha
-        conv_lhs => rw [← hπ a (by grind), Finperm.inv_apply_self]
-
 instance (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] :
     Nominal 𝔸 (CotensorMap 𝔸 α β) where
-  finsupp f := Finsupp.liftNominal (CotensorMap.supp'' (𝔸 := 𝔸)) f.supp' (by simp; rfl)
+  finsupp := Finsupp.liftFinset CotensorMap.supp' (λ _ _ ↦ rfl)
+    (by
+      intro f π hπ
+      apply CotensorMap.ext'
+      · apply supp_supports
+        simp only [Finset.supp_eq, Finset.biUnion_supp_name]
+        grind
+      · intro x
+        simp only [CotensorMap.perm_apply]
+        have := f.map_perm' π⁻¹ ?_ x
+        · rw [CotensorMap.toFun_eq_coe] at this
+          rw [this, CotensorMap.toFun_eq_coe, perm_inv_perm]
+        · intro a ha
+          conv_lhs => rw [← hπ a (by grind), Finperm.inv_apply_self])
 
 @[ext]
 theorem CotensorMap.ext (f g : α →⅋[𝔸] β)

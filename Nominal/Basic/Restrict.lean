@@ -78,25 +78,18 @@ instance : MulPerm 𝔸 (CorestrictR s α) where
     congr 1
     aesop
 
-/-- Utility definition for the nominal instance on {name}`CorestrictR`. -/
-def CorestrictR.supp'' :
-    CorestrictR s α →ₗ[𝔸] Finset 𝔸 where
-  toFun := CorestrictR.supp'
-  map_perm' _ _ := rfl
-  supports_of_map_supports' x t ht π hπ := by
-    apply ext' (ht π hπ)
-    intro e
-    change x.get' _ = x.get' _
-    congr 1
-    apply FinpermBij.ext
-    intro a ha
-    simp only [FinpermBij.trans_apply, FinpermBij.apply_mk, Finperm.perm_name_eq,
-      Finperm.coe_one, id_eq]
-    rw [supports_iff, Finset.supp_name_eq, LinearMap.refl_apply] at ht
-    simp [hπ a (ht ha)]
-
 instance : Nominal 𝔸 (CorestrictR s α) where
-  finsupp x := Finsupp.liftNominal CorestrictR.supp'' x.supp' (by simp; rfl)
+  finsupp := Finsupp.liftFinset CorestrictR.supp' (λ _ _ ↦ rfl)
+    (by
+      intro x π hπ
+      apply CorestrictR.ext' (supp_supports x.supp' π (by simp_all))
+      intro e
+      change x.get' _ = x.get' _
+      congr 1
+      apply FinpermBij.ext
+      intro a ha
+      simp only [FinpermBij.trans_apply, FinpermBij.apply_mk, Finperm.perm_name_eq, hπ a ha,
+        Finperm.coe_one, id_eq])
 
 /-- Given an equivalence {lit}`supp' ≃ s`, produce some element of {lean}`α`.
 Note in particular that if {lit}`supp'` and {lean}`s` have different cardinalities,
@@ -245,27 +238,20 @@ instance : MulPerm 𝔸 (CorestrictL s α) where
     case h₂ => simp
     case h₃ => aesop
 
-/-- Utility definition for the nominal instance on {name}`CorestrictL`. -/
-def CorestrictL.supp'' :
-    CorestrictL s α →ₗ[𝔸] Finset 𝔸 where
-  toFun := CorestrictL.supp'
-  map_perm' _ _ := rfl
-  supports_of_map_supports' x t ht π hπ := by
-    apply ext'
-    case h₁ => rfl
-    case h₂ => exact ht π hπ
-    case h₃ =>
-      ext a ha
-      change ((x.e'.trans _).trans _).apply _ _ = _
-      simp only [FinpermBij.trans_apply, FinpermBij.apply_mk, Finperm.perm_name_eq,
-        Finperm.coe_one, id_eq]
-      apply hπ
-      rw [supports_iff, Finset.supp_name_eq, LinearMap.refl_apply] at ht
-      apply ht
-      exact x.e'.apply_mem a ha
-
 instance : Nominal 𝔸 (CorestrictL s α) where
-  finsupp x := Finsupp.liftNominal CorestrictL.supp'' x.supp' (by simp; rfl)
+  finsupp := Finsupp.liftFinset CorestrictL.supp' (λ _ _ ↦ rfl)
+    (by
+      intro x π hπ
+      apply CorestrictL.ext'
+      case h₁ => rfl
+      case h₂ => exact supp_supports _ π (by simp_all)
+      case h₃ =>
+        ext a ha
+        change ((x.e'.trans _).trans _).apply _ _ = _
+        simp only [FinpermBij.trans_apply, FinpermBij.apply_mk, Finperm.perm_name_eq,
+          Finperm.coe_one, id_eq]
+        apply hπ
+        exact x.e'.apply_mem a ha)
 
 omit [Infinite 𝔸] in
 @[simp]

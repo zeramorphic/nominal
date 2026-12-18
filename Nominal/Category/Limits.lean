@@ -271,29 +271,26 @@ theorem LinearCat.Colimit'.perm_def (π : Finperm 𝔸) (x : Colimit.{u} K) :
     Quot.map (λ x ↦ ⟨x.j, π ⬝ x.x⟩) (by rintro ⟨j₁, x₁⟩ ⟨j₂, x₂⟩ ⟨f, h⟩; use f; simp_all) x :=
   rfl
 
-def LinearCat.Colimit.supp' :
-    Colimit.{u} K →ₗ[𝔸] Finset 𝔸 where
-  toFun := Quot.lift (λ x ↦ supp x.x) (by rintro ⟨j₁, x₁⟩ ⟨j₂, x₂⟩ ⟨f, h⟩; rw [← h, supp_apply_eq])
-  map_perm' π x := by
-    induction x using Quot.induction_on with | h x =>
-    obtain ⟨j, x⟩ := x
-    erw [LinearCat.Colimit'.perm_def, Quot.map]
-    simp
-  supports_of_map_supports' x s hs := by
-    induction x using Quot.induction_on with | h x =>
-    simp only [Finset.supports_iff, supp_name_eq, Finset.singleton_subset_iff] at hs
-    obtain ⟨j, x⟩ := x
-    intro π hπ
-    erw [LinearCat.Colimit'.perm_def, Quot.map]
-    apply Quot.sound
-    use 𝟙 j
-    simp only [CategoryTheory.Functor.map_id, hom_id, map_perm, LinearMap.refl_apply]
-    apply supp_supports x π
-    aesop
-
 instance : Nominal 𝔸 (LinearCat.Colimit.{u} K) where
-  finsupp x := Finsupp.liftNominal
-    (LinearCat.Colimit.supp' K) (LinearCat.Colimit.supp' K x) (by simp)
+  finsupp := Finsupp.liftFinset
+    (Quot.lift (λ x ↦ supp x.x) (by rintro ⟨j₁, x₁⟩ ⟨j₂, x₂⟩ ⟨f, h⟩; rw [← h, supp_apply_eq]))
+    (by
+      intro π x
+      induction x using Quot.induction_on with | h x =>
+      obtain ⟨j, x⟩ := x
+      erw [LinearCat.Colimit'.perm_def, Quot.map]
+      simp)
+    (by
+      intro x
+      induction x using Quot.induction_on with | h x =>
+      obtain ⟨j, x⟩ := x
+      intro π hπ
+      erw [LinearCat.Colimit'.perm_def, Quot.map]
+      apply Quot.sound
+      use 𝟙 j
+      simp only [CategoryTheory.Functor.map_id, hom_id, map_perm]
+      apply supp_supports x π
+      aesop)
 
 theorem LinearCat.Colimit'.mk_supp (x : Colimit'.{u} K) :
     supp (𝔸 := 𝔸) (α := Colimit.{u} K) (Quot.mk _ x) = supp x.x :=

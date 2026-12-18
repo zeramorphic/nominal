@@ -30,23 +30,16 @@ theorem Sigma.perm_snd [(x : α) → MulPerm 𝔸 (β x)] (π : Finperm 𝔸) (z
     (π ⬝ z).snd = π ⬝ z.snd :=
   rfl
 
-def Sigma.supp' [Infinite 𝔸] [(x : α) → Nominal 𝔸 (β x)] :
-    (x : α) × β x →ₗ[𝔸] Finset 𝔸 where
-  toFun z := supp z.snd
-  map_perm' π z := by erw [map_perm supp π z.snd]
-  supports_of_map_supports' x s h π hπ := by
-    ext
-    · rfl
-    simp only [perm_fst, perm_snd, heq_eq_eq]
-    apply supp_supports
-    intro a ha
-    apply hπ a
-    apply supp_subset _ h
-    aesop
-
 instance [Infinite 𝔸] [(x : α) → Nominal 𝔸 (β x)] : Nominal 𝔸 ((x : α) × β x) where
-  finsupp z := Finsupp.liftNominal Sigma.supp' (supp z.snd)
-    (by simp [Sigma.supp']; rfl)
+  finsupp := Finsupp.liftFinset (λ x ↦ supp x.snd) (λ π z ↦ by erw [map_perm supp π z.snd])
+    (by
+      intro x π hπ
+      ext
+      · rfl
+      simp only [Sigma.perm_fst, Sigma.perm_snd, heq_eq_eq]
+      apply supp_supports
+      intro a ha
+      exact hπ a ha)
 
 @[simp]
 theorem Sigma.supp_eq [Infinite 𝔸] [(x : α) → Nominal 𝔸 (β x)]

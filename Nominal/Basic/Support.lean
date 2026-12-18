@@ -303,6 +303,18 @@ def Finsupp.liftNominal [Infinite 𝔸] [HasPerm 𝔸 α] [Nominal 𝔸 β]
     {x : α} (t : Finset 𝔸) (h : supp (f x) = t) : Finsupp 𝔸 x :=
   Finsupp.lift ((Nominal.finsupp (f x)).change t h)
 
+/-- The _nominal lifting lemma:_ if {lean}`f x` supports {lean}`x` for all {lean}`x`,
+then {lean}`x` has minimum support {lean}`f x`.
+This is a useful lemma for building {lean}`Nominal` instances. -/
+@[expose]
+def Finsupp.liftFinset [Infinite 𝔸] [HasPerm 𝔸 α]
+    (f : α → Finset 𝔸)
+    (hf₁ : ∀ (π : Finperm 𝔸), ∀ (x : α), f (π ⬝ x) = π ⬝ f x)
+    (hf₂ : ∀ x, Supports (f x) x) (x : α) : Finsupp 𝔸 x :=
+  Finsupp.lift
+    (f := LinearMap.mk ⟨f, hf₁⟩ (by intro x s hs; apply (hf₂ x).mono; aesop))
+    ((Nominal.finsupp (f x)).change (f x) (by change supp (f x) = f x; simp))
+
 theorem Finsupp.transpositionAux {α : Type*} [MulPerm 𝔸 α]
     {F : Type*} (t : F) [EquivariantClass F 𝔸 α (Finset 𝔸)]
     (h : ∀ x : α, ∀ a ∉ t x, ∀ b ∉ t x, .swap a b ⬝ x = x) (x : α) :

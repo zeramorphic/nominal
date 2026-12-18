@@ -73,33 +73,27 @@ instance [MulPerm 𝔸 α] [MulPerm 𝔸 β] : MulPerm 𝔸 (α →ᵢₗ[𝔸] 
   one_perm := by intro; exact InternalLinearMap.ext' (by simp) (by simp)
   mul_perm := by intros; exact InternalLinearMap.ext' (by simp) (by simp)
 
-def InternalLinearMap.supp'' [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] :
-    (α →ᵢₗ[𝔸] β) →ₗ[𝔸] Finset 𝔸 where
-  toFun f := f.supp'
-  map_perm' _ _ := rfl
-  supports_of_map_supports' f s hs := by
-    simp only [Finset.supports_iff, supp_name_eq, Finset.singleton_subset_iff] at hs
-    intro π hπ
-    apply InternalLinearMap.ext'
-    · ext a
-      change a ∈ π ⬝ f.supp' ↔ _
-      simp only [Finset.mem_perm, Finperm.perm_name_eq]
-      constructor
-      · intro ha
-        have := hπ (π⁻¹ a) (hs (π⁻¹ a) ha)
-        simp only [Finperm.apply_inv_self] at this
-        rwa [this]
-      · intro ha
-        rw [← hπ a (hs a ha)]
-        simpa
-    · intro x hf hg
-      have := f.map_perm' (π⁻¹ ⬝ x) π (by aesop) ?_ (by simpa)
-      · simp only [perm_inv_perm] at this
-        rw [this]
-        rfl
-
 instance [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β] : Nominal 𝔸 (α →ᵢₗ[𝔸] β) where
-  finsupp f := Finsupp.liftNominal (InternalLinearMap.supp'' (𝔸 := 𝔸)) f.supp' (by simp; rfl)
+  finsupp := Finsupp.liftFinset InternalLinearMap.supp' (λ _ _ ↦ rfl)
+    (by
+      intro f π hπ
+      apply InternalLinearMap.ext'
+      · ext a
+        change a ∈ π ⬝ f.supp' ↔ _
+        simp only [Finset.mem_perm, Finperm.perm_name_eq]
+        constructor
+        · intro ha
+          have := hπ (π⁻¹ a) ha
+          simp only [Finperm.apply_inv_self] at this
+          rwa [this]
+        · intro ha
+          rw [← hπ a ha]
+          simpa
+      · intro x hf hg
+        have := f.map_perm' (π⁻¹ ⬝ x) π (by aesop) ?_ (by simpa)
+        · simp only [perm_inv_perm] at this
+          rw [this]
+          rfl)
 
 @[simp]
 theorem InternalLinearMap.supp_mk_eq [Infinite 𝔸] [MulPerm 𝔸 α] [MulPerm 𝔸 β]

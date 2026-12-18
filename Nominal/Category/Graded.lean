@@ -293,25 +293,20 @@ theorem GradedR.perm_val {S : Grade} {α : Type*} [Nominal 𝔸 α]
     (π ⬝ x).val.get h = π ⬝ x.val.get h :=
   rfl
 
-def GradedR.supp' {S : Grade} {α : Type*} [Nominal 𝔸 α] :
-    GradedR 𝔸 S α →ₗ[𝔸] Finset 𝔸 where
-  toFun x := x.set
-  map_perm' := by aesop
-  supports_of_map_supports' := by
-    intro x s hs π hπ
-    ext : 1
-    · exact hs π hπ
-    · apply Part.ext'
-      · rfl
-      intro hπx hx
-      simp only [perm_val]
-      apply supp_supports
-      rw [x.supp_val]
-      rw [supports_iff] at hs
-      aesop
-
 instance {S : Grade} {α : Type*} [Nominal 𝔸 α] : Nominal 𝔸 (GradedR 𝔸 S α) where
-  finsupp x := Finsupp.liftNominal GradedR.supp' x.set (by simp [GradedR.supp'])
+  finsupp := Finsupp.liftFinset GradedR.set (by aesop)
+    (by
+      intro x π hπ
+      ext : 1
+      · apply supp_supports
+        aesop
+      · apply Part.ext'
+        · rfl
+        intro hπx hx
+        simp only [GradedR.perm_val]
+        apply supp_supports
+        rw [x.supp_val]
+        aesop)
 
 @[simps!]
 def GradedR.map {S : Grade} {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β]
