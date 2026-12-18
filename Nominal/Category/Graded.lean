@@ -13,6 +13,8 @@ import Mathlib.Tactic.TypeStar
 
 /-!
 # Graded comonads
+
+We show that {lit}`!` forms a graded comonad on $`\mathbf{Nom}_=`.
 -/
 
 universe u u₀
@@ -22,12 +24,19 @@ variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 
 attribute [local instance] endofunctorMonoidalCategory
 
+/-- A _grade_ {lit}`S` is a set of natural numbers.
+An element of a nominal set {lit}`x : α` is {lit}`S`-graded if the number of resources
+contained in {lit}`x` is an element of {lit}`S`, or formally, {lit}`(supp x).card ∈ S`. -/
 structure Grade where
+  /-- The underlying set of natural numbers. -/
   set : Set ℕ
 
+/-- The complement of a grade. {lit}`x` is {lean}`S`-graded if and only if it is not
+{lean}`S.compl`-graded. -/
 def Grade.compl (S : Grade) : Grade where
   set := S.setᶜ
 
+/-- We define the morphisms of grades as the set inclusions. -/
 @[ext, nolint structureInType]
 structure Grade.Hom (S T : Grade) : Type where
   h : S.set ⊆ T.set
@@ -37,6 +46,7 @@ instance : Category Grade where
   id _ := ⟨subset_rfl⟩
   comp f g := ⟨subset_trans f.h g.h⟩
 
+/-- Grades are isomorphic precisely if they are equal. -/
 def Grade.mkIso {S T : Grade} (h : S.set = T.set) : S ≅ T := {
   hom := ⟨by rw [h]⟩
   inv := ⟨by rw [h]⟩
@@ -53,8 +63,11 @@ instance : MonoidalCategory Grade where
   whiskerRight f U := ⟨Set.inter_subset_inter f.h subset_rfl⟩
 
 variable (𝔸) in
+/-- The collection of {lean}`S`-graded elements of {lean}`α` is the set of elements
+{given}`x : α` for which {lean}`(supp (𝔸 := 𝔸) x).card ∈ S.set`. -/
 @[ext]
 structure Graded (S : Grade) (α : Type*) [Nominal 𝔸 α] where
+  /-- The underlying value. -/
   val : α
   supp_card : (supp (𝔸 := 𝔸) val).card ∈ S.set
 
@@ -68,6 +81,7 @@ theorem Graded.perm_val {S : Grade} {α : Type*} [Nominal 𝔸 α] (π : Finperm
     (π ⬝ x).val = π ⬝ x.val :=
   rfl
 
+/-- Gadget to define the nominal instance on {name}`Graded`. -/
 def Graded.supp' {S : Grade} {α : Type*} [Nominal 𝔸 α] :
     Graded 𝔸 S α →ₗ[𝔸] α where
   toFun x := x.val
@@ -84,6 +98,7 @@ theorem Graded.supp_def {S : Grade} {α : Type*} [Nominal 𝔸 α] (x : Graded �
     supp (𝔸 := 𝔸) x = supp x.val :=
   rfl
 
+/-- {name}`Graded` is functorial with respect to linear morphisms. -/
 def Graded.map {S : Grade} {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} (f : F) [LinearClass F 𝔸 α β] :
     Graded 𝔸 S α →ₗ[𝔸] Graded 𝔸 S β :=
@@ -91,12 +106,14 @@ def Graded.map {S : Grade} {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β]
     ⟨λ x ↦ ⟨f x.val, by rw [supp_apply_eq]; exact x.supp_card⟩, λ π hπ ↦ Graded.ext (by simp)⟩
     (by simp [Graded.supp_def, supp_apply_eq])
 
+/-- If {lit}`S ⊆ T`, there's an inclusion {lit}`Graded S α ↪ Graded T α`. -/
 def Graded.hom {S T : Grade} {α : Type*} [Nominal 𝔸 α] (h : S ⟶ T) :
     Graded 𝔸 S α →ₗ[𝔸] Graded 𝔸 T α :=
   LinearMap.mkOfSuppEq
     ⟨λ x ↦ ⟨x.val, h.h x.supp_card⟩, λ π hπ ↦ Graded.ext (by simp)⟩
     (by simp [Graded.supp_def])
 
+/-- {name}`Graded` is bifunctorial in both grades and linear morphisms. -/
 @[simps]
 def graded : Grade ⥤ LinearCat 𝔸 ⥤ LinearCat 𝔸 where
   obj S := {
@@ -107,12 +124,14 @@ def graded : Grade ⥤ LinearCat 𝔸 ⥤ LinearCat 𝔸 where
     app A := ⟨Graded.hom h⟩
   }
 
+/-- The unit isomorphism. -/
 def Graded.unitEquiv {α : Type*} [Nominal 𝔸 α] :
     α ≃[𝔸] Graded 𝔸 (𝟙_ Grade) α where
   toFun x := ⟨x, by simp⟩
   invFun x := x.val
   map_perm' := by aesop
 
+/-- The multiplication isomorphism. -/
 def Graded.compEquiv {S T : Grade} {α : Type*} [Nominal 𝔸 α] :
     Graded 𝔸 T (Graded 𝔸 S α) ≃[𝔸] Graded 𝔸 (S ⊗ T) α where
   toFun x := ⟨x.val.val, by
@@ -136,6 +155,8 @@ instance gradedMonoidal : (graded (𝔸 := 𝔸)).Monoidal :=
     μIso S T := NatIso.ofComponents (λ A ↦ LinearCat.mkIso Graded.compEquiv) (by aesop)
   }
 
+/-- Comonads on {lean}`𝒞` are just monads on {lean}`𝒞ᵒᵖ`...
+and the category of such comonads is op-equivalent to the category of such monads. -/
 def _root_.CategoryTheory.comonadEquiv {𝒞 : Type*} [Category 𝒞] : Comonad 𝒞 ≌ (Monad 𝒞ᵒᵖ)ᵒᵖ where
   functor := {
     obj G := ⟨CategoryTheory.Monad.mk
@@ -199,6 +220,7 @@ instance {𝒞 : Type*} [Category 𝒞] : (Functor.opUnopEquiv 𝒞 𝒞).IsMono
     change 𝟙 _ = (_ ≫ 𝟙 _) ≫ 𝟙 _
     simp [Functor.opUnopEquiv]
 
+/-- Oh, comonads are just comonoids in the category of endofunctors! -/
 @[simps!]
 def _root_.CategoryTheory.Comonad.comonadComonEquiv {𝒞 : Type*} [Category 𝒞] :
     Comonad 𝒞 ≌ Comon (𝒞 ⥤ 𝒞) :=
@@ -210,6 +232,7 @@ instance (S : Grade) : ComonObj S where
   counit := ⟨by simp⟩
   comul := ⟨by simp⟩
 
+/-- Every grade has a unique comonoid structure. -/
 def comonGradeEquiv : Comon Grade ≌ Grade where
   functor := Comon.forget Grade
   inverse := {
@@ -222,16 +245,20 @@ def comonGradeEquiv : Comon Grade ≌ Grade where
   }) (by aesop)
   counitIso := Iso.refl _
 
+/-- Given any grade {lit}`S`, {lit}`!_S` is a comonad on $`\mathbf{Nom}_=`. -/
 def gradeComonad : Grade ⥤ Comonad (LinearCat 𝔸) :=
     comonGradeEquiv.inverse ⋙ (graded (𝔸 := 𝔸)).mapComon ⋙ Comonad.comonadComonEquiv.inverse
 
+/-- This is the functor that maps {lit}`S` to {lit}`!_S (Finset 𝔸)`. -/
 def gradeToLinearCat : Grade ⥤ LinearCat 𝔸 where
   obj S := (graded.obj S).obj ⟨Finset 𝔸⟩
   map f := (graded.map f).app _
 
+/-- An alternative definition of {lit}`graded`. -/
 def graded' : Grade ⥤ LinearCat.{u₀} 𝔸 ⥤ LinearCat.{u₀} 𝔸 :=
   gradeToLinearCat ⋙ addProd
 
+/-- The two definitions of {name}`graded` coincide. -/
 def Graded.equiv {S : Grade} {α : Type*} [Nominal 𝔸 α] :
     Graded 𝔸 S α ≃[𝔸] Graded 𝔸 S (Finset 𝔸) &[𝔸] α where
   toFun x := {
@@ -253,6 +280,7 @@ def Graded.equiv {S : Grade} {α : Type*} [Nominal 𝔸 α] :
     · rfl
   map_perm' := by aesop
 
+/-- The two definitions of {name}`graded` coincide. -/
 @[simps!]
 def gradeIso : graded (𝔸 := 𝔸) ≅ graded' :=
   NatIso.ofComponents (λ S ↦ NatIso.ofComponents
@@ -272,8 +300,11 @@ variable (𝔸) in
 avoiding as much type dependency as possible. -/
 @[ext]
 structure GradedR (S : Grade) (α : Type*) [Nominal 𝔸 α] where
+  /-- The support of a hypothetical element of {lit}`α`. -/
   set : Finset 𝔸
+  /-- An actual element of {lit}`α` with support equal to {lit}`set`, if one indeed exists. -/
   val : Part α
+  /-- We only allow elements if {lit}`set`'s cardinality is an element of {lit}`S`. -/
   val_prop : val.Dom ↔ set.card ∈ S.set
   supp_val : ∀ h, supp (val.get h) = set
 
@@ -308,6 +339,7 @@ instance {S : Grade} {α : Type*} [Nominal 𝔸 α] : Nominal 𝔸 (GradedR 𝔸
         rw [x.supp_val]
         aesop)
 
+/-- {name}`GradedR` is functorial. -/
 @[simps!]
 def GradedR.map {S : Grade} {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β]
     {F : Type*} [LinearClass F 𝔸 α β] (f : F) :
@@ -328,6 +360,7 @@ def GradedR.map {S : Grade} {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β]
       · simp [Part.map]⟩
     (λ _ ↦ rfl)
 
+/-- {name}`GradedR` is op-functorial in grade inclusions. -/
 @[simps!]
 def GradedR.hom {S T : Grade} {α : Type*} [Nominal 𝔸 α] (h : S ⟶ T) :
     GradedR 𝔸 T α →ₗ[𝔸] GradedR 𝔸 S α :=
@@ -348,6 +381,7 @@ def GradedR.hom {S T : Grade} {α : Type*} [Nominal 𝔸 α] (h : S ⟶ T) :
       · simp⟩
     (λ _ ↦ rfl)
 
+/-- The {name}`GradedR` bifunctor. -/
 def gradedR : Gradeᵒᵖ ⥤ LinearCat 𝔸 ⥤ LinearCat 𝔸 where
   obj S := {
     obj A := ⟨GradedR 𝔸 S.unop A⟩
@@ -379,6 +413,7 @@ def gradedR : Gradeᵒᵖ ⥤ LinearCat 𝔸 ⥤ LinearCat 𝔸 where
       · intros
         rfl
 
+/-- The {name}`GradedR` adjunction unit. -/
 @[simps!]
 def Graded.unit (S : Grade) (α : Type*) [Nominal 𝔸 α] :
     α →ₗ[𝔸] GradedR 𝔸 S (Graded 𝔸 S α) :=
@@ -401,12 +436,14 @@ def Graded.unit (S : Grade) (α : Type*) [Nominal 𝔸 α] :
           rfl⟩
     (λ _ ↦ rfl)
 
+/-- The {name}`GradedR` adjunction counit. -/
 def Graded.counit (S : Grade) (α : Type*) [Nominal 𝔸 α] :
     Graded 𝔸 S (GradedR 𝔸 S α) →ₗ[𝔸] α :=
   LinearMap.mkOfSuppEq
     ⟨λ x ↦ x.val.val.get (by rw [x.val.val_prop]; exact x.supp_card), λ π x ↦ rfl⟩
     (λ x ↦ by rw [x.supp_def, EquivariantMap.mk_map, x.val.supp_val]; rfl)
 
+/-- The {name}`GradedR` adjunction. -/
 def gradeAdjoint (S : Grade) : (graded (𝔸 := 𝔸)).obj S ⊣ gradedR.obj (.op S) where
   unit := {
     app A := ⟨Graded.unit S A⟩

@@ -47,6 +47,7 @@ theorem Sigma.supp_eq [Infinite 𝔸] [(x : α) → Nominal 𝔸 (β x)]
     supp (𝔸 := 𝔸) z = supp z.snd :=
   rfl
 
+/-- Transport a {lit}`Σ` type along an equivalence (left-hand side). -/
 def Sigma.linearEquiv {α' : Type*}
     [(x : α) → Nominal 𝔸 (β x)] (e : α' ≃ α) :
     (x' : α') × β (e x') ≃[𝔸] (x : α) × β x where
@@ -56,6 +57,7 @@ def Sigma.linearEquiv {α' : Type*}
   right_inv z := by ext <;> simp
   map_perm' π z := rfl
 
+/-- Transport a {lit}`Σ` type along an equivalence (right-hand side). -/
 def Sigma.equiv {γ : α → Type*}
     (e : (x : α) → β x ≃ γ x) :
     (x : α) × β x ≃ (x : α) × γ x where
@@ -64,6 +66,7 @@ def Sigma.equiv {γ : α → Type*}
   left_inv x := by ext <;> simp
   right_inv x := by ext <;> simp
 
+/-- Transport a {lit}`Σ` type along a linear equivalence (right-hand side). -/
 def Sigma.mapEquiv {γ : α → Type*}
     [(x : α) → Nominal 𝔸 (β x)] [(x : α) → Nominal 𝔸 (γ x)]
     (e : (x : α) → β x ≃[𝔸] γ x) :
@@ -78,6 +81,7 @@ def Sigma.mapEquiv {γ : α → Type*}
     simp only [perm_fst, perm_snd, heq_eq_eq]
     exact (e x.fst).map_perm' π x.2
 
+/-- {lit}`Σ` types commute with sums on the left. -/
 def Sigma.commutesSumLeft {α α' : Type*} {β : α ⊕ α' → Type*}
     [(x : _) → Nominal 𝔸 (β x)] :
     (x : α ⊕ α') × β x ≃[𝔸] (x : α) × β (.inl x) ⊕ (x : α') × β (.inr x) where
@@ -91,6 +95,7 @@ def Sigma.commutesSumLeft {α α' : Type*} {β : α ⊕ α' → Type*}
   right_inv := by rintro (⟨x, y⟩ | ⟨x, y⟩) <;> rfl
   map_perm' := by aesop
 
+/-- {lit}`Σ` types commute with sums on the right. -/
 def Sigma.commutesSumRight {γ : α → Type*}
     [(x : α) → Nominal 𝔸 (β x)] [(x : α) → Nominal 𝔸 (γ x)] :
     (x : α) × (β x ⊕ γ x) ≃[𝔸] (x : α) × β x ⊕ (x : α) × γ x where
@@ -104,6 +109,7 @@ def Sigma.commutesSumRight {γ : α → Type*}
   right_inv := by rintro (⟨x, y⟩ | ⟨x, y⟩) <;> rfl
   map_perm' := by aesop
 
+/-- Associativity for nominal {lit}`Σ` types. -/
 def Sigma.sigmaSigma {α : Type*} {β : α → Type*} {γ : (x : α) → β x → Type*}
     [(x : α) → (y : β x) → Nominal 𝔸 (γ x y)] :
     (x : α) × (y : β x) × γ x y ≃[𝔸]

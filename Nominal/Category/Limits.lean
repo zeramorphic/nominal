@@ -10,7 +10,7 @@ import Aesop.Main
 @[expose] public section
 
 /-!
-# Limits and colimits in $`\mathbf{Nom}` and $`\mathbf{Nom_=}`
+# Limits and colimits in $`\mathbf{Nom}` and $`\mathbf{Nom}_=`
 -/
 
 universe u u₀ v₁ v₂
@@ -27,10 +27,15 @@ variable {J : Type v₁} [Category.{v₂} J]
 section Nom
 variable (K : J ⥤ NominalCat.{max u u₀ v₁ v₂} 𝔸)
 
+/-- The limit of the diagram {lean}`K` in $`\mathbf{Nom}`. -/
 structure NominalCat.Limit : Type (max u u₀ v₁ v₂) where
+  /-- The union of the supports of all projections. -/
   supp' : Finset 𝔸
+  /-- The projections. -/
   get' (j : J) : K.obj j
+  /-- The limit condition. -/
   hom' (j₁ j₂ : J) (f : j₁ ⟶ j₂) : K.map f (get' j₁) = get' j₂
+  /-- The provided support is in fact (finite and) the union of the supports of the projections. -/
   supp_isLUB : IsLUB {supp (get' j) | j : J} supp'
 
 instance : MulPerm 𝔸 (NominalCat.Limit.{u} K) where
@@ -52,38 +57,29 @@ instance : MulPerm 𝔸 (NominalCat.Limit.{u} K) where
   one_perm := by aesop
   mul_perm := by aesop
 
-def NominalCat.Limit.supp'' :
-    NominalCat.Limit.{u} K →ₑ[𝔸] Finset 𝔸 where
-  toFun := supp'
-  map_perm' := by aesop
-
 instance : Nominal 𝔸 (NominalCat.Limit.{u} K) where
-  finsupp := Finsupp.transposition (NominalCat.Limit.supp'' K)
+  finsupp := Finsupp.liftFinset NominalCat.Limit.supp' (λ _ _ ↦ rfl)
     (by
-      intro ⟨s, f, hf, hs⟩ a ha b hb
-      simp only [NominalCat.Limit.supp'', EquivariantMap.mk_map] at ha hb
+      intro ⟨s, f, hf, hs⟩ π hπ
       erw [NominalCat.Limit.mk.injEq]
       constructor
       · apply supp_supports
-        intro c hc
-        rw [Finperm.swap_apply_of_ne_of_ne (by aesop) (by aesop)]
+        simp_all
       · ext j
         apply supp_supports
-        intro c hc
-        rw [Finperm.swap_apply_of_ne_of_ne]
-        · have := hs.1 ⟨j, rfl⟩ hc
-          aesop
-        · have := hs.1 ⟨j, rfl⟩ hc
-          aesop)
+        intro a ha
+        exact hπ a (hs.1 ⟨j, rfl⟩ ha))
 
 theorem NominalCat.Limit.supp_def (k : NominalCat.Limit.{u} K) :
     supp (𝔸 := 𝔸) k = k.supp' :=
   rfl
 
 variable {K} in
+/-- The equivariant projection map. -/
 def NominalCat.Limit.get (j : J) : NominalCat.Limit.{u} K →ₑ[𝔸] K.obj j :=
   ⟨λ x ↦ x.get' j, by aesop⟩
 
+/-- The canonical limit cone for a diagram in $`\mathbf{Nom}`. -/
 def NominalCat.limit : Limits.Cone K where
   pt := ⟨NominalCat.Limit.{u} K⟩
   π := {
@@ -101,6 +97,7 @@ theorem NominalCat.Limit.ext (k₁ k₂ : NominalCat.Limit.{u} K)
   cases k₁; cases k₂; aesop
 
 open scoped Classical in
+/-- Lifting a limit cone for a diagram in $`\mathbf{Nom}`. -/
 noncomputable def NominalCat.limitLift (s : Limits.Cone K) (x : s.pt) : Limit.{u} K where
   supp' := (supp x).filter (λ a ↦ ∃ j : J, a ∈ supp (s.π.app j x))
   get' j := s.π.app j x
@@ -116,6 +113,7 @@ noncomputable def NominalCat.limitLift (s : Limits.Cone K) (x : s.pt) : Limit.{u
       exact ht ⟨j, rfl⟩ hj
 
 open scoped Classical in
+/-- The canonical limit cone for a diagram in $`\mathbf{Nom}`. -/
 noncomputable def NominalCat.limitIsLimit : Limits.IsLimit (NominalCat.limit.{u} K) where
   lift s := ⟨NominalCat.limitLift K s,
     by
@@ -172,10 +170,15 @@ end Nom
 section NomEquals
 variable (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸)
 
+/-- The limit of the diagram {lean}`K` in $`\mathbf{Nom}_=`. -/
 structure LinearCat.Limit : Type (max u u₀ v₁ v₂) where
+  /-- The common support of all projections. -/
   supp' : Finset 𝔸
+  /-- The projections. -/
   get' (j : J) : K.obj j
+  /-- The limit condition. -/
   hom' (j₁ j₂ : J) (f : j₁ ⟶ j₂) : K.map f (get' j₁) = get' j₂
+  /-- The assertion that all projections have common support {lit}`supp'`. -/
   get'_supp (j : J) : supp (get' j) = supp'
 
 instance : MulPerm 𝔸 (LinearCat.Limit.{u} K) where
@@ -184,31 +187,27 @@ instance : MulPerm 𝔸 (LinearCat.Limit.{u} K) where
   one_perm := by aesop
   mul_perm := by aesop
 
-def LinearCat.Limit.supp'' :
-    LinearCat.Limit.{u} K →ₑ[𝔸] Finset 𝔸 where
-  toFun := supp'
-  map_perm' := by aesop
-
 instance : Nominal 𝔸 (LinearCat.Limit.{u} K) where
-  finsupp := Finsupp.transposition (LinearCat.Limit.supp'' K)
+  finsupp := Finsupp.liftFinset LinearCat.Limit.supp' (λ _ _ ↦ rfl)
     (by
-      rintro ⟨s, f, hf⟩ a ha b hb
-      simp only [LinearCat.Limit.supp'', EquivariantMap.mk_map] at ha hb
+      rintro ⟨s, f, hf⟩ π hπ
       erw [LinearCat.Limit.mk.injEq]
       constructor
       · apply supp_supports
-        intro c hc
-        rw [Finperm.swap_apply_of_ne_of_ne (by aesop) (by aesop)]
+        intro a ha
+        exact hπ a (by simp_all)
       · ext j
         apply supp_supports
-        intro c hc
-        rw [Finperm.swap_apply_of_ne_of_ne (by aesop) (by aesop)])
+        intro a ha
+        exact hπ a (by simp_all))
 
 variable {K} in
+/-- The linear projection map. -/
 def LinearCat.Limit.get (j : J) : LinearCat.Limit.{u} K →ₗ[𝔸] K.obj j :=
   LinearMap.mkOfSuppEq ⟨λ x ↦ x.get' j, by aesop⟩
     (λ x ↦ by simp only [EquivariantMap.mk_map, x.get'_supp]; rfl)
 
+/-- The canonical limit cone for a diagram in $`\mathbf{Nom}_=`. -/
 def LinearCat.limit : Limits.Cone K where
   pt := ⟨LinearCat.Limit.{u} K⟩
   π := {
@@ -225,6 +224,7 @@ theorem LinearCat.Limit.ext (k₁ k₂ : LinearCat.Limit.{u} K)
     k₁ = k₂ := by
   cases k₁; cases k₂; aesop
 
+/-- The canonical limit cone for a diagram in $`\mathbf{Nom}_=`. -/
 def LinearCat.limitIsLimit : Limits.IsLimit (LinearCat.limit.{u} K) where
   lift s := ⟨LinearMap.mkOfSuppEq
     ⟨λ x ↦ ⟨supp x, λ j ↦ s.π.app j x,
@@ -246,14 +246,19 @@ def LinearCat.limitIsLimit : Limits.IsLimit (LinearCat.limit.{u} K) where
 instance : Limits.HasLimits (LinearCat.{max u u₀} 𝔸) where
   has_limits_of_shape _ _ := ⟨λ K ↦ ⟨LinearCat.limit K, LinearCat.limitIsLimit K⟩⟩
 
+/-- The carrier (before quotienting) of a colimit in $`\mathbf{Nom}_=`. -/
 @[ext]
 structure LinearCat.Colimit' : Type (max u u₀ v₁ v₂) where
+  /-- Which coprojection is this? -/
   j : J
+  /-- The underlying value. -/
   x : K.obj j
 
+/-- The same definition as is used for colimits in the category of sets. -/
 def LinearCat.ColimitRel (x y : Colimit'.{u} K) : Prop :=
   ∃ f : x.j ⟶ y.j, K.map f x.x = y.x
 
+/-- The colimit of the diagram {lean}`K` in $`\mathbf{Nom}_=`. -/
 def LinearCat.Colimit := Quot (LinearCat.ColimitRel.{u} K)
 
 instance : MulPerm 𝔸 (LinearCat.Colimit.{u} K) where
@@ -296,6 +301,7 @@ theorem LinearCat.Colimit'.mk_supp (x : Colimit'.{u} K) :
     supp (𝔸 := 𝔸) (α := Colimit.{u} K) (Quot.mk _ x) = supp x.x :=
   rfl
 
+/-- The canonical colimit cocone for a diagram in $`\mathbf{Nom}_=`. -/
 def LinearCat.colimit : Limits.Cocone K where
   pt := ⟨LinearCat.Colimit.{u} K⟩
   ι := {
@@ -308,6 +314,7 @@ def LinearCat.colimit : Limits.Cocone K where
       rfl
   }
 
+/-- The canonical colimit cocone for a diagram in $`\mathbf{Nom}_=`. -/
 def LinearCat.colimitIsColimit : Limits.IsColimit (LinearCat.colimit.{u} K) where
   desc s := ⟨LinearMap.mkOfSuppEq ⟨Quot.lift (λ x ↦ s.ι.app x.j x.x)
       (by

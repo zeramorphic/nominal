@@ -14,7 +14,11 @@ public section
 /-!
 # Lafont category structure
 
-Some theory is taken from mathlib, but extended to the commutative case.
+In this file, we state what a Lafont category is, and prove that $`\mathbf{Nom}_=` is one.
+
+## Implementation notes
+
+Some theory for comonoids is taken from mathlib, but extended to the commutative case.
 -/
 
 open CategoryTheory MonoidalCategory
@@ -26,7 +30,9 @@ variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 @[ext]
 class CComonStr {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory 𝒞]
     (A : 𝒞) where
+  /-- The counit. -/
   counit : A ⟶ 𝟙_ 𝒞
+  /-- The comultiplication. -/
   comul : A ⟶ A ⊗ A
   counit_comul (A) : comul ≫ counit ▷ A = (λ_ A).inv := by cat_disch
   comul_counit (A) : comul ≫ A ◁ counit = (ρ_ A).inv := by cat_disch
@@ -35,15 +41,18 @@ class CComonStr {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedC
 
 namespace CComon
 
-scoped notation "Δ" => CComonStr.comul
-scoped notation "Δ[" M "]" => CComonStr.comul (A := M)
-scoped notation "ε" => CComonStr.counit
-scoped notation "ε[" M "]" => CComonStr.counit (A := M)
+@[inherit_doc] scoped notation "Δ" => CComonStr.comul
+@[inherit_doc] scoped notation "Δ[" M "]" => CComonStr.comul (A := M)
+@[inherit_doc] scoped notation "ε" => CComonStr.counit
+@[inherit_doc] scoped notation "ε[" M "]" => CComonStr.counit (A := M)
 
 end CComon
 
+/-- Bundled commutative comonoids in a category {lit}`𝒞`. -/
 structure CComon (𝒞 : Type*) [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory 𝒞] where
+  /-- The underlying object of a commutative comonoid. -/
   A : 𝒞
+  /-- The commutative comonoid structure. -/
   [str : CComonStr A]
 
 instance {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory 𝒞]
@@ -51,6 +60,8 @@ instance {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory
   M.str
 
 open scoped CComon in
+/-- A proposition-valued typeclass that asserts that a morphism between comonoid objects
+is in fact a comonoid morphism. -/
 class IsComonHom {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory 𝒞]
     {M N : 𝒞} [CComonStr M] [CComonStr N] (f : M ⟶ N) : Prop where
   hom_counit (f) : f ≫ ε = ε := by cat_disch
@@ -59,9 +70,11 @@ class IsComonHom {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [Braided
 attribute [simp] IsComonHom.hom_counit
 attribute [simp] IsComonHom.hom_comul
 
+/-- Bundled comonoid morphisms. -/
 @[ext]
 structure CComon.Hom {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory 𝒞]
     (M N : CComon 𝒞) where
+  /-- The underlying morphism of objects. -/
   hom : M.A ⟶ N.A
   isComonHom_hom : IsComonHom hom
 
@@ -69,12 +82,14 @@ instance {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory
     {M N : CComon 𝒞} (f : CComon.Hom M N) : IsComonHom f.hom :=
   f.isComonHom_hom
 
+/-- The identity comonoid morphism. -/
 @[simps]
 def CComon.Hom.id {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory 𝒞]
     (M : CComon 𝒞) : Hom M M where
   hom := 𝟙 M.A
   isComonHom_hom := {}
 
+/-- The composite of comonoid morphisms. -/
 @[simps]
 def CComon.Hom.comp {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory 𝒞]
     {M N O : CComon 𝒞} (f : Hom M N) (g : Hom N O) : Hom M O where
@@ -91,11 +106,15 @@ instance (𝒞 : Type*) [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory
   id := CComon.Hom.id
   comp := CComon.Hom.comp
 
+/-- The forgetful functor from the category of commutative comonoids on {lean}`𝒞` to
+{lean}`𝒞` itself. -/
 def CComon.forget (𝒞 : Type*) [Category 𝒞] [MonoidalCategory 𝒞] [BraidedCategory 𝒞] :
     CComon 𝒞 ⥤ 𝒞 where
   obj M := M.A
   map f := f.hom
 
+/-- A monoidal closed category is called _Lafont_ if the forgetful functor
+{lean}`CComon 𝒞 ⥤ 𝒞` is a left adjoint. This is a prop-valued typeclass. -/
 class Lafont (𝒞 : Type*) [Category 𝒞]
     [MonoidalCategory 𝒞] [BraidedCategory 𝒞] [MonoidalClosed 𝒞] : Prop where
   comonAdj : (CComon.forget 𝒞).IsLeftAdjoint
@@ -112,6 +131,7 @@ instance (A : CComon (LinearCat.{max u₀ u} 𝔸)) : _root_.IsDiscrete 𝔸 A.A
   apply supp_supports
   simp [← this]
 
+/-- The diagonal map on discrete nominal sets. -/
 def diag (A : LinearCat.{max u₀ u} 𝔸) [IsDiscrete 𝔸 A] : A ⟶ A ⊗ A :=
   ⟨{
     toFun x := ⟨x, x, (IsDiscrete.fresh_left _ _).mpr ⟨_, supp_supports _⟩⟩
@@ -132,6 +152,7 @@ theorem LinearCat.Δ_eq (A : CComon (LinearCat.{max u₀ u} 𝔸)) :
   · simp only [tensorObj, diag, LinearMap.mk_map, EquivariantMap.mk_map, Tensor.snd_mk]
     exact congr_arg Tensor.snd (LinearMap.ext_iff.mp (Hom.ext_iff.mp A.str.counit_comul) x)
 
+/-- Every type has exactly one commutative comonoid nominal set structure on it. -/
 def LinearCat.ccomonEquiv : CComon (LinearCat.{max u₀ u} 𝔸) ≌ Type (max u u₀) where
   functor := CComon.forget (LinearCat.{max u₀ u} 𝔸) ⋙ forget (LinearCat.{max u₀ u} 𝔸)
   inverse := {
@@ -155,6 +176,7 @@ def LinearCat.ccomonEquiv : CComon (LinearCat.{max u₀ u} 𝔸) ≌ Type (max u
     (by aesop)
   functor_unitIso_comp := by aesop
 
+/-- Turn a type into its discrete nominal set. -/
 def LinearCat.discrete : Type (max u₀ u) ⥤ LinearCat.{max u₀ u} 𝔸 where
   obj α := ⟨_root_.Discrete α⟩
   map {X Y} f := ⟨Discrete.map (𝔸 := 𝔸) f⟩
@@ -163,10 +185,12 @@ instance {α : Type (max u₀ u)} :
     _root_.IsDiscrete 𝔸 ((LinearCat.discrete (𝔸 := 𝔸)).obj α) :=
   inferInstanceAs (_root_.IsDiscrete 𝔸 (_root_.Discrete α))
 
+/-- Turn a nominal set into its type of equivariant elements. -/
 def LinearCat.eqv : LinearCat.{max u₀ u} 𝔸 ⥤ Type (max u₀ u) where
   obj α := Eqv 𝔸 α
   map {X Y} f := TypeCat.ofHom (Eqv.map f.hom)
 
+/-- The discrete-equivariant adjunction. -/
 def LinearCat.eqvAdjL : discrete.{u₀, u} ⊣ eqv (𝔸 := 𝔸) where
   unit := {
     app α := TypeCat.ofHom (λ x ↦ ⟨.disc x, IsDiscrete.equivariant _⟩)
@@ -219,6 +243,7 @@ instance : (LinearCat.eqvAdjL.{u₀, u} (𝔸 := 𝔸)).IsMonoidal where
 instance : (LinearCat.discrete.{u₀, u} (𝔸 := 𝔸)).IsLeftAdjoint where
   exists_rightAdjoint := ⟨LinearCat.eqv, ⟨LinearCat.eqvAdjL⟩⟩
 
+/-- {lit}`!` is a comonad on $`\mathbf{Nom}_=`. -/
 @[simps]
 def LinearCat.eqvComonad : Comonad (LinearCat.{u} (𝔸 := 𝔸)) where
   obj α := ⟨Eqv 𝔸 α⟩
@@ -230,6 +255,8 @@ instance {α : LinearCat 𝔸} :
     _root_.IsDiscrete 𝔸 ((LinearCat.eqvComonad (𝔸 := 𝔸)).obj α) :=
   inferInstanceAs (_root_.IsDiscrete 𝔸 (Eqv 𝔸 α))
 
+/-- The two definitions of the {lit}`!` comonad (from the discrete-equivariant adjunction,
+and the direct definition) coincide. -/
 def LinearCat.eqvIso : LinearCat.eqvAdjL.toComonad ≅ LinearCat.eqvComonad (𝔸 := 𝔸) :=
   ComonadIso.mk (NatIso.ofComponents
     (λ A ↦ LinearCat.mkIso (_root_.Discrete.discreteEquiv (α := Eqv 𝔸 A)))
@@ -248,11 +275,15 @@ instance instComonadicLeftAdjointDiscrete :
     ComonadicLeftAdjoint (LinearCat.discrete.{u₀, u} (𝔸 := 𝔸)) :=
   inferInstance
 
+/-- The functor {name}`LinearCat.discrete` lifts through the forgetful functor
+{lit}`CComon (LinearCat 𝔸) ⥤ LinearCat 𝔸`; that's precisely the definition of
+{lit}`LinearCat.ccomonEquiv.inverse`. -/
 def LinearCat.ccomonEquivIso :
     (LinearCat.ccomonEquiv.{u₀, u}.inverse ⋙ CComon.forget (LinearCat 𝔸)) ≅
     LinearCat.discrete :=
   Iso.refl _
 
+/-- The co-Kleisli category for {lit}`!` is equivalent to {lit}`Type`. -/
 def LinearCat.cokleisliEquiv :
     Cokleisli (LinearCat.eqvComonad.{u₀, u} (𝔸 := 𝔸)) ≌ Type u where
   functor := {
@@ -274,6 +305,7 @@ def LinearCat.cokleisliEquiv :
       invFun x := ⟨.disc x, by simp⟩
     }) (by aesop)
 
+/-- $`\mathbf{Nom}_=` is a Lafont category! -/
 instance : Lafont (LinearCat 𝔸) where
   comonAdj :=
     (Functor.isLeftAdjoint_comp_iff_right

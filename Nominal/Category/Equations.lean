@@ -13,6 +13,8 @@ import Mathlib.Tactic.TypeStar
 
 /-!
 # Equations
+
+Some useful equations relating different types.
 -/
 
 universe u u₀
@@ -28,6 +30,7 @@ def LinearCat.eqvTensor :
     (λ (A, B) ↦ LinearCat.mkIso (seely2 A B))
     (by aesop)
 
+/-- $`!{A} ⊗ !{B} ≅ !{A} \& !{B}` -/
 def tensorEquivAddProd (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β]
     [IsDiscrete 𝔸 α] [IsDiscrete 𝔸 β] :
     α ⊗[𝔸] β ≃[𝔸] α &[𝔸] β where
@@ -43,6 +46,7 @@ def LinearCat.eqvTensorEqvAddProd :
     (λ (A, B) ↦ LinearCat.mkIso (tensorEquivAddProd (Eqv 𝔸 A) (Eqv 𝔸 B)))
     (by aesop)
 
+/-- $`!(A \& B) ≅ (!{A}) \& (!{B})` -/
 def AddProd.eqvEquiv (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] :
     Eqv 𝔸 (α &[𝔸] β) ≃[𝔸] Eqv 𝔸 α &[𝔸] Eqv 𝔸 β where
   toFun x := ⟨
@@ -62,6 +66,7 @@ def LinearCat.eqvAddProd :
     (λ (A, B) ↦ LinearCat.mkIso (AddProd.eqvEquiv A B))
     (by aesop)
 
+/-- $`!{A} ⊗ !{B} ≅ !{A} ⅋ !{B}` -/
 def tensorEquivCotensor (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β]
     [IsDiscrete 𝔸 α] [IsDiscrete 𝔸 β] :
     α ⊗[𝔸] β ≃[𝔸] α ⅋[𝔸] β where
@@ -80,6 +85,7 @@ def LinearCat.tensorEquivCotensor {𝔸 : Type*} [CInfinite 𝔸] [LinearOrder �
     (λ (A, B) ↦ LinearCat.mkIso (_root_.tensorEquivCotensor (Eqv 𝔸 A) (Eqv 𝔸 B)))
     (by aesop)
 
+/-- The coproduct functor on {name}`LinearCat`. -/
 @[simps]
 def sum : LinearCat.{u} 𝔸 ⥤ LinearCat.{u} 𝔸 ⥤ LinearCat.{u} 𝔸 where
   obj A := {
@@ -95,6 +101,7 @@ def sum : LinearCat.{u} 𝔸 ⥤ LinearCat.{u} 𝔸 ⥤ LinearCat.{u} 𝔸 where
   map_id B := by ext _ (x | x) <;> rfl
   map_comp f g := by ext _ (x | x) <;> rfl
 
+/-- $`!(A ⊕ B) ≅ !{A} ⊕ !{B}` -/
 def Sum.eqvEquiv (α β : Type*) [Nominal 𝔸 α] [Nominal 𝔸 β] :
     Eqv 𝔸 (α ⊕ β) ≃[𝔸] Eqv 𝔸 α ⊕ Eqv 𝔸 β where
   toFun
@@ -116,10 +123,12 @@ def LinearCat.eqvSum :
     (by intro _ _ _; ext (x | x) <;> aesop)
 
 variable (𝔸) in
+/-- The property on objects of {name}`LinearCat` that they are discrete. -/
 def LinearCat.Discrete : ObjectProperty (LinearCat.{u} 𝔸) :=
   λ A ↦ IsDiscrete 𝔸 A
 
 variable (𝔸) in
+/-- The property on objects of {name}`LinearCat` that they are nonempty and discrete. -/
 def LinearCat.NonemptyDiscrete : ObjectProperty (LinearCat.{u} 𝔸) :=
   λ A ↦ Nonempty A ∧ IsDiscrete 𝔸 A
 
@@ -159,6 +168,8 @@ def LinearCat.internal2 :
         (Discrete.lift (ConcreteCategory.homEquiv (C := LinearCat 𝔸)).symm)))
     (by aesop)
 
+/-- If {lean}`α` and {lean}`β` are discrete types, all functions {lean}`α → β` are
+equivariant and linear. -/
 def LinearMap.equiv {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β] [IsDiscrete 𝔸 α] [IsDiscrete 𝔸 β] :
     (α →ₗ[𝔸] β) ≃ (α → β) where
   toFun f := f
@@ -179,6 +190,7 @@ def LinearCat.internal3 :
           TypeCat.homEquiv.symm))))
     (by aesop)
 
+/-- The cartesian internal hom functor on {name}`LinearCat`. -/
 @[simps]
 def addMap : (LinearCat.{max u u₀} 𝔸)ᵒᵖ ⥤ LinearCat.{max u u₀} 𝔸 ⥤ LinearCat.{max u u₀} 𝔸 where
   obj A := {
@@ -189,6 +201,7 @@ def addMap : (LinearCat.{max u u₀} 𝔸)ᵒᵖ ⥤ LinearCat.{max u u₀} 𝔸
     app _ := ⟨AddMap.precomp f.unop.hom⟩
   }
 
+/-- $`\mathbf{Set}(!{A}, !{B}) ≅ !((!{B})^(!{A}))` -/
 def LinearCat.internal4Aux {α β : Type*} [Nominal 𝔸 α] [Nominal 𝔸 β]
     [IsDiscrete 𝔸 α] [IsDiscrete 𝔸 β] :
     _root_.Discrete (α → β) ≃[𝔸] Eqv 𝔸 (α →&[𝔸] β) where
@@ -211,6 +224,7 @@ def LinearCat.internal4 :
       (LinearCat.internal4Aux (α := A.unop.obj) (β := B.obj))))
     (by aesop)
 
+/-- `?(Finset 𝔸) ≃ Finset 𝔸` -/
 def GradedR.finsetEquiv :
     GradedR 𝔸 ⟨{0}⟩ (Finset 𝔸) ≃[𝔸] Finset 𝔸 where
   toFun x := x.set
@@ -226,6 +240,7 @@ def GradedR.finsetEquiv :
   right_inv _ := rfl
   map_perm' := by aesop
 
+/-- `?1 ≃ Finset 𝔸` -/
 def GradedR.unitEquiv :
     GradedR 𝔸 ⟨{0}⟩ PUnit ≃[𝔸] Finset 𝔸 where
   toFun x := x.set

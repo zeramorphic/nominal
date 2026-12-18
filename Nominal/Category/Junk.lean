@@ -22,11 +22,13 @@ open CategoryTheory ConcreteCategory
 universe u u₀ u₁ u₂ v₁ v₂
 variable {𝔸 : Type u₀} [DecidableEq 𝔸] [Infinite 𝔸]
 
+/-- The forgetful functor `$\mathbf{Nom}_= → \mathbf{Nom}`. -/
 @[simps]
 def linForget : LinearCat 𝔸 ⥤ NominalCat 𝔸 where
   obj α := .of α
   map f := NominalCat.ofHom (f.hom.toEquivariantMap)
 
+/-- The junk functor `$\mathbf{Nom} → \mathbf{Nom}_=`. -/
 @[simps]
 def junk : NominalCat 𝔸 ⥤ LinearCat 𝔸 where
   obj α := .of (Junk 𝔸 α)
@@ -40,6 +42,7 @@ instance : (linForget (𝔸 := 𝔸)).Monoidal :=
     μIso α β := Iso.refl (NominalCat.of (α ⊗[𝔸] β))
   }
 
+/-- The junk adjunction. -/
 def junkAdj : linForget (𝔸 := 𝔸) ⊣ junk where
   unit := {
     app α := ofHom Junk.unit
@@ -81,6 +84,7 @@ instance : (junk (𝔸 := 𝔸)).LaxMonoidal :=
 
 instance : (junkAdj (𝔸 := 𝔸)).IsMonoidal where
 
+/-- Connected limits are created in $`\mathbf{Nom}_=` as in $`\mathbf{Nom}`. -/
 def NominalCat.connectedLimitIsLimit
     {J : Type v₁} [Inhabited J] [Category.{v₂} J] [IsConnected J]
     (K : J ⥤ LinearCat.{max u u₀ v₁ v₂} 𝔸) :
